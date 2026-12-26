@@ -94,7 +94,12 @@ summary::-webkit-details-marker{display:none}
 .job p{margin-top:8px}
 ul{padding-left:22px}li{margin-top:8px}li::marker{color:var(--jade)}
 .extra{padding:10px 0}.extra:last-child{border-bottom:1px solid var(--line)}
-.extra summary{font-size:18px}.matrix{margin:16px 0 24px;gap:24px}dd{margin-top:6px}
+.extra summary{font-size:18px}.matrix{margin:24px 0 32px;gap:32px 48px}
+.matrix dt{font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.02em;text-transform:none;color:var(--ink)}
+.matrix ul{padding-left:20px;margin-top:12px}
+.matrix li{margin-top:6px;line-height:1.55}
+.matrix li::marker{color:var(--jade);font-size:.85em}
+.matrix strong{font-weight:600;color:var(--ink)}
 #education article{padding:12px 0}#education h3{font-size:23px;color:var(--ink)}
 .credentials span:first-child{margin-right:12px}.credentials a{display:inline-block;padding:8px 0}
 .bio{grid-column:1/7}.bio h2{margin-bottom:24px}.bio p+p{margin-top:16px}
@@ -267,14 +272,73 @@ section{transition:opacity .5s var(--ease),transform .5s var(--ease)}.waiting:no
 </div>
 <div id="stack"><details class="extra" id="skills"><summary>Technical expertise</summary>
 <dl class="matrix">
-<div><dt>Database platforms</dt><dd>Relational and analytical systems: PostgreSQL, SQL Server, MySQL, Vertica and IBM Db2. Distributed wide-column and document stores: Apache Cassandra and MongoDB.</dd></div>
-<div><dt>Payments and resilience</dt><dd>Payment switch transformation, transaction recovery, database replication, Patroni failover and disaster recovery exercises.</dd></div>
-<div><dt>Platform engineering</dt><dd>Self-service database provisioning through APIs and command-line tools. Infrastructure as code with Terraform and Bicep, configuration management with Ansible and workload orchestration with Kubernetes operators.</dd></div>
-<div><dt>Observability and reliability</dt><dd>Linux performance profiling, Grafana metrics, OpenSearch logs and OpenTelemetry traces. Service-level objectives and error budgets guide reliability decisions.</dd></div>
-<div><dt>Software delivery</dt><dd>Python, Rust, Bash and PowerShell for systems tooling. GitOps and CI/CD workflows incorporate policy checks, automated testing and rollback procedures.</dd></div>
-<div><dt>Capacity planning and FinOps</dt><dd>Assessment of resource utilisation, peak demand and failover capacity against the cost of Azure compute and database services.</dd></div>
-<div><dt>Model Context Protocol</dt><dd>Design and implementation of MCP servers that expose cloud and database operations to development agents for provisioning, administration and diagnostics.</dd></div>
-<div><dt>Agentic engineering</dt><dd>Recursive development workflows in which test results inform the next code change. Explicit stopping conditions determine when to return control to an engineer.</dd></div>
+<div>
+  <dt>Database platforms</dt>
+  <dd><ul>
+    <li><strong>Relational:</strong> PostgreSQL, SQL Server, MySQL, IBM Db2</li>
+    <li><strong>Analytical:</strong> Vertica</li>
+    <li><strong>NoSQL:</strong> Apache Cassandra, MongoDB</li>
+    <li>Query optimisation and execution plan analysis</li>
+    <li>Replication, high availability and recovery</li>
+  </ul></dd>
+</div>
+<div>
+  <dt>Payments &amp; resilience</dt>
+  <dd><ul>
+    <li>Infrastructure support for payment switch transformation</li>
+    <li>Online transaction processing (OLTP)</li>
+    <li>Patroni failover and PostgreSQL replication</li>
+    <li>Disaster recovery planning and validation</li>
+  </ul></dd>
+</div>
+<div>
+  <dt>Cloud &amp; platform engineering</dt>
+  <dd><ul>
+    <li><strong>Cloud:</strong> Microsoft Azure</li>
+    <li><strong>Infrastructure as code:</strong> Terraform, Bicep</li>
+    <li><strong>Configuration management:</strong> Ansible</li>
+    <li>Kubernetes orchestration and operators</li>
+    <li>Self-service DBaaS provisioning through APIs and command-line tools</li>
+  </ul></dd>
+</div>
+<div>
+  <dt>Observability &amp; site reliability</dt>
+  <dd><ul>
+    <li><strong>Monitoring:</strong> Grafana, Prometheus, Mimir</li>
+    <li><strong>Logging and tracing:</strong> OpenSearch, OpenTelemetry</li>
+    <li>Linux performance profiling</li>
+    <li>Service-level objectives and error budgets</li>
+    <li>Production incident investigation and root cause analysis</li>
+  </ul></dd>
+</div>
+<div>
+  <dt>Systems engineering &amp; automation</dt>
+  <dd><ul>
+    <li><strong>Languages:</strong> Rust, Python, SQL</li>
+    <li><strong>Scripting:</strong> Bash, PowerShell</li>
+    <li>GitOps, CI/CD and automated testing</li>
+    <li>Policy as code and deployment safeguards</li>
+  </ul></dd>
+</div>
+<div>
+  <dt>Capacity planning &amp; FinOps</dt>
+  <dd><ul>
+    <li>Resource utilisation and workload analysis</li>
+    <li>Database and infrastructure rightsizing</li>
+    <li>Failover capacity assessment</li>
+    <li>Azure cost optimisation</li>
+  </ul></dd>
+</div>
+<div>
+  <dt>MCP &amp; agentic engineering</dt>
+  <dd><ul>
+    <li>Model Context Protocol server development</li>
+    <li>AI-assisted database and cloud administration</li>
+    <li>Automated diagnostics and incident investigation</li>
+    <li>Recursive development loops guided by test results</li>
+    <li>Human review and explicit limits on agent actions</li>
+  </ul></dd>
+</div>
 </dl>
 </details></div><details class="extra" id="education"><summary>Education</summary>
 <article>

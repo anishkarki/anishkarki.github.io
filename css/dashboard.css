@@ -23,3 +23,60 @@ td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 .copy-toast:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#284f69;border-radius:10px;padding:10px 20px;z-index:1}
 @media(max-width:650px){.search-container,input{width:100%}.controls button{padding:8px}.cat-pills-bar{gap:6px}}
 @media print{header,.controls,footer,.copy-toast{display:none}body,.card *,.card{color:black!important;background:white!important}.card{break-inside:auto}#columns{columns:1}.card-body[hidden]{display:block}}
+
+/* Use the viewport instead of the portfolio's reading column. */
+@media screen{
+  .dashboard{--tile:226px;--gutter:8px;min-height:100dvh}
+  .dashboard.wide{--tile:320px;--gutter:14px}
+  .dashboard .wrap,.dashboard .controls,.dashboard #columns,.dashboard #empty{
+    width:auto;max-width:none;margin:0 12px
+  }
+  .dashboard .bar{min-height:44px;display:flex;gap:0 16px}
+  .dashboard .bar .logo{font-size:20px}
+  .dashboard .bar nav a{font-size:14px}
+  .dashboard .controls{padding:8px 0 10px}
+  .dashboard .controls-top,.dashboard .action-group,.dashboard .cat-pills-bar{gap:6px}
+  .dashboard .controls h1{width:auto;max-width:none;margin:0 12px 0 0;font-size:26px}
+  .dashboard .cat-pills-bar{margin-top:8px}
+  .dashboard .search-container{flex:1 1 210px;min-width:0}
+  .dashboard #search{width:100%;font-size:15px;padding:6px 12px;min-height:38px}
+  .dashboard .controls button{min-height:36px;padding:5px 11px;font-size:14px;line-height:1.3}
+  .dashboard .controls .cat-pill{min-height:32px;font-size:13px}
+  .dashboard #columns{
+    columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile)),1fr));
+    grid-auto-rows:4px;column-gap:var(--gutter);align-items:start;padding-bottom:12px
+  }
+  .dashboard .card{min-width:0;margin:0;border-radius:8px;box-shadow:none}
+  .dashboard .card-title{padding:2px 4px 2px 8px;gap:2px;flex-wrap:nowrap}
+  .dashboard .card-title button{min-height:34px;min-width:32px;padding:2px;font-size:18px}
+  .dashboard .card-title .toggle{font-size:14px;line-height:1.3}
+  .dashboard .card-body{padding:4px 6px;font-size:13px;line-height:1.35}
+  .dashboard td,.dashboard th{padding:4px 5px;vertical-align:top}
+  .dashboard .cmd-cell,.dashboard pre,.dashboard code{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+  .dashboard .card-subhead{margin:8px 4px 4px}
+  .dashboard .card-title button:focus-visible{outline-offset:-2px}
+  .dashboard tr:last-child td{border-bottom:0}
+  .dashboard.wide .card-body{font-size:15px;line-height:1.5;padding:6px 9px}
+  .dashboard.wide .card-title{padding:6px 8px 6px 12px}
+  .dashboard.wide .card-title .toggle{font-size:16px;line-height:1.4}
+  .dashboard.wide .cmd-cell,.dashboard.wide pre,.dashboard.wide code{font-size:14px;line-height:1.5}
+  .dashboard.wide td,.dashboard.wide th{padding:7px}
+  .dashboard.focus-mode header,.dashboard.focus-mode footer{display:none}
+  html:fullscreen{overflow:auto;background:var(--paper)}
+  .dashboard #empty{padding-block:32px}
+  @media(max-width:720px){
+    .dashboard .bar{display:block;padding:0}
+    .dashboard .bar .logo{display:none}
+    .dashboard .bar nav{justify-content:space-between;gap:4px}
+    .dashboard .controls h1{font-size:22px}
+    .dashboard .action-group{width:100%;gap:4px}
+    .dashboard .controls button{font-size:12px;padding:6px;flex:1 1 auto}
+    .dashboard .cat-pills-bar{overflow:auto;flex-wrap:nowrap;padding:4px 2px;scroll-padding:6px}
+    .dashboard .cat-pills-bar .cat-pill{flex:none;min-height:40px}
+    .dashboard #search{font-size:16px}
+  }
+  @media(pointer:coarse){.dashboard .controls button,.dashboard .card-title button{min-height:44px;min-width:44px}}
+  @supports not (grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))){
+    .dashboard #columns{display:block}
+  }
+}

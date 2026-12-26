@@ -3,17 +3,17 @@ const filters = document.querySelectorAll('[data-filter]');
 const search = document.querySelector('#search');
 const collapse = document.querySelector('#collapse');
 const toast = document.querySelector('#copyToast');
-let category = 'everyday';
+let category = 'all';
 let saved = new Set();
 try { saved = new Set(JSON.parse(localStorage.getItem('sysadmin_starred'))); } catch {}
 
 function filter() {
-  const query = search.value.trim().toLowerCase();
+  const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
   for (const button of filters) button.setAttribute('aria-pressed', button.dataset.filter === category);
   for (const card of cards) {
     const match = category === 'all' || card.dataset.cat === category ||
       (category === 'everyday' && card.dataset.everyday) || (category === 'starred' && saved.has(card.id));
-    card.hidden = !match || !card.dataset.search.includes(query);
+    card.hidden = !match || !terms.every(term => card.dataset.search.includes(term));
   }
   document.querySelector('#empty').hidden = cards.some(c => !c.hidden);
   document.querySelector('#starredCount').textContent = saved.size;
@@ -24,12 +24,10 @@ function expand(card, open) {
   card.querySelector('.toggle').setAttribute('aria-expanded',open);
 }
 
-cards.forEach((card, index) => {
-  card.id ||= 'sys-card-' + index;
+cards.forEach(card => {
   const title = card.querySelector('.card-title');
-  const type = title.classList[1];
-  card.dataset.cat ||= ({awk:'text',sed:'text',grep:'text',vim:'editor',tmux:'editor'})[type] || 'shell';
-  card.dataset.search = (card.textContent + ' ' + card.dataset.search).toLowerCase();
+  const group = document.querySelector('[data-filter="' + card.dataset.cat + '"]');
+  card.dataset.search = (group.textContent + ' ' + card.textContent).toLowerCase();
   const button = document.createElement('button');
   button.className = 'toggle';
   button.textContent = title.textContent.trim().replace(/^🔥\s*/, '');
@@ -53,10 +51,7 @@ filters.forEach(button => button.onclick = () => {
   category = button.dataset.filter;
   filter();
 });
-search.oninput = () => {
-  category = 'all';
-  filter();
-};
+search.oninput = filter;
 collapse.onclick = () => {
   const open = collapse.textContent.trim() === 'Expand all';
   cards.forEach(card => expand(card,open));
@@ -90,3 +85,47 @@ columns.onclick = async event => {
   timer = setTimeout(() => toast.textContent = '',1800);
 };
 filter();
+
+// Keep DOM order for keyboard navigation. Short cards release their space
+// independently instead of leaving a gap beneath each row's tallest card.
+const density = document.querySelector('#density');
+const fullscreen = document.querySelector('#fullscreen');
+if ('ResizeObserver' in window) {
+  const sizes = new ResizeObserver(entries => {
+    const gap = parseFloat(getComputedStyle(columns).columnGap);
+    for (const entry of entries) {
+      const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.target.offsetHeight;
+      if (height) entry.target.style.gridRowEnd = 'span ' + Math.ceil((height + gap) / 4);
+    }
+  });
+  cards.forEach(card => sizes.observe(card));
+} else {
+  columns.style.gridAutoRows = 'auto';
+  columns.style.rowGap = '8px';
+}
+
+function setCompact(compact) {
+  document.body.classList.toggle('wide', !compact);
+  density.setAttribute('aria-pressed', String(compact));
+}
+try { setCompact(localStorage.getItem('sysadmin_layout_v2') === 'compact'); } catch {}
+density.onclick = () => {
+  const compact = density.getAttribute('aria-pressed') !== 'true';
+  setCompact(compact);
+  try { localStorage.setItem('sysadmin_layout_v2', compact ? 'compact' : 'wide'); } catch {}
+};
+
+function focusMode(on) {
+  document.body.classList.toggle('focus-mode',on);
+  fullscreen.textContent = on ? 'Exit full screen' : 'Full screen';
+}
+document.addEventListener('fullscreenchange', () => focusMode(Boolean(document.fullscreenElement)));
+fullscreen.onclick = async () => {
+  if (document.fullscreenElement) return document.exitFullscreen();
+  if (document.body.classList.contains('focus-mode')) return focusMode(false);
+  try { await document.documentElement.requestFullscreen(); }
+  catch { focusMode(true); } // Embedded browsers may only allow in-page expansion.
+};
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !document.fullscreenElement) focusMode(false);
+});

@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
 
-<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/dashboard.css?v=9">
 <link rel="stylesheet" href="css/paper.css?v=5">
 </head>
-<body>
+<body class="dashboard wide">
 <a class="skip" href="#search">Skip to content</a>
 <header><div class="wrap bar">
 <a class="logo" href="index.html#home">Anish Karki</a>
@@ -26,331 +26,465 @@
         <input type="search" aria-label="Search commands" id="search" class="search-input" placeholder="Search commands, flags, tools...">
       </div>
       <div class="action-group">
+        <button id="density" type="button" aria-pressed="false">Compact</button>
         <button class="btn" id="collapse">
           Collapse all</button>
         <button class="btn primary" onclick="window.print()"> Print PDF</button>
+        <button type="button" id="fullscreen">Full screen</button>
       </div>
     </div>
     <div class="cat-pills-bar">
-      <button class="cat-pill active" data-filter="everyday"><i
-          class="fas fa-fire text-warning"></i> Everyday Essentials</button>
-      <button class="cat-pill" data-filter="all"> All
-        Cards</button>
-      <button class="cat-pill" data-filter="process"> System &
-        Process</button>
-      <button class="cat-pill" data-filter="network"> Network &
-        Ports</button>
-      <button class="cat-pill" data-filter="storage"> Storage &
-        Logs</button>
-      <button class="cat-pill" data-filter="shell"> Bash &
-        Shell</button>
-      <button class="cat-pill" data-filter="text"> Text Ops</button>
-      <button class="cat-pill" data-filter="editor"> Vim & Tmux</button>
-      <button class="cat-pill" data-filter="starred">
-        Starred (<span id="starredCount">0</span>)</button>
+      <button class="cat-pill" data-filter="all">All</button>
+      <button class="cat-pill" data-filter="everyday">Everyday</button>
+      <button class="cat-pill" data-filter="process">Processes & performance</button>
+      <button class="cat-pill" data-filter="services">Services & logs</button>
+      <button class="cat-pill" data-filter="network">Network</button>
+      <button class="cat-pill" data-filter="storage">Files & storage</button>
+      <button class="cat-pill" data-filter="shell">Bash</button>
+      <button class="cat-pill" data-filter="text">Text & JSON</button>
+      <button class="cat-pill" data-filter="vim">Vim</button>
+      <button class="cat-pill" data-filter="tmux">tmux</button>
+      <button class="cat-pill" data-filter="dev">Editors</button>
+      <button class="cat-pill" data-filter="git">Git</button>
+      <button class="cat-pill" data-filter="automation">Ansible</button>
+      <button class="cat-pill" data-filter="starred">Starred (<span id="starredCount">0</span>)</button>
     </div>
   </div>
-  <div class="copy-toast" id="copyToast">
-     Command copied to clipboard!
-  </div>
+  <div class="copy-toast" id="copyToast"></div>
   <p id="empty" hidden>No matching commands.</p>
   <div class="columns-container" id="columns">
-    <div class="card" id="card-everyday-1"
-      data-search="everyday process cpu memory load top htop ps kill free df uptime" data-cat="process"
-      data-everyday="true">
-      <div class="card-title bash"
-       >
-        <span> 🔥 1. Server Health & Process Inspection</span>
-      </div>
+    <div class="card" id="card-everyday-1" data-cat="process" data-everyday="true">
+      <div class="card-title">Host health &amp; load</div>
       <div class="card-body">
-        <table>
-          <tr>
-            <th>Command</th>
-            <th>Usage / Daily Task</th>
-          </tr>
-          <tr>
-            <td class="cmd-cell">htop / top</td>
-            <td class="desc-cell">Interactive real-time CPU, RAM & process monitor</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">ps aux | grep &lt;name&gt;</td>
-            <td class="desc-cell">Find running process details & PID by name</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">kill -9 &lt;PID&gt;</td>
-            <td class="desc-cell">Force kill frozen process by PID</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">free -h</td>
-            <td class="desc-cell">Check RAM usage & swap memory in GB/MB</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">df -h</td>
-            <td class="desc-cell">Check disk space usage across all filesystems</td>
-          </tr>
-          <tr>
+          <table>
+            <tr>
             <td class="cmd-cell">uptime</td>
             <td class="desc-cell">System load averages (1, 5, 15 min) and uptime</td>
           </tr>
-        </table>
+            <tr>
+            <td class="cmd-cell">htop / top</td>
+            <td class="desc-cell">Interactive real-time CPU, RAM & process monitor</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">free -h</td>
+            <td class="desc-cell">Check RAM usage & swap memory in GB/MB</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">ps aux | grep &lt;name&gt;</td>
+            <td class="desc-cell">Find running process details & PID by name</td>
+          </tr>
+          </table>
       </div>
     </div>
-    <div class="card" id="card-everyday-2"
-      data-search="everyday network ports ss netstat curl ping ip dig traceroute nc ttfb latency ssl" data-cat="network"
-      data-everyday="true">
-      <div class="card-title awk"
-       >
-        <span> 🔥 2. Network, Ports & Connection Profiling</span>
-      </div>
+    <div class="card" id="card-everyday-3" data-cat="services" data-everyday="true">
+      <div class="card-title">Service status &amp; logs</div>
       <div class="card-body">
-        <table>
-          <tr>
-            <th>Command</th>
-            <th>Usage / Daily Task</th>
-          </tr>
-          <tr>
-            <td class="cmd-cell">ss -tulpn</td>
-            <td class="desc-cell">List all listening TCP/UDP ports & socket PIDs</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">curl -ivs -o /dev/null -w "DNS: %{time_namelookup}s | TLS: %{time_appconnect}s | TTFB: %{time_starttransfer}s | Total: %{time_total}s\n" $URL</td>
-            <td class="desc-cell"><strong>Zen Latency Breakdown</strong>: Pinpoint exact HTTP delay (DNS vs SSL vs backend TTFB)</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">curl -Iv &lt;URL&gt;</td>
-            <td class="desc-cell">Test HTTP headers, SSL certificate & status code</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">ping -c 4 &lt;host&gt; / ip a</td>
-            <td class="desc-cell">Test network ping latency / Show IP interfaces</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">dig +short &lt;domain&gt;</td>
-            <td class="desc-cell">Quick DNS A record lookup for domain</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">nc -zvw3 &lt;host&gt; &lt;port&gt;</td>
-            <td class="desc-cell">Test remote TCP connection timeout to port</td>
-          </tr>
-        </table>
-      </div>
-    </div>
-    <div class="card" id="card-everyday-3" data-search="everyday logs service systemctl journalctl tail grep"
-      data-cat="storage" data-everyday="true">
-      <div class="card-title sed"
-       >
-        <span> 🔥 3. Systemd Services & Log Tracing</span>
-      </div>
-      <div class="card-body">
-        <table>
-          <tr>
-            <th>Command</th>
-            <th>Usage / Daily Task</th>
-          </tr>
-          <tr>
+          <table>
+            <tr>
             <td class="cmd-cell">systemctl status &lt;svc&gt;</td>
             <td class="desc-cell">Check runtime status of systemd service</td>
           </tr>
-          <tr>
+            <tr>
             <td class="cmd-cell">systemctl restart &lt;svc&gt;</td>
             <td class="desc-cell">Restart service immediately</td>
           </tr>
-          <tr>
-            <td class="cmd-cell">journalctl -u &lt;svc&gt; -f --tail=100</td>
-            <td class="desc-cell">Follow live logs for specific service</td>
-          </tr>
-          <tr>
+            <tr>
+              <td class="cmd-cell">journalctl -u service_name -n 50 --no-pager</td>
+              <td class="desc-cell">Print last 50 log lines for a specific service</td>
+            </tr>
+            <tr><td class="cmd-cell">journalctl -u &lt;svc&gt; -n 100 -f</td><td class="desc-cell">Show the last 100 entries, then follow new messages.</td></tr>
+            <tr>
+              <td class="cmd-cell">journalctl -p err..emerg -xn 30</td>
+              <td class="desc-cell">View last 30 system logs filtered by error priority</td>
+            </tr>
+            <tr>
             <td class="cmd-cell">journalctl -xe</td>
             <td class="desc-cell">View recent system error & failure logs</td>
           </tr>
-          <tr>
+            <tr>
             <td class="cmd-cell">tail -f /var/log/syslog</td>
             <td class="desc-cell">Follow live system log stream</td>
           </tr>
-          <tr>
+            <tr>
             <td class="cmd-cell">grep -rn "ERROR" /var/log/</td>
             <td class="desc-cell">Search recursive error strings in logs</td>
           </tr>
-        </table>
+          </table>
       </div>
     </div>
-    <div class="card" id="card-everyday-4" data-search="everyday disk storage lsblk du tar rsync chmod chown lsof deleted proc fd truncate"
-      data-cat="storage" data-everyday="true">
-      <div class="card-title grep"
-       >
-        <span> 🔥 4. Disk Cleanup, Leaks & File Sync</span>
-      </div>
+    <div class="card" id="card-everyday-2" data-cat="network" data-everyday="true">
+      <div class="card-title">Connectivity, DNS &amp; ports</div>
       <div class="card-body">
-        <table>
-          <tr>
-            <th>Command</th>
-            <th>Usage / Daily Task</th>
+          <table>
+            <tr><td class="cmd-cell">ip a</td><td class="desc-cell">List interfaces and addresses.</td></tr>
+            <tr><td class="cmd-cell">ping -c 4 &lt;host&gt;</td><td class="desc-cell">Check reachability using ICMP.</td></tr>
+            <tr>
+            <td class="cmd-cell">dig +short &lt;domain&gt;</td>
+            <td class="desc-cell">Quick DNS A record lookup for domain</td>
           </tr>
-          <tr>
-            <td class="cmd-cell">lsof | grep deleted</td>
-            <td class="desc-cell"><strong>Find Deleted File Leaks</strong>: open files holding disk space after deletion</td>
+            <tr>
+            <td class="cmd-cell">nc -zvw3 &lt;host&gt; &lt;port&gt;</td>
+            <td class="desc-cell">Test remote TCP connection timeout to port</td>
           </tr>
-          <tr>
-            <td class="cmd-cell">&gt; /proc/$PID/fd/$FD</td>
-            <td class="desc-cell"><strong>Zero Truncate File Descriptor</strong>: reclaim disk space live without restarting process</td>
+            <tr>
+            <td class="cmd-cell">ss -tulpn</td>
+            <td class="desc-cell">List all listening TCP/UDP ports & socket PIDs</td>
           </tr>
-          <tr>
+            <tr>
+            <td class="cmd-cell">lsof -i :8080</td>
+            <td class="desc-cell">Show process listening on port 8080<div
+               >💡 <em>Mnemonic:
+                  <b>L</b>ist <b>S</b>et <b>O</b>pen <b>F</b>iles on Internet port</em></div>
+            </td>
+          </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="card-everyday-4" data-cat="storage" data-everyday="true">
+      <div class="card-title">Disk usage &amp; open files</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">df -h</td>
+            <td class="desc-cell">Check disk space usage across all filesystems</td>
+          </tr>
+            <tr><td class="cmd-cell">lsblk -f</td><td class="desc-cell">List block devices, filesystems and mount points.</td></tr>
+            <tr>
             <td class="cmd-cell">du -sh * | sort -rh | head -n 10</td>
             <td class="desc-cell">Find top 10 largest folders/files in dir</td>
           </tr>
-          <tr>
+            <tr>
+            <td class="cmd-cell">lsof | grep deleted</td>
+            <td class="desc-cell"><strong>Find Deleted File Leaks</strong>: open files holding disk space after deletion</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">fuser -v /mountpoint</td>
+            <td class="desc-cell">Identify processes blocking partition unmount or file locks<div
+               >💡 <em>Mnemonic:
+                  <b>fuser</b> File user process lock verbose</em></div>
+            </td>
+          </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="card-everyday-6" data-cat="process" data-everyday="true">
+      <div class="card-title">Memory pressure, CPU &amp; disk I/O</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">dmesg -T | grep -i oom</td>
+            <td class="desc-cell">Audit kernel OOM kills with real timestamps (<code>-T</code>)<div
+               >💡 <em>Mnemonic: <b>dmesg
+                    -T</b> Display Kernel timestamped OOM messages</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">cat /proc/meminfo | grep -E "MemAvailable|SUnreclaim"</td>
+            <td class="desc-cell">Check real available RAM &amp; kernel slab memory leaks<div
+               >💡 <em>Mnemonic: Kernel
+                  memory info breakdown</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">smem -r -k -s pss | head -10</td>
+            <td class="desc-cell">List top memory consumers by <strong>PSS</strong> (Proportional Set Size)<div
+               >💡 <em>Mnemonic:
+                  <b>smem</b> Shared Memory PSS report</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">iostat -xz 1 5</td>
+            <td class="desc-cell">Monitor disk utilization (<code>%util</code>) &amp; I/O wait latency
+              (<code>await</code>)<div>💡
+                <em>Mnemonic: <b>-x</b> Extended <b>-z</b> omit zero activity disk stats</em></div>
+            </td>
+          </tr>
+            <tr><td class="cmd-cell">pidstat -u 1 5</td><td class="desc-cell">Sample CPU usage by process every second for five samples.</td></tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-12" data-cat="process">
+      <div class="card-title">Find &amp; stop processes</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">pgrep -fl pattern</td>
+            <td class="desc-cell">Find matching processes with PIDs &amp; full command line arguments<div
+               >💡 <em>Mnemonic: <b>-f</b>
+                  Full string, <b>-l</b> List name &amp; PID</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">pstree -aps $PID</td>
+            <td class="desc-cell">Print process tree parentage &amp; args for PID<div
+               >💡 <em>Mnemonic:
+                  <b>P</b>rocess <b>S</b>tree <b>A</b>ll <b>P</b>ID <b>S</b>how</em></div>
+            </td>
+          </tr>
+            <tr><td class="cmd-cell">kill -TERM &lt;PID&gt;</td><td class="desc-cell">Request a graceful shutdown.</td></tr>
+            <tr>
+            <td class="cmd-cell">pkill -f pattern</td>
+            <td class="desc-cell">Signal/kill all processes matching target command string<div
+               >💡 <em>Mnemonic: <b>-f</b>
+                  Full pattern process kill</em></div>
+            </td>
+          </tr>
+            <tr><td class="cmd-cell">kill -KILL &lt;PID&gt;</td><td class="desc-cell">Last resort: stop immediately without cleanup.</td></tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-signals" data-cat="process">
+      <div class="card-title">Process signals</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">SIGHUP (1)</td>
+            <td class="desc-cell">Hangup / reload daemon configurations (hot reload)</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">SIGINT (2)</td>
+            <td class="desc-cell">Keyboard interrupt (default <code>Ctrl + c</code> action)</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">SIGKILL (9)</td>
+            <td class="desc-cell">Force kill immediately (non-catchable, non-ignorable)</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">SIGTERM (15)</td>
+            <td class="desc-cell">Default terminate (polite exit, allows cleanup)</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">SIGSTOP (19)</td>
+            <td class="desc-cell">Pause process execution queue (non-catchable)</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">SIGCONT (18)</td>
+            <td class="desc-cell">Resume execution of suspended STOP process</td>
+          </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-13" data-cat="process">
+      <div class="card-title">Trace &amp; profile a process</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">strace -c -p $PID</td>
+            <td class="desc-cell">Syscall summary histogram (find which syscall is hanging process)<div
+               >💡 <em>Mnemonic: <b>-c</b>
+                  Count syscall summary histogram</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">strace -fp $PID -e trace=file,network -s 512</td>
+            <td class="desc-cell">Live trace file/network syscalls with string preview<div
+               >💡 <em>Mnemonic: <b>-f</b>
+                  Follow forks, <b>-s</b> String size</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">perf top -p $PID</td>
+            <td class="desc-cell">Real-time function-level C/Java profiler without restarting app<div
+               >💡 <em>Mnemonic: Linux perf
+                  top CPU function profiler</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">strace -p $PID -f -e trace=network,openat</td>
+            <td class="desc-cell">Trace network &amp; openat system calls for PID<div
+               >💡 <em>Mnemonic:
+                  <b>S</b>yscall <b>TRACE</b> process ID</em></div>
+            </td>
+          </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-38" data-cat="process">
+      <div class="card-title">System-wide syscall tracing</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">bpftrace -e 'tracepoint:syscalls:sys_enter_* {@[probe]=count()}'</td>
+            <td class="desc-cell"><strong>Linux eBPF (DTrace equivalent)</strong>: trace kernel syscall probes<div
+               >💡 <em>Mnemonic: eBPF Linux
+                  dynamic kernel tracer</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">dtrace -n 'syscall:::entry {@[execname]=count()}'</td>
+            <td class="desc-cell"><strong>Native DTrace (macOS/BSD)</strong>: aggregate syscalls per executable<div
+               >💡 <em>Mnemonic: Dynamic
+                  Trace probe count</em></div>
+            </td>
+          </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-http" data-cat="network">
+      <div class="card-title">HTTP timing &amp; TLS</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">curl -Iv &lt;URL&gt;</td>
+            <td class="desc-cell">Test HTTP headers, SSL certificate & status code</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">curl -ivs -o /dev/null -w "DNS: %{time_namelookup}s | TLS: %{time_appconnect}s | TTFB: %{time_starttransfer}s | Total: %{time_total}s\n" $URL</td>
+            <td class="desc-cell">Elapsed time from request start to each milestone, in seconds.</td>
+          </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-14" data-cat="network">
+      <div class="card-title">Sockets &amp; packet capture</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">ss -tulanp</td>
+            <td class="desc-cell">Audit active sockets (TCP, UDP, Listeners, PIDs)<div
+               >💡 <em>Mnemonic: <b>T</b>cp
+                  <b>U</b>dp <b>L</b>isten <b>A</b>ll <b>N</b>umeric <b>P</b>id</em></div>
+            </td>
+          </tr>
+            <tr><td class="cmd-cell">ss -s</td><td class="desc-cell">Summarise socket counts by protocol.</td></tr>
+            <tr>
+            <td class="cmd-cell">nc -w 3 10.0.0.1 80</td>
+            <td class="desc-cell">Probe HTTP header banner with a 3s timeout limit<div
+               >💡 <em>Mnemonic: <b>-w
+                    3</b> Wait timeout 3 seconds</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">tcpdump -i eth0 -A port 80</td>
+            <td class="desc-cell">Sniff ASCII payload traffic passing on port 80<div
+               >💡 <em>Mnemonic: <b>-A</b>
+                  Print ASCII payload packets</em></div>
+            </td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">tcpdump -i any host 1.1.1.1</td>
+            <td class="desc-cell">Monitor all interface packets targetting IP 1.1.1.1<div
+               >💡 <em>Mnemonic: <b>-i
+                    any</b> Sniff all network interfaces</em></div>
+            </td>
+          </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-files" data-cat="storage">
+      <div class="card-title">Permissions, archives &amp; sync</div>
+      <div class="card-body">
+          <table>
+            <tr><td class="cmd-cell">chmod 755 &lt;file&gt;</td><td class="desc-cell">Grant owner full access and everyone else read and execute.</td></tr>
+            <tr>
             <td class="cmd-cell">tar -czvf app.tar.gz folder/</td>
             <td class="desc-cell">Compress directory into tar.gz archive</td>
           </tr>
-          <tr>
+            <tr>
             <td class="cmd-cell">rsync -avzP src/ user@host:/dest/</td>
             <td class="desc-cell">Fast sync files/folders over SSH with progress</td>
           </tr>
-          <tr>
-            <td class="cmd-cell">chmod 755 &lt;file&gt; / lsblk -f</td>
-            <td class="desc-cell">Set permissions / Display disk block filesystems</td>
-          </tr>
-        </table>
+          </table>
       </div>
     </div>
-    <div class="card" id="card-everyday-6" data-search="everyday emergency oom dmesg smem pss pidstat iostat strace bpftrace profiling syscalls memory leak"
-      data-cat="process" data-everyday="true">
-      <div class="card-title bash"
-       >
-        <span> 🔥 5. Emergency Prod Firefighting</span>
-      </div>
+    <div class="card" id="sys-card-split" data-cat="storage">
+      <div class="card-title">Split large files</div>
       <div class="card-body">
-        <table>
-          <tr>
-            <th>Command</th>
-            <th>Usage / Daily Task</th>
-          </tr>
-          <tr>
-            <td class="cmd-cell">dmesg -T | grep -i oom</td>
-            <td class="desc-cell"><strong>Kernel OOM Kills Audit</strong>: view timestamped out-of-memory process kills</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">smem -r -k -s pss | head -10</td>
-            <td class="desc-cell"><strong>PSS Memory Audit</strong>: list top processes by real proportional RAM footprint</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">pidstat -u 1 5 / iostat -xz 1 5</td>
-            <td class="desc-cell">Profile CPU thread usage &amp; disk I/O wait latency</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">strace -c -p $PID</td>
-            <td class="desc-cell"><strong>Syscall Summary Histogram</strong>: find which system call is freezing your app</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">bpftrace -e 'tracepoint:syscalls:sys_enter_* {@[probe]=count()}'</td>
-            <td class="desc-cell"><strong>Linux eBPF Tracing</strong>: dynamic kernel probe counter without overhead</td>
-          </tr>
-        </table>
+          <table>
+            <tr>
+              <td class="cmd-cell">split -b 500M huge.log part_</td>
+              <td class="desc-cell">Split large log into 500MB chunk files<div
+                 >💡 <em>Mnemonic:
+                    <b>-b</b> <b>B</b>yte size chunking (MB)</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">split -l 100000 huge.log part_</td>
+              <td class="desc-cell">Split large log into 100,000 line chunk files<div
+                 >💡 <em>Mnemonic:
+                    <b>-l</b> <b>L</b>ine count chunking</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">split -d -l 50000 huge.log part_</td>
+              <td class="desc-cell">Split file with numeric suffixes (part_00, part_01)<div
+                 >💡 <em>Mnemonic:
+                    <b>-d</b> <b>D</b>igit numerical suffix</em></div>
+              </td>
+            </tr>
+          </table>
       </div>
     </div>
-    <div class="card" id="card-everyday-5" data-search="everyday vim tmux shortcuts save quit detach attach" data-cat="editor" data-everyday="true">
-      <div class="card-title vim">
-        <span> 🔥 6. Vim & Tmux Emergency Keys</span>
-      </div>
+    <div class="card" id="card-everyday-7" data-cat="shell" data-everyday="true">
+      <div class="card-title">Bash shortcuts</div>
       <div class="card-body">
-        <table>
-          <tr><th>Key / Cmd</th><th>Action</th></tr>
-          <tr><td class="cmd-cell">:wq  /  :q!</td><td class="desc-cell">Save & Quit  /  Force Quit without saving</td></tr>
-          <tr><td class="cmd-cell">/pattern  +  n / N</td><td class="desc-cell">Search forward  +  jump next/previous match</td></tr>
-          <tr><td class="cmd-cell">%s/old/new/g</td><td class="desc-cell">Substitute all occurrences in current file</td></tr>
-          <tr><td class="cmd-cell">u</td><td class="desc-cell">Undo last edit in Vim</td></tr>
-          <tr><td class="cmd-cell">Ctrl+b d</td><td class="desc-cell">Detach active Tmux session safely</td></tr>
-          <tr><td class="cmd-cell">tmux attach -t dev</td><td class="desc-cell">Reattach to running Tmux session 'dev'</td></tr>
-        </table>
-      </div>
-    </div>
-    <div class="card" id="card-everyday-7" data-search="everyday insane bash cli power shortcuts editor history arguments cd minus sudo typo history disown" data-cat="shell" data-everyday="true">
-      <div class="card-title bash">
-        <span> 🔥 7. Insane Bash CLI Power Tricks</span>
-      </div>
-      <div class="card-body">
-        <table>
-          <tr><th>Shortcut / Command</th><th>Insane Daily Power Trick</th></tr>
-          <tr>
+          <table>
+            <tr>
             <td class="cmd-cell">Ctrl + x ➔ Ctrl + e</td>
             <td class="desc-cell"><strong>Edit Prompt in Vim</strong>: Open current command line directly in Vim editor to write multiline scripts &amp; loops!</td>
           </tr>
-          <tr>
+            <tr>
             <td class="cmd-cell">Alt + .  (or Esc .)</td>
             <td class="desc-cell"><strong>Paste Last Argument</strong>: Cycle &amp; paste arguments from previous commands instantly</td>
           </tr>
-          <tr>
+            <tr>
             <td class="cmd-cell">cd -</td>
             <td class="desc-cell"><strong>Directory Ping-Pong</strong>: Toggle back to previous directory immediately</td>
           </tr>
-          <tr>
+            <tr>
             <td class="cmd-cell">sudo !!</td>
             <td class="desc-cell"><strong>Instant Sudo Re-run</strong>: Fix <code>permission denied</code> by re-running last command as root</td>
           </tr>
-          <tr>
-            <td class="cmd-cell">^old^new</td>
-            <td class="desc-cell"><strong>Typo Fixer</strong>: Re-run last command substituting <code>old</code> with <code>new</code> (e.g. <code>^sl^ls</code>)</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">&lt;space&gt; command</td>
-            <td class="desc-cell"><strong>Secret History Mode</strong>: Leading space prevents command &amp; passwords from saving to <code>~/.bash_history</code></td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">disown -h %1</td>
-            <td class="desc-cell"><strong>Survive Terminal Exit</strong>: Keep background job 1 running even if terminal closes (SIGHUP immune)</td>
-          </tr>
-        </table>
+            <tr><td class="cmd-cell">fc</td><td class="desc-cell">Edit and run the previous command.</td></tr>
+          </table>
       </div>
     </div>
-    <div class="card" id="card-everyday-8" data-search="everyday insane vim tricks visual block column prepend text objects clipboard jump history registers calculator shell filter" data-cat="editor" data-everyday="true">
-      <div class="card-title vim">
-        <span> 🔥 8. Insane Vim Editing Power Tricks</span>
-      </div>
+    <div class="card" id="sys-card-36" data-cat="shell">
+      <div class="card-title">Background jobs</div>
       <div class="card-body">
-        <table>
-          <tr><th>Key Combination</th><th>Insane Speed Editing Trick</th></tr>
-          <tr>
-            <td class="cmd-cell">Ctrl+v ➔ I ➔ # ➔ Esc Esc</td>
-            <td class="desc-cell"><strong>Visual Block Column Prepend</strong>: Comment out or prepend text on 50 lines simultaneously!</td>
+          <table>
+            <tr>
+            <td class="cmd-cell">Ctrl + z</td>
+            <td class="desc-cell">Suspend current foreground process (sends <code>SIGTSTP</code>)<div
+               >💡 <em>Mnemonic:
+                  <b>Ctrl+Z</b> Zzz suspend process</em></div>
+            </td>
           </tr>
-          <tr>
-            <td class="cmd-cell">ci"  /  ci(  /  ci{</td>
-            <td class="desc-cell"><strong>Change Inside Quotes/Brackets</strong>: Wipe inner content of quotes/braces and start insert mode</td>
+            <tr>
+            <td class="cmd-cell">jobs -l</td>
+            <td class="desc-cell">List active background jobs with status &amp; PIDs<div
+               >💡 <em>Mnemonic: <b>-l</b>
+                  List long job details with PID</em></div>
+            </td>
           </tr>
-          <tr>
-            <td class="cmd-cell">da"  /  da{</td>
-            <td class="desc-cell"><strong>Delete Around Quotes/Brackets</strong>: Delete quotes/brackets AND all enclosed text</td>
+            <tr>
+            <td class="cmd-cell">fg %n / bg %n</td>
+            <td class="desc-cell">Resume job <code>n</code> in the foreground / background<div
+               >💡 <em>Mnemonic: <b>fg</b>
+                  Foreground / <b>bg</b> Background</em></div>
+            </td>
           </tr>
-          <tr>
-            <td class="cmd-cell">"+y  /  "+p</td>
-            <td class="desc-cell"><strong>System Clipboard Sync</strong>: Copy/Paste directly between Vim and Windows/Mac system clipboard</td>
+            <tr>
+            <td class="cmd-cell">disown -h %n</td>
+            <td class="desc-cell">Keep job <code>n</code> running on shell exit (immune to <code>SIGHUP</code>)<div
+               >💡 <em>Mnemonic: Disown
+                  process from terminal SIGHUP</em></div>
+            </td>
           </tr>
-          <tr>
-            <td class="cmd-cell">Ctrl + o  /  Ctrl + i</td>
-            <td class="desc-cell"><strong>Jump History</strong>: Move cursor backwards / forwards through edit locations across files</td>
+            <tr>
+            <td class="cmd-cell">nohup cmd &amp;</td>
+            <td class="desc-cell">Run command immune to hangups, logging to <code>nohup.out</code>
+              <div>💡 <em>Mnemonic: <b>No
+                    HUP</b> hangup on exit</em></div>
+            </td>
           </tr>
-          <tr>
-            <td class="cmd-cell">"_dd</td>
-            <td class="desc-cell"><strong>Black Hole Register Delete</strong>: Delete line without overwriting your copied clipboard buffer</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Ctrl + r ➔ =</td>
-            <td class="desc-cell"><strong>Inline Vim Calculator</strong>: Type equations in insert mode (e.g. <code>1024*8</code>) to output result <code>8192</code></td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">:'&lt;,'&gt;!sort</td>
-            <td class="desc-cell"><strong>Shell Filter Selection</strong>: Pipe highlighted visual lines through shell tools (<code>sort</code>, <code>uniq</code>, <code>jq</code>)</td>
-          </tr>
-        </table>
+          </table>
       </div>
     </div>
-    <div class="card"
-      data-search="bash cli prompt shortcuts readline cursor editing kill yank line movement undo edit vi mode escape normal command">
-      <div class="card-title bash">
-        <span> Bash Line Editing (Vi Mode)</span>
-      </div>
+    <div class="card" id="sys-card-8" data-cat="shell">
+      <div class="card-title">Vi mode: edit the command line</div>
       <div class="card-body">
-        <div class="card-subhead">Enable Vi Mode</div>
+          <div class="card-subhead">Enable Vi Mode</div>
         <pre><code><span class="cm"># Enable Vi keybindings in current terminal session:</span>
 set -o vi
 <span class="cm"># Make permanent in ~/.inputrc:</span>
@@ -476,13 +610,10 @@ set editing-mode vi</code></pre>
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="bash history vi navigation search bang commands arguments rerun substitution typo index first argument last argument">
-      <div class="card-title bash">
-        <span> Bash History (Vi &amp; Bangs)</span>
-      </div>
+    <div class="card" id="sys-card-9" data-cat="shell">
+      <div class="card-title">Command history &amp; expansion</div>
       <div class="card-body">
-        <div class="card-subhead">Vi History Navigation (Press Esc)</div>
+          <div class="card-subhead">Vi History Navigation (Press Esc)</div>
         <table>
           <tr>
             <th>Key / Cmd</th>
@@ -627,13 +758,10 @@ set editing-mode vi</code></pre>
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="bash options safety set flags errexit nounset pipefail xtrace default assert replacements">
-      <div class="card-title bash">
-        <span> Bash Options &amp; Params</span>
-      </div>
+    <div class="card" id="sys-card-10" data-cat="shell">
+      <div class="card-title">Shell options &amp; parameters</div>
       <div class="card-body">
-        <div class="card-subhead">Safety Flags (shorthand: set -euo pipefail)</div>
+          <div class="card-subhead">Safety Flags (shorthand: set -euo pipefail)</div>
         <table>
           <tr>
             <td class="cmd-cell">set -o errexit / -e</td>
@@ -725,13 +853,10 @@ set editing-mode vi</code></pre>
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="bash redirection streams stdout stderr piping subshells process substitution diff comparison">
-      <div class="card-title bash">
-        <span> Redirection &amp; Streams</span>
-      </div>
+    <div class="card" id="sys-card-11" data-cat="shell">
+      <div class="card-title">Redirection &amp; streams</div>
       <div class="card-body">
-        <table>
+          <table>
           <tr>
             <th>Syntax / Redirection</th>
             <th>Behavior Description</th>
@@ -773,607 +898,67 @@ set editing-mode vi</code></pre>
 diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span> <span class="flag">&lt;(</span>curl -s api.com/v2<span class="flag">)</span></code></pre>
       </div>
     </div>
-    <div class="card" data-search="process job control signals tracing ports hierarchy lsof ss strace kill pstree">
-      <div class="card-title bash">
-        <span> Processes &amp; Signal Audits</span>
-      </div>
+    <div class="card" id="sys-card-34" data-cat="text" data-everyday="true">
+      <div class="card-title">Filter application logs</div>
       <div class="card-body">
-        <div class="card-subhead">Job Operations</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">Ctrl + z</td>
-            <td class="desc-cell">Suspend current foreground process (sends <code>SIGTSTP</code>)<div
-               >💡 <em>Mnemonic:
-                  <b>Ctrl+Z</b> Zzz suspend process</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">jobs -l</td>
-            <td class="desc-cell">List active background jobs with status &amp; PIDs<div
-               >💡 <em>Mnemonic: <b>-l</b>
-                  List long job details with PID</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">fg %n / bg %n</td>
-            <td class="desc-cell">Resume job <code>n</code> in the foreground / background<div
-               >💡 <em>Mnemonic: <b>fg</b>
-                  Foreground / <b>bg</b> Background</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">disown -h %n</td>
-            <td class="desc-cell">Keep job <code>n</code> running on shell exit (immune to <code>SIGHUP</code>)<div
-               >💡 <em>Mnemonic: Disown
-                  process from terminal SIGHUP</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">nohup cmd &amp;</td>
-            <td class="desc-cell">Run command immune to hangups, logging to <code>nohup.out</code>
-              <div>💡 <em>Mnemonic: <b>No
-                    HUP</b> hangup on exit</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Process Inspection &amp; System Tracing</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">pgrep -fl pattern</td>
-            <td class="desc-cell">Find matching processes with PIDs &amp; full command line arguments<div
-               >💡 <em>Mnemonic: <b>-f</b>
-                  Full string, <b>-l</b> List name &amp; PID</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">pkill -f pattern</td>
-            <td class="desc-cell">Signal/kill all processes matching target command string<div
-               >💡 <em>Mnemonic: <b>-f</b>
-                  Full pattern process kill</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">lsof -i :8080</td>
-            <td class="desc-cell">Show process listening on port 8080<div
-               >💡 <em>Mnemonic:
-                  <b>L</b>ist <b>S</b>et <b>O</b>pen <b>F</b>iles on Internet port</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">ss -tulanp</td>
-            <td class="desc-cell">Socket listeners: TCP, UDP, Listening, Numeric, PID<div
-               >💡 <em>Mnemonic: <b>T</b>cp
-                  <b>U</b>dp <b>L</b>isten <b>A</b>ll <b>N</b>umeric <b>P</b>id</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">strace -p $PID -f -e trace=network,openat</td>
-            <td class="desc-cell">Trace network &amp; openat system calls for PID<div
-               >💡 <em>Mnemonic:
-                  <b>S</b>yscall <b>TRACE</b> process ID</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">bpftrace -e 'tracepoint:syscalls:sys_enter_* {@[probe]=count()}'</td>
-            <td class="desc-cell"><strong>Linux eBPF (DTrace equivalent)</strong>: trace kernel syscall probes<div
-               >💡 <em>Mnemonic: eBPF Linux
-                  dynamic kernel tracer</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">dtrace -n 'syscall:::entry {@[execname]=count()}'</td>
-            <td class="desc-cell"><strong>Native DTrace (macOS/BSD)</strong>: aggregate syscalls per executable<div
-               >💡 <em>Mnemonic: Dynamic
-                  Trace probe count</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">pstree -aps $PID</td>
-            <td class="desc-cell">Print process tree parentage &amp; args for PID<div
-               >💡 <em>Mnemonic:
-                  <b>P</b>rocess <b>S</b>tree <b>A</b>ll <b>P</b>ID <b>S</b>how</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Signal Codes (kill -[SIG] PID)</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">SIGHUP (1)</td>
-            <td class="desc-cell">Hangup / reload daemon configurations (hot reload)</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">SIGINT (2)</td>
-            <td class="desc-cell">Keyboard interrupt (default <code>Ctrl + c</code> action)</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">SIGKILL (9)</td>
-            <td class="desc-cell">Force kill immediately (non-catchable, non-ignorable)</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">SIGTERM (15)</td>
-            <td class="desc-cell">Default terminate (polite exit, allows cleanup)</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">SIGSTOP (19)</td>
-            <td class="desc-cell">Pause process execution queue (non-catchable)</td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">SIGCONT (18)</td>
-            <td class="desc-cell">Resume execution of suspended STOP process</td>
-          </tr>
-        </table>
+          <table>
+            <tr>
+              <td class="cmd-cell">grep -C 5 "ERROR" log.txt</td>
+              <td class="desc-cell">Show match with 5 lines of <strong>Context</strong> (before &amp; after)<div
+                 >💡 <em>Mnemonic:
+                    <b>-C</b> Context lines surrounding match</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">grep -v "DEBUG\|INFO" log.txt</td>
+              <td class="desc-cell">Invert match: <strong>exclude</strong> debug and info noise<div
+                 >💡 <em>Mnemonic:
+                    <b>-v</b> In<b>v</b>ert / negative filter</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">grep -c "FATAL" log.txt</td>
+              <td class="desc-cell">Fast count occurrences of pattern in huge files<div
+                 >💡 <em>Mnemonic:
+                    <b>-c</b> <b>C</b>ount total matches only</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">sed -n '50,100p' log.txt</td>
+              <td class="desc-cell">Print line range 50 to 100 of output<div
+                 >💡 <em>Mnemonic:
+                    <b>-n</b> quiet + range <b>p</b>rint</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">awk '{print $1}' log.txt | sort | uniq -c | sort -nr | head</td>
+              <td class="desc-cell">Extract 1st col (IPs), count uniques, show top 10<div
+                 >💡 <em>Mnemonic: Extract
+                    ➔ Sort ➔ <b>Uniq -c</b> ➔ Top ranking</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">awk -F',' '$3 &gt; 500 {print $1, $3}' data.csv</td>
+              <td class="desc-cell">Extract columns from CSV where col 3 exceeds 500<div
+                 >💡 <em>Mnemonic:
+                    <b>-F</b> Field separator comma + condition</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">awk -F' ' '$4 &gt;= "12:00:00" &amp;&amp; $4 &lt;= "13:00:00"' log.txt</td>
+              <td class="desc-cell">Filter and display log lines matching specific time slot</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">awk '/ERROR|critical|failed/ {print NR, $0}' log.txt</td>
+              <td class="desc-cell">Parse files and print error lines along with their line numbers</td>
+            </tr>
+          </table>
       </div>
     </div>
-    <div class="card"
-      data-search="emergency prod incident production firefighting oom disk space leaks deleted files socket backlog latency strace perf pidstat iostat smem lock freeze memory oom-killer process debugging profiling">
-      <div class="card-title bash"
-       >
-        <span> Emergency Prod Debugging</span>
-      </div>
+    <div class="card" id="sys-card-18" data-cat="text">
+      <div class="card-title">grep &amp; regular expressions</div>
       <div class="card-body">
-        <div class="card-subhead">Memory &amp; OOM Killer Audits</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">dmesg -T | grep -i oom</td>
-            <td class="desc-cell">Audit kernel OOM kills with real timestamps (<code>-T</code>)<div
-               >💡 <em>Mnemonic: <b>dmesg
-                    -T</b> Display Kernel timestamped OOM messages</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">smem -r -k -s pss | head -10</td>
-            <td class="desc-cell">List top memory consumers by <strong>PSS</strong> (Proportional Set Size)<div
-               >💡 <em>Mnemonic:
-                  <b>smem</b> Shared Memory PSS report</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">cat /proc/meminfo | grep -E "MemAvailable|SUnreclaim"</td>
-            <td class="desc-cell">Check real available RAM &amp; kernel slab memory leaks<div
-               >💡 <em>Mnemonic: Kernel
-                  memory info breakdown</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Disk Space Leaks &amp; File Locks</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">lsof | grep deleted</td>
-            <td class="desc-cell">Find open file descriptors holding space of deleted files<div
-               >💡 <em>Mnemonic:
-                  <b>lsof</b> List open deleted files holding disk space</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">&gt; /proc/$PID/fd/$FD</td>
-            <td class="desc-cell">Truncate open deleted file to 0 bytes without stopping process<div
-               >💡 <em>Mnemonic: Truncate
-                  file descriptor to zero</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">fuser -v /mountpoint</td>
-            <td class="desc-cell">Identify processes blocking partition unmount or file locks<div
-               >💡 <em>Mnemonic:
-                  <b>fuser</b> File user process lock verbose</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">iostat -xz 1 5</td>
-            <td class="desc-cell">Monitor disk utilization (<code>%util</code>) &amp; I/O wait latency
-              (<code>await</code>)<div>💡
-                <em>Mnemonic: <b>-x</b> Extended <b>-z</b> omit zero activity disk stats</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">CPU Bottlenecks &amp; Syscall Tracing</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">pidstat -u 1 5 / -d 1 5</td>
-            <td class="desc-cell">Per-process CPU &amp; disk I/O breakdown (find thread hogging CPU)<div
-               >💡 <em>Mnemonic:
-                  <b>pidstat</b> Process CPU &amp; Disk stats interval</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">strace -c -p $PID</td>
-            <td class="desc-cell">Syscall summary histogram (find which syscall is hanging process)<div
-               >💡 <em>Mnemonic: <b>-c</b>
-                  Count syscall summary histogram</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">strace -fp $PID -e trace=file,network -s 512</td>
-            <td class="desc-cell">Live trace file/network syscalls with string preview<div
-               >💡 <em>Mnemonic: <b>-f</b>
-                  Follow forks, <b>-s</b> String size</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">perf top -p $PID</td>
-            <td class="desc-cell">Real-time function-level C/Java profiler without restarting app<div
-               >💡 <em>Mnemonic: Linux perf
-                  top CPU function profiler</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Network Queues &amp; Latency Bottlenecks</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">ss -tulpn / ss -s</td>
-            <td class="desc-cell">Audit socket queues (non-zero <code>Recv-Q</code> = app thread backlog)<div
-               >💡 <em>Mnemonic: <b>ss
-                    -s</b> Summary / <b>Recv-Q</b> Backlog</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">curl -ivs -o /dev/null -w "DNS: %{time_namelookup}s \| TLS: %{time_appconnect}s \|
-              TTFB: %{time_starttransfer}s \| Total: %{time_total}s\n" $URL</td>
-            <td class="desc-cell">Pinpoint exact HTTP latency delay (DNS vs TLS vs backend TTFB)<div
-               >💡 <em>Mnemonic: <b>curl
-                    -w</b> Write-out HTTP timing metrics</em></div>
-            </td>
-          </tr>
-        </table>
-      </div>
-    </div>
-    <div class="card" data-search="network sockets packet tcpdump netcat nc banner port scanner scan payload tcp udp">
-      <div class="card-title bash">
-        <span> Network Diagnostics</span>
-      </div>
-      <div class="card-body">
-        <table>
-          <tr>
-            <th>Diagnostic CLI</th>
-            <th>Target Behavior / Mnemonic</th>
-          </tr>
-          <tr>
-            <td class="cmd-cell">ss -tulanp</td>
-            <td class="desc-cell">Audit active sockets (TCP, UDP, Listeners, PIDs)<div
-               >💡 <em>Mnemonic: <b>T</b>cp
-                  <b>U</b>dp <b>L</b>isten <b>A</b>ll <b>N</b>umeric <b>P</b>id</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">nc -zv 10.0.0.1 22-80</td>
-            <td class="desc-cell">Scan ports 22 to 80 (z: zero-IO, v: verbose)<div
-               >💡 <em>Mnemonic: <b>-z</b>
-                  Zero-IO probe, <b>-v</b> Verbose banner</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">nc -w 3 10.0.0.1 80</td>
-            <td class="desc-cell">Probe HTTP header banner with a 3s timeout limit<div
-               >💡 <em>Mnemonic: <b>-w
-                    3</b> Wait timeout 3 seconds</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tcpdump -i eth0 -A port 80</td>
-            <td class="desc-cell">Sniff ASCII payload traffic passing on port 80<div
-               >💡 <em>Mnemonic: <b>-A</b>
-                  Print ASCII payload packets</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tcpdump -i any host 1.1.1.1</td>
-            <td class="desc-cell">Monitor all interface packets targetting IP 1.1.1.1<div
-               >💡 <em>Mnemonic: <b>-i
-                    any</b> Sniff all network interfaces</em></div>
-            </td>
-          </tr>
-        </table>
-      </div>
-    </div>
-    <div class="card" data-search="tmux sessions nested sockets pair programming rename detach attach list server kill">
-      <div class="card-title tmux">
-        <span> Tmux Session Control</span>
-      </div>
-      <div class="card-body">
-        <div class="card-subhead">CLI Session Controls</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">tmux new -s $S</td>
-            <td class="desc-cell">Create named session <code>$S</code>
-              <div>💡 <em>Mnemonic:
-                  <b>-s</b> Session name</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tmux attach -t $S</td>
-            <td class="desc-cell">Attach to session <code>$S</code>
-              <div>💡 <em>Mnemonic:
-                  <b>-t</b> Target session</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tmux attach -d -t $S</td>
-            <td class="desc-cell">Attach and detach all other clients (steal focus)<div
-               >💡 <em>Mnemonic: <b>-d</b>
-                  Detach others</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tmux ls</td>
-            <td class="desc-cell">List active tmux sessions<div
-               >💡 <em>Mnemonic: <b>ls</b>
-                  List sessions</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tmux kill-session -t $S</td>
-            <td class="desc-cell">Kill session named <code>$S</code>
-              <div>💡 <em>Mnemonic: Kill
-                  target session</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tmux kill-server</td>
-            <td class="desc-cell">Kill all sessions and tmux daemon<div
-               >💡 <em>Mnemonic: Kill full
-                  daemon server</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Pair Programming Socket Sharing</div>
-        <pre><code><span class="cm"># Host spins up session on a shared socket:</span>
-tmux -S /tmp/shared_socket new -s pair_session
-chmod 777 /tmp/shared_socket
-<span class="cm"># Peer connects to socket directly:</span>
-tmux -S /tmp/shared_socket attach -t pair_session</code></pre>
-        <div class="card-subhead">Nested Sessions</div>
-        <ul class="card-list">
-          <li>When inside a remote Tmux (e.g. SSH):</li>
-          <li>Pressing <code>Prefix</code> (Local) targets local window</li>
-          <li>Pressing <code>Prefix</code> twice targets remote nested session</li>
-        </ul>
-        <div class="card-subhead">Interactive Key Bindings (Prefix = Ctrl+b)</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">Prefix + d</td>
-            <td class="desc-cell"><strong>Detach</strong> client from current active session<div
-               >💡 <em>Mnemonic:
-                  <b>d</b>etach session</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + $</td>
-            <td class="desc-cell">Rename current active session<div
-               >💡 <em>Mnemonic: <b>$</b>
-                  Session string rename</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + s</td>
-            <td class="desc-cell">Interactive session selection picker<div
-               >💡 <em>Mnemonic:
-                  <b>s</b>essions picker</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + c</td>
-            <td class="desc-cell"><strong>Create</strong> a new window<div
-               >💡 <em>Mnemonic:
-                  <b>c</b>reate window</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + ,</td>
-            <td class="desc-cell">Rename active window<div
-               >💡 <em>Mnemonic: Comma
-                  prompt rename</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + p / n</td>
-            <td class="desc-cell">Switch to <strong>previous</strong> / <strong>next</strong> window<div
-               >💡 <em>Mnemonic:
-                  <b>p</b>revious / <b>n</b>ext window</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + w</td>
-            <td class="desc-cell">Interactive window picker<div
-               >💡 <em>Mnemonic:
-                  <b>w</b>indow tree list</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + &amp;</td>
-            <td class="desc-cell">Kill active window<div
-               >💡 <em>Mnemonic: Ampersand
-                  kill window</em></div>
-            </td>
-          </tr>
-        </table>
-      </div>
-    </div>
-    <div class="card"
-      data-search="tmux panes synchronize layouts zoom split join rotate config mode keys vi resize scrollback selection">
-      <div class="card-title tmux">
-        <span> Tmux Panes &amp; Sync</span>
-      </div>
-      <div class="card-body">
-        <div class="card-subhead">Pane Control Bindings</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">Prefix + %</td>
-            <td class="desc-cell">Split window <strong>vertically</strong> (left/right)<div
-               >💡 <em>Mnemonic: <b>%</b>
-                  splits left/right side-by-side</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + "</td>
-            <td class="desc-cell">Split window <strong>horizontally</strong> (top/bottom)<div
-               >💡 <em>Mnemonic: <b>"</b>
-                  splits top/bottom</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + o</td>
-            <td class="desc-cell">Switch cursor focus to next pane<div
-               >💡 <em>Mnemonic:
-                  <b>o</b>ther pane</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + x</td>
-            <td class="desc-cell">Kill active pane<div
-               >💡 <em>Mnemonic: <b>x</b>
-                  close pane</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + z</td>
-            <td class="desc-cell"><strong>Zoom</strong> current pane (toggle full screen)<div
-               >💡 <em>Mnemonic:
-                  <b>z</b>oom toggle fullscreen</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + !</td>
-            <td class="desc-cell">Break active pane out into a new separate window<div
-               >💡 <em>Mnemonic: <b>!</b>
-                  Bang pane out to window</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + Space</td>
-            <td class="desc-cell">Cycle layouts (even-vertical, main-horizontal, etc.)<div
-               >💡 <em>Mnemonic:
-                  <b>Space</b> cycle layout structures</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + Ctrl + o</td>
-            <td class="desc-cell">Rotate/orbit panes positions inside window<div
-               >💡 <em>Mnemonic: Orbit pane
-                  positions</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + Alt + Arrows</td>
-            <td class="desc-cell">Micro-adjust pane sizing<div
-               >💡 <em>Mnemonic: Alt micro
-                  resize</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Prefix + Ctrl + Arrows</td>
-            <td class="desc-cell">Adjust pane sizing in steps of 5 columns<div
-               >💡 <em>Mnemonic: Ctrl 5-col
-                  step resize</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">join-pane -s :2</td>
-            <td class="desc-cell">Pull window 2 into current window layout as a pane<div
-               >💡 <em>Mnemonic: Join
-                  source window into pane</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Cluster Synchronization (type in all panes)</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">:setw synchronize-panes on</td>
-            <td class="desc-cell">Mirror keyboard input to <strong>all panes</strong> in window<div
-               >💡 <em>Mnemonic:
-                  Synchronize multi-pane cluster</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">:setw synchronize-panes off</td>
-            <td class="desc-cell">Disable synchronize input mode<div
-               >💡 <em>Mnemonic: Disable
-                  sync cluster</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Copy Mode Navigation (vi-mode)</div>
-        <ul class="card-list">
-          <li>Set <code>setw -g mode-keys vi</code> in configurations</li>
-          <li><strong>Open mode:</strong> <code>Prefix + [</code></li>
-          <li><strong>Move around:</strong> <code>h j k l g G w b</code></li>
-          <li><strong>Search:</strong> <code>/</code> (forward) or <code>?</code> (backward)</li>
-          <li><strong>Selection:</strong> <code>Space</code> (characters) or <code>V</code> (lines)</li>
-          <li><strong>Yank/Copy:</strong> <code>Enter</code> (stores in tmux buffer)</li>
-          <li><strong>Paste:</strong> <code>Prefix + ]</code></li>
-        </ul>
-        <div class="card-subhead">Clipboard Buffer CLI</div>
-        <table>
-          <tr>
-            <td class="cmd-cell">tmux list-buffers</td>
-            <td class="desc-cell">View list of all copied text segments in memory<div
-               >💡 <em>Mnemonic: List
-                  clipboard buffers</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tmux show-buffer -b 0</td>
-            <td class="desc-cell">Display content of index buffer 0<div
-               >💡 <em>Mnemonic: Show
-                  buffer index 0</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">tmux save-buffer -b 0 log.txt</td>
-            <td class="desc-cell">Save contents of buffer 0 into <code>log.txt</code>
-              <div>💡 <em>Mnemonic: Save
-                  buffer to disk file</em></div>
-            </td>
-          </tr>
-        </table>
-      </div>
-    </div>
-    <div class="card"
-      data-search="tmux configuration automation script template tmux.conf bindings mouse history scrollback term">
-      <div class="card-title tmux">
-        <span> Tmux Config &amp; Scripting</span>
-      </div>
-      <div class="card-body">
-        <div class="card-subhead">spinup_workspace.sh (Automation Template)</div>
-        <pre><code><span class="cm">#!/usr/bin/env bash</span>
-<span class="var">S</span>="workspace"
-tmux has-session -t <span class="var">$S</span> <span class="num">2</span>&gt;/dev/null
-<span class="kw">if</span> [ <span class="var">$?</span> != <span class="num">0</span> ]; <span class="kw">then</span>
-  tmux new-session -d -s <span class="var">$S</span> -n "editor"
-  tmux send-keys -t <span class="var">$S</span>:1 "vim ." C-m
-  tmux new-window -t <span class="var">$S</span> -n "logs"
-  tmux split-window -h -t <span class="var">$S</span>:2
-  tmux send-keys -t <span class="var">$S</span>:2.1 "tail -f app.log" C-m
-  tmux select-window -t <span class="var">$S</span>:1
-<span class="kw">fi</span>
-tmux attach-session -t <span class="var">$S</span></code></pre>
-        <div class="card-subhead">Optimized Custom Bindings (~/.tmux.conf)</div>
-        <pre><code><span class="kw">unbind</span> C-b
-<span class="kw">set</span> -g prefix C-a
-<span class="kw">bind</span> C-a send-prefix
-<span class="kw">bind</span> r source-file ~/.tmux.conf \; display "Reloaded!"
-<span class="kw">bind</span> | split-window -h -c <span class="str">"#{pane_current_path}"</span>
-<span class="kw">bind</span> - split-window -v -c <span class="str">"#{pane_current_path}"</span>
-<span class="kw">unbind</span> '"'
-<span class="kw">unbind</span> %
-<span class="kw">bind</span> -n M-Left previous-window
-<span class="kw">bind</span> -n M-Right next-window
-<span class="kw">bind</span> -r H resize-pane -L <span class="num">5</span>
-<span class="kw">bind</span> -r J resize-pane -D <span class="num">5</span>
-<span class="kw">bind</span> -r K resize-pane -U <span class="num">5</span>
-<span class="kw">bind</span> -r L resize-pane -R <span class="num">5</span>
-<span class="kw">set</span> -g renumber-windows on
-<span class="kw">set</span> -g mouse on
-<span class="kw">set</span> -g history-limit <span class="num">50000</span>
-<span class="kw">set</span> -g default-terminal "screen-256color"</code></pre>
-      </div>
-    </div>
-    <div class="card"
-      data-search="grep recursive search flags context matches inverse pcre matching regex classes lines">
-      <div class="card-title grep">
-        <span> Grep Pattern Matching</span>
-      </div>
-      <div class="card-body">
-        <table>
+          <table>
           <tr>
             <th>Flag</th>
             <th>Description / Sysadmin target</th>
@@ -1514,13 +1099,67 @@ grep <span class="flag">-oP</span> <span class="str">"\b\d{1,3}(\.\d{1,3}){3}\b"
 grep <span class="flag">-A</span> <span class="num">10</span> <span class="str">"Kernel panic"</span> /var/log/messages</code></pre>
       </div>
     </div>
-    <div class="card"
-      data-search="sed stream editor substitution deletion in-place backup regex range address scopes delimiters matched string print head tail syntax">
-      <div class="card-title sed">
-        <span> Sed Stream Editing Basics</span>
-      </div>
+    <div class="card" id="sys-card-patterns" data-cat="text">
+      <div class="card-title">Regex patterns (PCRE)</div>
       <div class="card-body">
-        <div class="card-subhead">Syntax: <code>sed [options] 'address command' input_file</code></div>
+          <table>
+            <tr>
+              <td class="cmd-cell">\b\d{1,3}(\.\d{1,3}){3}\b</td>
+              <td class="desc-cell"><strong>IPv4 Address</strong>: Extract IP addresses from access/system logs</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}</td>
+              <td class="desc-cell"><strong>ISO Timestamp</strong>: Match date-time strings
+                (<code>2026-07-26T14:00:00</code>)</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">\b(404|500|502|503|504)\b</td>
+              <td class="desc-cell"><strong>HTTP Errors</strong>: Filter 4xx/5xx web server response status codes</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}</td>
+              <td class="desc-cell"><strong>MAC Address</strong>: Match NIC hardware addresses (e.g.
+                <code>00:1A:2B:3C:4D:5E</code>)</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}</td>
+              <td class="desc-cell"><strong>UUID / GUID</strong>: Extract request tracing IDs across microservices</td>
+            </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-edit" data-cat="text">
+      <div class="card-title">sed: edit files in place</div>
+      <div class="card-body">
+          <table>
+            <tr>
+              <td class="cmd-cell">sed -i 's/old/new/g' conf.txt</td>
+              <td class="desc-cell">In-place string substitution (modifies file directly)<div
+                 >💡 <em>Mnemonic:
+                    <b>-i</b> <b>I</b>n-place edit on disk</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">sed -i '/pattern/d' file.txt</td>
+              <td class="desc-cell">Delete all lines matching pattern in-place<div
+                 >💡 <em>Mnemonic: Pattern
+                    <b>d</b>elete in-place</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">sed -i 's/^regex.*/new_line/' file.txt</td>
+              <td class="desc-cell">Replace lines matching regex with a new line in-place<div
+                 >💡 <em>Mnemonic:
+                    <b>^</b>Anchor start to end and replace line</em></div>
+              </td>
+            </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-19" data-cat="text">
+      <div class="card-title">sed: select &amp; replace</div>
+      <div class="card-body">
+          <div class="card-subhead">Syntax: <code>sed [options] 'address command' input_file</code></div>
         <div class="card-subhead">Core CLI Options</div>
         <table>
           <tr>
@@ -1610,13 +1249,10 @@ grep <span class="flag">-A</span> <span class="num">10</span> <span class="str">
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="sed hold space pattern space branching memory loop conditional label file io multiline variables logic append insert change print line number backreference">
-      <div class="card-title sed">
-        <span> Sed Logic &amp; Advanced Operations</span>
-      </div>
+    <div class="card" id="sys-card-20" data-cat="text">
+      <div class="card-title">sed: advanced operations</div>
       <div class="card-body">
-        <div class="card-subhead">Addressing &amp; Backreferences</div>
+          <div class="card-subhead">Addressing &amp; Backreferences</div>
         <table>
           <tr>
             <td class="cmd-cell">10,20s/x/y/g</td>
@@ -1705,13 +1341,10 @@ sed <span class="flag">-n</span> <span class="str">'1!G;h;$p'</span> input.txt</
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="awk fields records columns variables sum average delimiter filter match pattern calculations math stats csv separator log parsing print">
-      <div class="card-title awk">
-        <span> Awk Log Parsing &amp; Fields</span>
-      </div>
+    <div class="card" id="sys-card-21" data-cat="text">
+      <div class="card-title">awk: fields &amp; records</div>
       <div class="card-body">
-        <div class="card-subhead">Syntax: <code>awk [options] 'pattern { action }' input_file</code></div>
+          <div class="card-subhead">Syntax: <code>awk [options] 'pattern { action }' input_file</code></div>
         <div class="card-subhead">Built-in Core Variables</div>
         <table>
           <tr>
@@ -1788,13 +1421,10 @@ sed <span class="flag">-n</span> <span class="str">'1!G;h;$p'</span> input.txt</
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="awk arrays associative frequency counts if else string functions deduplicate one liners printf formatting multifile loop condition math stats">
-      <div class="card-title awk">
-        <span> Awk Arrays &amp; Aggregations</span>
-      </div>
+    <div class="card" id="sys-card-22" data-cat="text">
+      <div class="card-title">awk: arrays &amp; aggregation</div>
       <div class="card-body">
-        <div class="card-subhead">Arithmetic Logs Aggregations</div>
+          <div class="card-subhead">Arithmetic Logs Aggregations</div>
         <pre><code><span class="cm"># Sum column 5:</span>
 awk '{ sum += $5 } END { print sum }' file.log
 <span class="cm"># Average column 5:</span>
@@ -1853,12 +1483,10 @@ awk '{ hits[$1]++ } END {
         </table>
       </div>
     </div>
-    <div class="card" data-search="jq json parser select filter export csv json keys path nested arrays">
-      <div class="card-title awk">
-        <span> Jq JSON Processor</span>
-      </div>
+    <div class="card" id="sys-card-23" data-cat="text">
+      <div class="card-title">jq: query JSON</div>
       <div class="card-body">
-        <table>
+          <table>
           <tr>
             <th>Filter Path</th>
             <th>Action / Target output</th>
@@ -1890,13 +1518,507 @@ jq <span class="str">'.users[] | select(.role=="admin") | .email'</span>
 jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @csv'</span> &gt; f.csv</code></pre>
       </div>
     </div>
-    <div class="card"
-      data-search="vim basic movement cursor navigation scroll word line end start search match find scroll page offset marks coordinates screen relative slow fast">
-      <div class="card-title vim">
-        <span> Vim Movement &amp; Scrolling</span>
-      </div>
+    <div class="card" id="sys-card-35" data-cat="git">
+      <div class="card-title">Git operations</div>
       <div class="card-body">
-        <div class="card-subhead">Move Slow (Character-by-Character)</div>
+          <div class="card-subhead">Branch, Squash &amp; Index Syncing</div>
+          <table>
+            <tr>
+              <td class="cmd-cell">git status</td>
+              <td class="desc-cell">Show status of modified/untracked files</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git diff</td>
+              <td class="desc-cell">Show line changes against index/commits</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git stash</td>
+              <td class="desc-cell">Temporarily stash active dirty changes</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git stash pop</td>
+              <td class="desc-cell">Restore and apply the last stashed changes</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git rebase -i HEAD~5</td>
+              <td class="desc-cell">Interactively edit/squash last 5 local commits (pick vs squash/fixup)</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git reset --soft HEAD~3 &amp;&amp; git commit -m "msg"</td>
+              <td class="desc-cell"><strong>Squash Commits</strong>: reset last 3 commits into 1 single staged commit
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git merge target_branch</td>
+              <td class="desc-cell">Merge target branch into current branch</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git reset --hard HEAD</td>
+              <td class="desc-cell">Wipe all local uncommitted edits (hard reset)</td>
+            </tr>
+          </table>
+          <div class="card-subhead">Pushing, Tags &amp; HEAD Tracking</div>
+          <table>
+            <tr>
+              <td class="cmd-cell">git push origin my-branch --force-with-lease</td>
+              <td class="desc-cell"><strong>Safe Force-Push</strong> after rebase/squash (refuses if remote moved)</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git tag -a v1.0 -m "msg"</td>
+              <td class="desc-cell">Create annotated tag locally on current HEAD</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git tag -d v1.0</td>
+              <td class="desc-cell">Delete tag locally</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git push origin :refs/tags/v1.0</td>
+              <td class="desc-cell">Delete tag on remote repository</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git rev-parse HEAD</td>
+              <td class="desc-cell">Find SHA hash of current HEAD</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">git show HEAD</td>
+              <td class="desc-cell">View changes and metadata of current HEAD commit</td>
+            </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-37" data-cat="automation">
+      <div class="card-title">Ansible commands &amp; playbooks</div>
+      <div class="card-body">
+          <table>
+            <tr>
+              <td class="cmd-cell">ansible all -m ping -i hosts</td>
+              <td class="desc-cell">Ping and test SSH connectivity to all remote hosts</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">ansible all -a "systemctl status sshd" -i hosts</td>
+              <td class="desc-cell">Execute ad-hoc systemctl check across remote servers</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">ansible-playbook site.yml --syntax-check</td>
+              <td class="desc-cell">Validate playbook syntax without executing it</td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">ansible-playbook site.yml -i hosts --limit dbservers</td>
+              <td class="desc-cell">Run playbook but limit execution to specific host group</td>
+            </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-15" data-cat="tmux" data-everyday="true">
+      <div class="card-title">tmux sessions &amp; windows</div>
+      <div class="card-body">
+          <div class="card-subhead">CLI Session Controls</div>
+        <table>
+          <tr>
+            <td class="cmd-cell">tmux new -s $S</td>
+            <td class="desc-cell">Create named session <code>$S</code>
+              <div>💡 <em>Mnemonic:
+                  <b>-s</b> Session name</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">tmux attach -t $S</td>
+            <td class="desc-cell">Attach to session <code>$S</code>
+              <div>💡 <em>Mnemonic:
+                  <b>-t</b> Target session</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">tmux attach -d -t $S</td>
+            <td class="desc-cell">Attach and detach all other clients (steal focus)<div
+               >💡 <em>Mnemonic: <b>-d</b>
+                  Detach others</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">tmux ls</td>
+            <td class="desc-cell">List active tmux sessions<div
+               >💡 <em>Mnemonic: <b>ls</b>
+                  List sessions</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">tmux kill-session -t $S</td>
+            <td class="desc-cell">Kill session named <code>$S</code>
+              <div>💡 <em>Mnemonic: Kill
+                  target session</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">tmux kill-server</td>
+            <td class="desc-cell">Kill all sessions and tmux daemon<div
+               >💡 <em>Mnemonic: Kill full
+                  daemon server</em></div>
+            </td>
+          </tr>
+        </table>
+        <div class="card-subhead">Pair Programming Socket Sharing</div>
+        <pre><code><span class="cm"># Host spins up session on a shared socket:</span>
+tmux -S /tmp/shared_socket new -s pair_session
+chmod 777 /tmp/shared_socket
+<span class="cm"># Peer connects to socket directly:</span>
+tmux -S /tmp/shared_socket attach -t pair_session</code></pre>
+        <div class="card-subhead">Nested Sessions</div>
+        <ul class="card-list">
+          <li>When inside a remote Tmux (e.g. SSH):</li>
+          <li>Pressing <code>Prefix</code> (Local) targets local window</li>
+          <li>Pressing <code>Prefix</code> twice targets remote nested session</li>
+        </ul>
+        <div class="card-subhead">Interactive Key Bindings (Prefix = Ctrl+b)</div>
+        <table>
+          <tr>
+            <td class="cmd-cell">Prefix + d</td>
+            <td class="desc-cell"><strong>Detach</strong> client from current active session<div
+               >💡 <em>Mnemonic:
+                  <b>d</b>etach session</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + $</td>
+            <td class="desc-cell">Rename current active session<div
+               >💡 <em>Mnemonic: <b>$</b>
+                  Session string rename</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + s</td>
+            <td class="desc-cell">Interactive session selection picker<div
+               >💡 <em>Mnemonic:
+                  <b>s</b>essions picker</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + c</td>
+            <td class="desc-cell"><strong>Create</strong> a new window<div
+               >💡 <em>Mnemonic:
+                  <b>c</b>reate window</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + ,</td>
+            <td class="desc-cell">Rename active window<div
+               >💡 <em>Mnemonic: Comma
+                  prompt rename</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + p / n</td>
+            <td class="desc-cell">Switch to <strong>previous</strong> / <strong>next</strong> window<div
+               >💡 <em>Mnemonic:
+                  <b>p</b>revious / <b>n</b>ext window</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + w</td>
+            <td class="desc-cell">Interactive window picker<div
+               >💡 <em>Mnemonic:
+                  <b>w</b>indow tree list</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + &amp;</td>
+            <td class="desc-cell">Kill active window<div
+               >💡 <em>Mnemonic: Ampersand
+                  kill window</em></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-16" data-cat="tmux">
+      <div class="card-title">Panes &amp; synchronisation</div>
+      <div class="card-body">
+          <div class="card-subhead">Pane Control Bindings</div>
+        <table>
+          <tr>
+            <td class="cmd-cell">Prefix + %</td>
+            <td class="desc-cell">Split window <strong>vertically</strong> (left/right)<div
+               >💡 <em>Mnemonic: <b>%</b>
+                  splits left/right side-by-side</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + "</td>
+            <td class="desc-cell">Split window <strong>horizontally</strong> (top/bottom)<div
+               >💡 <em>Mnemonic: <b>"</b>
+                  splits top/bottom</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + o</td>
+            <td class="desc-cell">Switch cursor focus to next pane<div
+               >💡 <em>Mnemonic:
+                  <b>o</b>ther pane</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + x</td>
+            <td class="desc-cell">Kill active pane<div
+               >💡 <em>Mnemonic: <b>x</b>
+                  close pane</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + z</td>
+            <td class="desc-cell"><strong>Zoom</strong> current pane (toggle full screen)<div
+               >💡 <em>Mnemonic:
+                  <b>z</b>oom toggle fullscreen</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + !</td>
+            <td class="desc-cell">Break active pane out into a new separate window<div
+               >💡 <em>Mnemonic: <b>!</b>
+                  Bang pane out to window</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + Space</td>
+            <td class="desc-cell">Cycle layouts (even-vertical, main-horizontal, etc.)<div
+               >💡 <em>Mnemonic:
+                  <b>Space</b> cycle layout structures</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + Ctrl + o</td>
+            <td class="desc-cell">Rotate/orbit panes positions inside window<div
+               >💡 <em>Mnemonic: Orbit pane
+                  positions</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + Alt + Arrows</td>
+            <td class="desc-cell">Micro-adjust pane sizing<div
+               >💡 <em>Mnemonic: Alt micro
+                  resize</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Prefix + Ctrl + Arrows</td>
+            <td class="desc-cell">Adjust pane sizing in steps of 5 columns<div
+               >💡 <em>Mnemonic: Ctrl 5-col
+                  step resize</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">join-pane -s :2</td>
+            <td class="desc-cell">Pull window 2 into current window layout as a pane<div
+               >💡 <em>Mnemonic: Join
+                  source window into pane</em></div>
+            </td>
+          </tr>
+        </table>
+        <div class="card-subhead">Cluster Synchronization (type in all panes)</div>
+        <table>
+          <tr>
+            <td class="cmd-cell">:setw synchronize-panes on</td>
+            <td class="desc-cell">Mirror keyboard input to <strong>all panes</strong> in window<div
+               >💡 <em>Mnemonic:
+                  Synchronize multi-pane cluster</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">:setw synchronize-panes off</td>
+            <td class="desc-cell">Disable synchronize input mode<div
+               >💡 <em>Mnemonic: Disable
+                  sync cluster</em></div>
+            </td>
+          </tr>
+        </table>
+        <div class="card-subhead">Copy Mode Navigation (vi-mode)</div>
+        <ul class="card-list">
+          <li>Set <code>setw -g mode-keys vi</code> in configurations</li>
+          <li><strong>Open mode:</strong> <code>Prefix + [</code></li>
+          <li><strong>Move around:</strong> <code>h j k l g G w b</code></li>
+          <li><strong>Search:</strong> <code>/</code> (forward) or <code>?</code> (backward)</li>
+          <li><strong>Selection:</strong> <code>Space</code> (characters) or <code>V</code> (lines)</li>
+          <li><strong>Yank/Copy:</strong> <code>Enter</code> (stores in tmux buffer)</li>
+          <li><strong>Paste:</strong> <code>Prefix + ]</code></li>
+        </ul>
+        <div class="card-subhead">Clipboard Buffer CLI</div>
+        <table>
+          <tr>
+            <td class="cmd-cell">tmux list-buffers</td>
+            <td class="desc-cell">View list of all copied text segments in memory<div
+               >💡 <em>Mnemonic: List
+                  clipboard buffers</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">tmux show-buffer -b 0</td>
+            <td class="desc-cell">Display content of index buffer 0<div
+               >💡 <em>Mnemonic: Show
+                  buffer index 0</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">tmux save-buffer -b 0 log.txt</td>
+            <td class="desc-cell">Save contents of buffer 0 into <code>log.txt</code>
+              <div>💡 <em>Mnemonic: Save
+                  buffer to disk file</em></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-33" data-cat="tmux">
+      <div class="card-title">Copy mode &amp; mouse control</div>
+      <div class="card-body">
+          <table>
+            <tr>
+              <td class="cmd-cell">Ctrl + b ➔ [ (Press q to exit)</td>
+              <td class="desc-cell">Enter Copy/View Mode (scroll through terminal logs)<div
+                 >💡 <em>Mnemonic: <b>[</b>
+                    Open square bracket to copy/scroll</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">Ctrl + b ➔ :set -g mouse on/off</td>
+              <td class="desc-cell">Toggle mouse control (scrolling vs text selection)<div
+                 >💡 <em>Mnemonic:
+                    <b>Mouse</b> toggle on/off</em></div>
+              </td>
+            </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-17" data-cat="tmux">
+      <div class="card-title">tmux configuration &amp; scripting</div>
+      <div class="card-body">
+          <div class="card-subhead">spinup_workspace.sh (Automation Template)</div>
+        <pre><code><span class="cm">#!/usr/bin/env bash</span>
+<span class="var">S</span>="workspace"
+tmux has-session -t <span class="var">$S</span> <span class="num">2</span>&gt;/dev/null
+<span class="kw">if</span> [ <span class="var">$?</span> != <span class="num">0</span> ]; <span class="kw">then</span>
+  tmux new-session -d -s <span class="var">$S</span> -n "editor"
+  tmux send-keys -t <span class="var">$S</span>:1 "vim ." C-m
+  tmux new-window -t <span class="var">$S</span> -n "logs"
+  tmux split-window -h -t <span class="var">$S</span>:2
+  tmux send-keys -t <span class="var">$S</span>:2.1 "tail -f app.log" C-m
+  tmux select-window -t <span class="var">$S</span>:1
+<span class="kw">fi</span>
+tmux attach-session -t <span class="var">$S</span></code></pre>
+        <div class="card-subhead">Optimized Custom Bindings (~/.tmux.conf)</div>
+        <pre><code><span class="kw">unbind</span> C-b
+<span class="kw">set</span> -g prefix C-a
+<span class="kw">bind</span> C-a send-prefix
+<span class="kw">bind</span> r source-file ~/.tmux.conf \; display "Reloaded!"
+<span class="kw">bind</span> | split-window -h -c <span class="str">"#{pane_current_path}"</span>
+<span class="kw">bind</span> - split-window -v -c <span class="str">"#{pane_current_path}"</span>
+<span class="kw">unbind</span> '"'
+<span class="kw">unbind</span> %
+<span class="kw">bind</span> -n M-Left previous-window
+<span class="kw">bind</span> -n M-Right next-window
+<span class="kw">bind</span> -r H resize-pane -L <span class="num">5</span>
+<span class="kw">bind</span> -r J resize-pane -D <span class="num">5</span>
+<span class="kw">bind</span> -r K resize-pane -U <span class="num">5</span>
+<span class="kw">bind</span> -r L resize-pane -R <span class="num">5</span>
+<span class="kw">set</span> -g renumber-windows on
+<span class="kw">set</span> -g mouse on
+<span class="kw">set</span> -g history-limit <span class="num">50000</span>
+<span class="kw">set</span> -g default-terminal "screen-256color"</code></pre>
+      </div>
+    </div>
+    <div class="card" id="card-everyday-5" data-cat="vim" data-everyday="true">
+      <div class="card-title">Vim essentials</div>
+      <div class="card-body">
+          <table>
+            <tr><td class="cmd-cell">:wq  /  :q!</td><td class="desc-cell">Save & Quit  /  Force Quit without saving</td></tr>
+            <tr><td class="cmd-cell">/pattern  +  n / N</td><td class="desc-cell">Search forward  +  jump next/previous match</td></tr>
+            <tr><td class="cmd-cell">u</td><td class="desc-cell">Undo last edit in Vim</td></tr>
+            <tr>
+              <td class="cmd-cell">:noh</td>
+              <td class="desc-cell">Clear active search highlights<div
+                 >💡 <em>Mnemonic:
+                    <b>No</b> <b>H</b>ighlight</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">:123 (or 123G)</td>
+              <td class="desc-cell">Jump directly to line number 123<div
+                 >💡 <em>Mnemonic: Line
+                    number <b>123</b> + <b>G</b>oto</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">vim . (or :Ex in editor)</td>
+              <td class="desc-cell">Open Netrw folder tree / directory explorer<div
+                 >💡 <em>Mnemonic:
+                    <b>Ex</b>plore current folder</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">yyp</td>
+              <td class="desc-cell">Duplicate current line directly below<div
+                 >💡 <em>Mnemonic:
+                    <b>Y</b>ank line &amp; <b>P</b>aste below</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">ggVG</td>
+              <td class="desc-cell"><strong>Select All</strong> in Vim (<code>gg</code> top, <code>V</code> linewise visual, <code>G</code> bottom)<div
+                 >💡 <em>Mnemonic:
+                    <b>g</b>o-top ➔ <b>V</b>isual line ➔ <b>G</b>oto-bottom</em></div>
+              </td>
+            </tr>
+            <tr>
+              <td class="cmd-cell">:syntax on/off</td>
+              <td class="desc-cell">Toggle syntax highlight (turns off to speed up huge files)<div
+                 >💡 <em>Mnemonic:
+                    <b>Syntax</b> highlighting toggle</em></div>
+              </td>
+            </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="card-everyday-8" data-cat="vim">
+      <div class="card-title">Vim editing shortcuts</div>
+      <div class="card-body">
+          <table>
+            <tr>
+            <td class="cmd-cell">Ctrl+v ➔ I ➔ # ➔ Esc Esc</td>
+            <td class="desc-cell"><strong>Visual Block Column Prepend</strong>: Comment out or prepend text on 50 lines simultaneously!</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">ci"  /  ci(  /  ci{</td>
+            <td class="desc-cell"><strong>Change Inside Quotes/Brackets</strong>: Wipe inner content of quotes/braces and start insert mode</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">da"  /  da{</td>
+            <td class="desc-cell"><strong>Delete Around Quotes/Brackets</strong>: Delete quotes/brackets AND all enclosed text</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">"+y  /  "+p</td>
+            <td class="desc-cell"><strong>System Clipboard Sync</strong>: Copy/Paste directly between Vim and Windows/Mac system clipboard</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">Ctrl + o  /  Ctrl + i</td>
+            <td class="desc-cell"><strong>Jump History</strong>: Move cursor backwards / forwards through edit locations across files</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">"_dd</td>
+            <td class="desc-cell"><strong>Black Hole Register Delete</strong>: Delete line without overwriting your copied clipboard buffer</td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">Ctrl + r ➔ =</td>
+            <td class="desc-cell"><strong>Inline Vim Calculator</strong>: Type equations in insert mode (e.g. <code>1024*8</code>) to output result <code>8192</code></td>
+          </tr>
+            <tr>
+            <td class="cmd-cell">:'&lt;,'&gt;!sort</td>
+            <td class="desc-cell"><strong>Shell Filter Selection</strong>: Pipe highlighted visual lines through shell tools (<code>sort</code>, <code>uniq</code>, <code>jq</code>)</td>
+          </tr>
+          </table>
+      </div>
+    </div>
+    <div class="card" id="sys-card-24" data-cat="vim">
+      <div class="card-title">Vim: Movement &amp; scrolling</div>
+      <div class="card-body">
+          <div class="card-subhead">Move Slow (Character-by-Character)</div>
         <table>
           <tr>
             <th>Key</th>
@@ -1998,13 +2120,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="vim editing insert mode delete operators yank copy paste undo redo change case increment decrement count replacement modifiers join text">
-      <div class="card-title vim">
-        <span> Vim Editing &amp; Operations</span>
-      </div>
+    <div class="card" id="sys-card-25" data-cat="vim">
+      <div class="card-title">Vim: Editing operators</div>
       <div class="card-body">
-        <div class="card-subhead">Entering Insert &amp; New Line Modes</div>
+          <div class="card-subhead">Entering Insert &amp; New Line Modes</div>
         <table>
           <tr>
             <th>Key</th>
@@ -2111,13 +2230,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="vim text objects visual mode block selection inner around sentence paragraph tag quotes brackets column prepending formatting filter shell sort jq">
-      <div class="card-title vim">
-        <span> Vim Text Objects &amp; Visual</span>
-      </div>
+    <div class="card" id="sys-card-26" data-cat="vim">
+      <div class="card-title">Vim: Text objects &amp; visual mode</div>
       <div class="card-body">
-        <div class="card-subhead">Syntax format: [operator] [count] [i/a] [object]</div>
+          <div class="card-subhead">Syntax format: [operator] [count] [i/a] [object]</div>
         <table>
           <tr>
             <th>Key Object</th>
@@ -2173,13 +2289,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </ul>
       </div>
     </div>
-    <div class="card"
-      data-search="vim search regex find replace substitute magic visual limit boundary duplicate words global command matching exclusion target replacement">
-      <div class="card-title vim">
-        <span> Vim Search &amp; Replace</span>
-      </div>
+    <div class="card" id="sys-card-27" data-cat="vim">
+      <div class="card-title">Vim: Search &amp; replace</div>
       <div class="card-body">
-        <div class="card-subhead">Pattern Searching &amp; Finding</div>
+          <div class="card-subhead">Pattern Searching &amp; Finding</div>
         <table>
           <tr>
             <th>Key</th>
@@ -2265,13 +2378,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="vim buffers quickfix splits tabs windows horizontal vertical resize layouts workspace switch navigation next previous pane tabs">
-      <div class="card-title vim">
-        <span> Vim Buffers &amp; Splits</span>
-      </div>
+    <div class="card" id="sys-card-28" data-cat="vim">
+      <div class="card-title">Vim: Buffers &amp; splits</div>
       <div class="card-body">
-        <div class="card-subhead">Multiple Files &amp; Buffers</div>
+          <div class="card-subhead">Multiple Files &amp; Buffers</div>
         <table>
           <tr>
             <th>Command</th>
@@ -2380,13 +2490,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </table>
       </div>
     </div>
-    <div class="card"
-      data-search="vim registers macros automation history replay paste command line calculations expression blackhole clipboard unnamed recording play visual execution">
-      <div class="card-title vim">
-        <span> Vim Registers &amp; Macros</span>
-      </div>
+    <div class="card" id="sys-card-29" data-cat="vim">
+      <div class="card-title">Vim: Registers &amp; macros</div>
       <div class="card-body">
-        <div class="card-subhead">Vim Register System (prefix with "reg)</div>
+          <div class="card-subhead">Vim Register System (prefix with "reg)</div>
         <table>
           <tr>
             <th>Register</th>
@@ -2461,13 +2568,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </ol>
       </div>
     </div>
-    <div class="card"
-      data-search="vim quickfix workspace search files navigation config mapping settings leader window undo search save quit write shell">
-      <div class="card-title vim">
-        <span> Vim Config &amp; Commands</span>
-      </div>
+    <div class="card" id="sys-card-30" data-cat="vim">
+      <div class="card-title">Vim: Configuration &amp; commands</div>
       <div class="card-body">
-        <div class="card-subhead">File &amp; Command Ex Actions</div>
+          <div class="card-subhead">File &amp; Command Ex Actions</div>
         <table>
           <tr>
             <th>Command</th>
@@ -2572,122 +2676,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
 <span class="kw">vnoremap</span> &gt; &gt;gv</code></pre>
       </div>
     </div>
-    <div class="card"
-      data-search="cursor ai prompt engineering shortcuts composer context files docs git folders privacy ignore costar agent prompt">
-      <div class="card-title cursor"
-       >
-        <span> Cursor AI &amp; Prompting</span>
-      </div>
+    <div class="card" id="sys-card-32" data-cat="dev">
+      <div class="card-title">VS Code navigation</div>
       <div class="card-body">
-        <div class="card-subhead">Core AI Key Bindings</div>
-        <table>
-          <tr>
-            <th>Shortcut</th>
-            <th>AI Engine Target / Behavior</th>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Ctrl + K</td>
-            <td class="desc-cell">Inline Generate/Edit: inline code block edits and comments<div
-               >💡 <em>Mnemonic:
-                  <b>K</b>ode edit inline</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Ctrl + L</td>
-            <td class="desc-cell">Chat Sidebar: ask questions, review logs, explain patterns<div
-               >💡 <em>Mnemonic: <b>L</b>og
-                  &amp; chat sidebar</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">Ctrl + I</td>
-            <td class="desc-cell">Composer: multi-file agent capable of directory modifications<div
-               >💡 <em>Mnemonic:
-                  <b>I</b>ntelligent composer agent</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">@</td>
-            <td class="desc-cell">Context Trigger: prompt dropdown resource selector<div
-               >💡 <em>Mnemonic: <b>@</b>
-                  Context reference target</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Context Orchestration (@ Symbols)</div>
-        <table>
-          <tr>
-            <th>Symbol Option</th>
-            <th>Resource Scope Target</th>
-          </tr>
-          <tr>
-            <td class="cmd-cell">@Files</td>
-            <td class="desc-cell">Precision: reference exact files (e.g. <code>@auth.js</code>)<div
-               >💡 <em>Mnemonic: Exact file
-                  scope</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">@Codebase</td>
-            <td class="desc-cell">Semantic: search index vector database for matches<div
-               >💡 <em>Mnemonic: Global
-                  codebase vector search</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">@Docs</td>
-            <td class="desc-cell">Reference third-party library documentations<div
-               >💡 <em>Mnemonic: External
-                  documentation index</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">@Git</td>
-            <td class="desc-cell">Reference diffs, stashes, commits (e.g. <code>@Git (Working Copy)</code>)<div
-               >💡 <em>Mnemonic: Git diffs
-                  &amp; commit state</em></div>
-            </td>
-          </tr>
-          <tr>
-            <td class="cmd-cell">@Folders</td>
-            <td class="desc-cell">Scope query context search to subdirectory<div
-               >💡 <em>Mnemonic:
-                  Subdirectory folder scope</em></div>
-            </td>
-          </tr>
-        </table>
-        <div class="card-subhead">Local Exclusions (.cursorignore)</div>
-        <pre><code><span class="cm"># Exclude folders from AI search index</span>
-node_modules/
-.git/
-dist/
-build/
-*.log
-secrets/</code></pre>
-        <div class="card-subhead">CO-STAR Prompt Framework</div>
-        <ul class="card-list">
-          <li><strong>Context (C):</strong> Establish background / environment setup.</li>
-          <li><strong>Objective (O):</strong> Set clear, explicit tasks.</li>
-          <li><strong>Style (S):</strong> Coding standards (e.g. pure functions).</li>
-          <li><strong>Tone (T):</strong> Explanation limits (e.g. no yapping).</li>
-          <li><strong>Audience (A):</strong> Skill level alignment (e.g. Principal level).</li>
-          <li><strong>Response (R):</strong> Output format type (e.g. JSON, code only).</li>
-        </ul>
-        <div class="card-subhead">Enterprise Privacy Compliance</div>
-        <ul class="card-list">
-          <li>Toggle <code>Settings > General > Privacy Mode</code> **ON**.</li>
-          <li>Bypasses public model training database pools.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="card"
-      data-search="vscode editor navigation split pane window multiscreen jumps shortcuts definition references symbol">
-      <div class="card-title vscode"
-       >
-        <span> VSCode Editor &amp; Jumps</span>
-      </div>
-      <div class="card-body">
-        <div class="card-subhead">Multiscreen &amp; Split Pane Management</div>
+          <div class="card-subhead">Multiscreen &amp; Split Pane Management</div>
         <table>
           <tr>
             <th>Shortcut</th>
@@ -2871,739 +2863,111 @@ secrets/</code></pre>
         </table>
       </div>
     </div>
-      <div class="card"
-        data-search="everyday tmux windows horizontal panes toggle mouse view copy scroll mode netrw explorer vertical split side by side insert before after word copy line syntax highlight select all ggVG">
-        <div class="card-title tmux">
-          <span> Tmux &amp; Vim Dev Loops</span>
-        </div>
-        <div class="card-body">
-          <div class="card-subhead">Tmux Environment Setup</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ c</td>
-              <td class="desc-cell">Create a new window (2 windows total)<div
-                 >💡 <em>Mnemonic:
-                    <b>C</b>reate new window tab</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ %</td>
-              <td class="desc-cell">Split window vertically (side-by-side panes)<div
-                 >💡 <em>Mnemonic: <b>%</b>
-                    symbol splits screen left/right</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ "</td>
-              <td class="desc-cell">Split window horizontally (2 vertical panes)<div
-                 >💡 <em>Mnemonic: <b>"</b>
-                    quotes stack top over bottom</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ o</td>
-              <td class="desc-cell"><strong>Cycle Focus</strong>: toggle/move cursor to next pane<div
-                 >💡 <em>Mnemonic: Move to
-                    <b>O</b>ther pane</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ z</td>
-              <td class="desc-cell"><strong>Toggle Zoom</strong>: maximize active pane fullscreen &amp; back<div
-                 >💡 <em>Mnemonic:
-                    <b>Z</b>oom in/out active pane</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ [ (Press q to exit)</td>
-              <td class="desc-cell">Enter Copy/View Mode (scroll through terminal logs)<div
-                 >💡 <em>Mnemonic: <b>[</b>
-                    Open square bracket to copy/scroll</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ !</td>
-              <td class="desc-cell"><strong>Break Pane</strong>: break active pane out into a new window<div
-                 >💡 <em>Mnemonic: <b>!</b>
-                    Bang pane out to new window</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ Spacebar</td>
-              <td class="desc-cell"><strong>Cycle Layouts</strong>: toggle between built-in split structures<div
-                 >💡 <em>Mnemonic:
-                    <b>Space</b> through screen layouts</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + b ➔ :set -g mouse on/off</td>
-              <td class="desc-cell">Toggle mouse control (scrolling vs text selection)<div
-                 >💡 <em>Mnemonic:
-                    <b>Mouse</b> toggle on/off</em></div>
-              </td>
-            </tr>
-          </table>
-          <div class="card-subhead">Vim &amp; Bash High-Speed Editing Tricks</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">vim . (or :Ex in editor)</td>
-              <td class="desc-cell">Open Netrw folder tree / directory explorer<div
-                 >💡 <em>Mnemonic:
-                    <b>Ex</b>plore current folder</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + d / Ctrl + u</td>
-              <td class="desc-cell">Scroll Down / Up half-page (fast file movement)<div
-                 >💡 <em>Mnemonic:
-                    <b>D</b>own half-page / <b>U</b>p half-page</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">:vs filename (or :vsp) / :sp</td>
-              <td class="desc-cell">Open file in <strong>vertical / horizontal split</strong><div
-                 >💡 <em>Mnemonic:
-                    <b>V</b>ertical <b>S</b>plit / <b>S</b>plit <b>P</b>ane</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + w ➔ h / j / k / l / w</td>
-              <td class="desc-cell"><strong>Move Cursor / Cycle Focus</strong> between split screens<div
-                 >💡 <em>Mnemonic:
-                    <b>W</b>indow direction key</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">I / A  /  bi / ea</td>
-              <td class="desc-cell">Insert at <strong>start / end of line</strong> &amp; word boundaries<div
-                 >💡 <em>Mnemonic:
-                    Line start/end &amp; word bounds</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">dd / 5dd / daw</td>
-              <td class="desc-cell">Delete line / 5 lines / word under cursor<div
-                 >💡 <em>Mnemonic:
-                    <b>D</b>elete <b>D</b>-line / <b>D</b>elete <b>A</b> <b>W</b>ord</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">yyp</td>
-              <td class="desc-cell">Duplicate current line directly below<div
-                 >💡 <em>Mnemonic:
-                    <b>Y</b>ank line &amp; <b>P</b>aste below</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">ggVG</td>
-              <td class="desc-cell"><strong>Select All</strong> in Vim (<code>gg</code> top, <code>V</code> linewise visual, <code>G</code> bottom)<div
-                 >💡 <em>Mnemonic:
-                    <b>g</b>o-top ➔ <b>V</b>isual line ➔ <b>G</b>oto-bottom</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl+v ➔ I ➔ # ➔ Esc Esc</td>
-              <td class="desc-cell"><strong>Visual Block Column Prepend</strong>: Comment out or prepend text on 50 lines simultaneously!<div
-                 >💡 <em>Mnemonic:
-                    <b>Ctrl+V</b> Block ➔ <b>I</b>nsert ➔ Esc Esc</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">ci"  /  ci(  /  ci{</td>
-              <td class="desc-cell"><strong>Change Inside Quotes/Brackets</strong>: Wipe inner content of quotes/braces and start insert<div
-                 >💡 <em>Mnemonic:
-                    <b>c</b>hange <b>i</b>nside quotes/brackets</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">da"  /  da{</td>
-              <td class="desc-cell"><strong>Delete Around Quotes/Brackets</strong>: Delete quotes/brackets AND all enclosed text<div
-                 >💡 <em>Mnemonic:
-                    <b>d</b>elete <b>a</b>round quotes/brackets</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">"+y  /  "+p</td>
-              <td class="desc-cell"><strong>System Clipboard Sync</strong>: Copy/Paste directly between Vim and system clipboard<div
-                 >💡 <em>Mnemonic:
-                    <b>"+</b> system register yank/paste</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + o  /  Ctrl + i</td>
-              <td class="desc-cell"><strong>Jump History</strong>: Move cursor backwards / forwards through edit locations across files<div
-                 >💡 <em>Mnemonic:
-                    <b>Ctrl+O</b> Older location / <b>Ctrl+I</b> Newer</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">"_dd</td>
-              <td class="desc-cell"><strong>Black Hole Register Delete</strong>: Delete line without overwriting your copied clipboard buffer<div
-                 >💡 <em>Mnemonic:
-                    <b>"_</b> Black hole trash register</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + x ➔ Ctrl + e</td>
-              <td class="desc-cell"><strong>Bash Edit Prompt in Vim</strong>: Open current command line directly in Vim editor to write multiline scripts &amp; loops!<div
-                 >💡 <em>Mnemonic:
-                    <b>Ctrl+X Ctrl+E</b> eXecute Editor prompt</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Alt + .  (or Esc .)</td>
-              <td class="desc-cell"><strong>Paste Last Argument</strong>: Cycle &amp; paste arguments from previous commands instantly<div
-                 >💡 <em>Mnemonic:
-                    <b>Alt+.</b> Paste last token</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">sudo !!  /  ^old^new</td>
-              <td class="desc-cell"><strong>Sudo Re-run / Typo Fixer</strong>: Re-run last command as root / Replace <code>old</code> with <code>new</code><div
-                 >💡 <em>Mnemonic:
-                    <b>sudo !!</b> root re-run / <b>^</b> caret replace</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Ctrl + r ➔ =</td>
-              <td class="desc-cell"><strong>Inline Vim Calculator</strong>: Type equations in insert mode (e.g. <code>1024*8</code>) to output result <code>8192</code><div
-                 >💡 <em>Mnemonic:
-                    <b>Ctrl+R =</b> Expression calculator register</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">:'&lt;,'&gt;!sort</td>
-              <td class="desc-cell"><strong>Shell Filter Selection</strong>: Pipe highlighted visual lines through shell tools (<code>sort</code>, <code>uniq</code>, <code>jq</code>)<div
-                 >💡 <em>Mnemonic:
-                    <b>!</b> Bang pipe visual selection to shell</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">:syntax on/off</td>
-              <td class="desc-cell">Toggle syntax highlight (turns off to speed up huge files)<div
-                 >💡 <em>Mnemonic:
-                    <b>Syntax</b> highlighting toggle</em></div>
-              </td>
-            </tr>
-          </table>
-        </div>
+    <div class="card" id="sys-card-31" data-cat="dev">
+      <div class="card-title">Cursor shortcuts &amp; prompts</div>
+      <div class="card-body">
+          <div class="card-subhead">Core AI Key Bindings</div>
+        <table>
+          <tr>
+            <th>Shortcut</th>
+            <th>AI Engine Target / Behavior</th>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Ctrl + K</td>
+            <td class="desc-cell">Inline Generate/Edit: inline code block edits and comments<div
+               >💡 <em>Mnemonic:
+                  <b>K</b>ode edit inline</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Ctrl + L</td>
+            <td class="desc-cell">Chat Sidebar: ask questions, review logs, explain patterns<div
+               >💡 <em>Mnemonic: <b>L</b>og
+                  &amp; chat sidebar</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">Ctrl + I</td>
+            <td class="desc-cell">Composer: multi-file agent capable of directory modifications<div
+               >💡 <em>Mnemonic:
+                  <b>I</b>ntelligent composer agent</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">@</td>
+            <td class="desc-cell">Context Trigger: prompt dropdown resource selector<div
+               >💡 <em>Mnemonic: <b>@</b>
+                  Context reference target</em></div>
+            </td>
+          </tr>
+        </table>
+        <div class="card-subhead">Context Orchestration (@ Symbols)</div>
+        <table>
+          <tr>
+            <th>Symbol Option</th>
+            <th>Resource Scope Target</th>
+          </tr>
+          <tr>
+            <td class="cmd-cell">@Files</td>
+            <td class="desc-cell">Precision: reference exact files (e.g. <code>@auth.js</code>)<div
+               >💡 <em>Mnemonic: Exact file
+                  scope</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">@Codebase</td>
+            <td class="desc-cell">Semantic: search index vector database for matches<div
+               >💡 <em>Mnemonic: Global
+                  codebase vector search</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">@Docs</td>
+            <td class="desc-cell">Reference third-party library documentations<div
+               >💡 <em>Mnemonic: External
+                  documentation index</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">@Git</td>
+            <td class="desc-cell">Reference diffs, stashes, commits (e.g. <code>@Git (Working Copy)</code>)<div
+               >💡 <em>Mnemonic: Git diffs
+                  &amp; commit state</em></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-cell">@Folders</td>
+            <td class="desc-cell">Scope query context search to subdirectory<div
+               >💡 <em>Mnemonic:
+                  Subdirectory folder scope</em></div>
+            </td>
+          </tr>
+        </table>
+        <div class="card-subhead">Local Exclusions (.cursorignore)</div>
+        <pre><code><span class="cm"># Exclude folders from AI search index</span>
+node_modules/
+.git/
+dist/
+build/
+*.log
+secrets/</code></pre>
+        <div class="card-subhead">CO-STAR Prompt Framework</div>
+        <ul class="card-list">
+          <li><strong>Context (C):</strong> Establish background / environment setup.</li>
+          <li><strong>Objective (O):</strong> Set clear, explicit tasks.</li>
+          <li><strong>Style (S):</strong> Coding standards (e.g. pure functions).</li>
+          <li><strong>Tone (T):</strong> Explanation limits (e.g. no yapping).</li>
+          <li><strong>Audience (A):</strong> Skill level alignment (e.g. Principal level).</li>
+          <li><strong>Response (R):</strong> Output format type (e.g. JSON, code only).</li>
+        </ul>
+        <div class="card-subhead">Enterprise Privacy Compliance</div>
+        <ul class="card-list">
+          <li>Toggle <code>Settings > General > Privacy Mode</code> **ON**.</li>
+          <li>Bypasses public model training database pools.</li>
+        </ul>
       </div>
-      <div class="card"
-        data-search="everyday find replace words sentence file clear highlight first last line jump number grep sed awk log output parsing regex">
-        <div class="card-title grep">
-          <span> Text Searches &amp; Log Filters</span>
-        </div>
-        <div class="card-body">
-          <div class="card-subhead">Vim Search &amp; Replace</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">/pattern</td>
-              <td class="desc-cell">Search and highlight pattern matches<div
-                 >💡 <em>Mnemonic: <b>/</b>
-                    Forward slash to search forward</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">:noh</td>
-              <td class="desc-cell">Clear active search highlights<div
-                 >💡 <em>Mnemonic:
-                    <b>No</b> <b>H</b>ighlight</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">:%s/old/new/g</td>
-              <td class="desc-cell">Replace <strong>all</strong> occurrences globally in full file<div
-                 >💡 <em>Mnemonic: <b>%</b>
-                    (entire file) <b>S</b>ubstitute <b>G</b>lobally</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">:s/old/new/g</td>
-              <td class="desc-cell">Replace <strong>all</strong> occurrences in current sentence / line<div
-                 >💡 <em>Mnemonic:
-                    <b>S</b>ubstitute current line <b>G</b>lobally</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">gg / G</td>
-              <td class="desc-cell">Jump to <strong>first line</strong> / <strong>last line</strong> of file<div
-                 >💡 <em>Mnemonic:
-                    <b>g</b>o-ground (top) / <b>G</b>rand-end (bottom)</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">:123 (or 123G)</td>
-              <td class="desc-cell">Jump directly to line number 123<div
-                 >💡 <em>Mnemonic: Line
-                    number <b>123</b> + <b>G</b>oto</em></div>
-              </td>
-            </tr>
-          </table>
-          <div class="card-subhead">Everyday Shell Log Parsing (Grep, Sed, Awk)</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">grep -C 5 "ERROR" log.txt</td>
-              <td class="desc-cell">Show match with 5 lines of <strong>Context</strong> (before &amp; after)<div
-                 >💡 <em>Mnemonic:
-                    <b>-C</b> Context lines surrounding match</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">grep -v "DEBUG\|INFO" log.txt</td>
-              <td class="desc-cell">Invert match: <strong>exclude</strong> debug and info noise<div
-                 >💡 <em>Mnemonic:
-                    <b>-v</b> In<b>v</b>ert / negative filter</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">grep -c "FATAL" log.txt</td>
-              <td class="desc-cell">Fast count occurrences of pattern in huge files<div
-                 >💡 <em>Mnemonic:
-                    <b>-c</b> <b>C</b>ount total matches only</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">sed -i 's/old/new/g' conf.txt</td>
-              <td class="desc-cell">In-place string substitution (modifies file directly)<div
-                 >💡 <em>Mnemonic:
-                    <b>-i</b> <b>I</b>n-place edit on disk</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">sed -i '/pattern/d' file.txt</td>
-              <td class="desc-cell">Delete all lines matching pattern in-place<div
-                 >💡 <em>Mnemonic: Pattern
-                    <b>d</b>elete in-place</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">sed -i 's/^regex.*/new_line/' file.txt</td>
-              <td class="desc-cell">Replace lines matching regex with a new line in-place<div
-                 >💡 <em>Mnemonic:
-                    <b>^</b>Anchor start to end and replace line</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">sed -n '50,100p' log.txt</td>
-              <td class="desc-cell">Print line range 50 to 100 of output<div
-                 >💡 <em>Mnemonic:
-                    <b>-n</b> quiet + range <b>p</b>rint</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">awk '{print $1}' log.txt | sort | uniq -c | sort -nr | head</td>
-              <td class="desc-cell">Extract 1st col (IPs), count uniques, show top 10<div
-                 >💡 <em>Mnemonic: Extract
-                    ➔ Sort ➔ <b>Uniq -c</b> ➔ Top ranking</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">awk -F',' '$3 &gt; 500 {print $1, $3}' data.csv</td>
-              <td class="desc-cell">Extract columns from CSV where col 3 exceeds 500<div
-                 >💡 <em>Mnemonic:
-                    <b>-F</b> Field separator comma + condition</em></div>
-              </td>
-            </tr>
-          </table>
-          <div class="card-subhead">Splitting Large Files</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">split -b 500M huge.log part_</td>
-              <td class="desc-cell">Split large log into 500MB chunk files<div
-                 >💡 <em>Mnemonic:
-                    <b>-b</b> <b>B</b>yte size chunking (MB)</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">split -l 100000 huge.log part_</td>
-              <td class="desc-cell">Split large log into 100,000 line chunk files<div
-                 >💡 <em>Mnemonic:
-                    <b>-l</b> <b>L</b>ine count chunking</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">split -d -l 50000 huge.log part_</td>
-              <td class="desc-cell">Split file with numeric suffixes (part_00, part_01)<div
-                 >💡 <em>Mnemonic:
-                    <b>-d</b> <b>D</b>igit numerical suffix</em></div>
-              </td>
-            </tr>
-          </table>
-        </div>
-      </div>
-      <div class="card"
-        data-search="everyday git status parse diff stash pop rebase merge force with lease reset hard tags head origin refs squash commits soft reset">
-        <div class="card-title vim"
-         >
-          <span> Production Git Operations</span>
-        </div>
-        <div class="card-body">
-          <div class="card-subhead">Branch, Squash &amp; Index Syncing</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">git status</td>
-              <td class="desc-cell">Show status of modified/untracked files</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git diff</td>
-              <td class="desc-cell">Show line changes against index/commits</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git stash</td>
-              <td class="desc-cell">Temporarily stash active dirty changes</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git stash pop</td>
-              <td class="desc-cell">Restore and apply the last stashed changes</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git rebase -i HEAD~5</td>
-              <td class="desc-cell">Interactively edit/squash last 5 local commits (pick vs squash/fixup)</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git reset --soft HEAD~3 &amp;&amp; git commit -m "msg"</td>
-              <td class="desc-cell"><strong>Squash Commits</strong>: reset last 3 commits into 1 single staged commit
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git merge target_branch</td>
-              <td class="desc-cell">Merge target branch into current branch</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git reset --hard HEAD</td>
-              <td class="desc-cell">Wipe all local uncommitted edits (hard reset)</td>
-            </tr>
-          </table>
-          <div class="card-subhead">Pushing, Tags &amp; HEAD Tracking</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">git push origin my-branch --force-with-lease</td>
-              <td class="desc-cell"><strong>Safe Force-Push</strong> after rebase/squash (refuses if remote moved)</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git tag -a v1.0 -m "msg"</td>
-              <td class="desc-cell">Create annotated tag locally on current HEAD</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git tag -d v1.0</td>
-              <td class="desc-cell">Delete tag locally</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git push origin :refs/tags/v1.0</td>
-              <td class="desc-cell">Delete tag on remote repository</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git rev-parse HEAD</td>
-              <td class="desc-cell">Find SHA hash of current HEAD</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">git show HEAD</td>
-              <td class="desc-cell">View changes and metadata of current HEAD commit</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-      <div class="card"
-        data-search="everyday bash vi mode command prompt shortcuts cursor movement editing history bang arguments rerun typo substitution histverify stty fc">
-        <div class="card-title bash">
-          <span> Bash Vi Mode &amp; History</span>
-        </div>
-        <div class="card-body">
-          <div class="card-subhead">Bash CLI Vi Mode (Essential Shortcuts)</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">set -o vi</td>
-              <td class="desc-cell">Enable Vi mode (add <code>set editing-mode vi</code> to <code>~/.inputrc</code>)<div
-                 >💡 <em>Mnemonic:
-                    <b>set</b> <b>o</b>ption <b>vi</b> keybindings</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Esc ➔ h / l / w / b</td>
-              <td class="desc-cell">Cursor left, right, word forward, word back<div
-                 >💡 <em>Mnemonic: <b>h</b>
-                    left, <b>l</b> right, <b>w</b>ord forward, <b>b</b>ackward</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Esc ➔ 0 / $</td>
-              <td class="desc-cell">Jump cursor to <strong>start</strong> / <strong>end</strong> of line<div
-                 >💡 <em>Mnemonic: <b>0</b>
-                    index start / <b>$</b> regex line end</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Esc ➔ i / a / I / A</td>
-              <td class="desc-cell">Insert before, append after, insert at start, append at end<div
-                 >💡 <em>Mnemonic:
-                    <b>i</b>nsert / <b>a</b>ppend (Capital = line bounds)</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Esc ➔ x / X</td>
-              <td class="desc-cell">Delete char <strong>under</strong> / <strong>before</strong> cursor<div
-                 >💡 <em>Mnemonic: <b>x</b>
-                    cut under / <b>X</b> backspace cut</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Esc ➔ dw / db / dd</td>
-              <td class="desc-cell">Cut word after / before cursor / cut entire line<div
-                 >💡 <em>Mnemonic:
-                    <b>d</b>elete <b>w</b>ord / <b>b</b>ackward / <b>d</b>ouble-delete line</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Esc ➔ D / d0 / p / u</td>
-              <td class="desc-cell">Cut to end / start of line / paste buffer / undo edit<div
-                 >💡 <em>Mnemonic:
-                    <b>D</b>elete end / <b>p</b>aste / <b>u</b>ndo</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Esc ➔ v</td>
-              <td class="desc-cell"><strong>Edit in Vim</strong> (open line in <code>$EDITOR</code>)<div
-                 >💡 <em>Mnemonic: Open
-                    full prompt in <b>V</b>im editor</em></div>
-              </td>
-            </tr>
-          </table>
-          <div class="card-subhead">Bash History &amp; Bang Expansion Tricks</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">!! / !$ / !^</td>
-              <td class="desc-cell">Re-run <strong>last cmd</strong> / last argument / first argument<div
-                 >💡 <em>Mnemonic:
-                    <b>!!</b> bang-bang (again) / <b>!$</b> end / <b>!^</b> start arg</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">!* / !string</td>
-              <td class="desc-cell">Insert all arguments / run last command starting with string<div
-                 >💡 <em>Mnemonic:
-                    <b>!*</b> wildcard all args / <b>!str</b> match cmd start</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">^old^new</td>
-              <td class="desc-cell">Re-run last command replacing <code>old</code> with <code>new</code> (fix typo)<div
-                 >💡 <em>Mnemonic: Quick
-                    caret typo substitute</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">Esc ➔ k / j / /pattern</td>
-              <td class="desc-cell">Previous / next command in history / search backward<div
-                 >💡 <em>Mnemonic: <b>k</b>
-                    up (older) / <b>j</b> down (newer) / <b>/</b> search</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">shopt -s histverify</td>
-              <td class="desc-cell">Load bang expansions onto prompt for review before execute<div
-                 >💡 <em>Mnemonic:
-                    <b>Hist</b>ory <b>verify</b> before run</em></div>
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">stty -ixon / fc</td>
-              <td class="desc-cell">Disable <code>Ctrl+S</code> terminal lock / edit &amp; re-run in Vim<div
-                 >💡 <em>Mnemonic:
-                    <b>-ixon</b> disable XON/XOFF lock / <b>f</b>ix <b>c</b>ommand</em></div>
-              </td>
-            </tr>
-          </table>
-        </div>
-      </div>
-      <div class="card"
-        data-search="everyday systemctl status check daemon service restart reload journalctl log follow logs errors ansible playbooks hosts adhoc syntax">
-        <div class="card-title sed"
-         >
-          <span> Systems &amp; Ansible Automation</span>
-        </div>
-        <div class="card-body">
-          <div class="card-subhead">Systemctl &amp; Journalctl Logs</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">systemctl status service_name</td>
-              <td class="desc-cell">Check runtime status and active state of service</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">systemctl restart service_name</td>
-              <td class="desc-cell">Stop and restart a systemd service</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">journalctl -u service_name -n 50 --no-pager</td>
-              <td class="desc-cell">Print last 50 log lines for a specific service</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">journalctl -f -u service_name</td>
-              <td class="desc-cell">Follow/tail service logs in real time</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">journalctl -p err..emerg -xn 30</td>
-              <td class="desc-cell">View last 30 system logs filtered by error priority</td>
-            </tr>
-          </table>
-          <div class="card-subhead">Advanced AWK &amp; Log Filter Parsers</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">awk -F' ' '$4 &gt;= "12:00:00" &amp;&amp; $4 &lt;= "13:00:00"' log.txt</td>
-              <td class="desc-cell">Filter and display log lines matching specific time slot</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">awk '/ERROR|critical|failed/ {print NR, $0}' log.txt</td>
-              <td class="desc-cell">Parse files and print error lines along with their line numbers</td>
-            </tr>
-          </table>
-          <div class="card-subhead">Ansible Ad-Hoc &amp; Playbooks</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">ansible all -m ping -i hosts</td>
-              <td class="desc-cell">Ping and test SSH connectivity to all remote hosts</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">ansible all -a "systemctl status sshd" -i hosts</td>
-              <td class="desc-cell">Execute ad-hoc systemctl check across remote servers</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">ansible-playbook site.yml --syntax-check</td>
-              <td class="desc-cell">Validate playbook syntax without executing it</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">ansible-playbook site.yml -i hosts --limit dbservers</td>
-              <td class="desc-cell">Run playbook but limit execution to specific host group</td>
-            </tr>
-          </table>
-          <div class="card-subhead">Essential Production Regex Patterns</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">\b\d{1,3}(\.\d{1,3}){3}\b</td>
-              <td class="desc-cell"><strong>IPv4 Address</strong>: Extract IP addresses from access/system logs</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}</td>
-              <td class="desc-cell"><strong>ISO Timestamp</strong>: Match date-time strings
-                (<code>2026-07-26T14:00:00</code>)</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">\b(404|500|502|503|504)\b</td>
-              <td class="desc-cell"><strong>HTTP Errors</strong>: Filter 4xx/5xx web server response status codes</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}</td>
-              <td class="desc-cell"><strong>MAC Address</strong>: Match NIC hardware addresses (e.g.
-                <code>00:1A:2B:3C:4D:5E</code>)</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}</td>
-              <td class="desc-cell"><strong>UUID / GUID</strong>: Extract request tracing IDs across microservices</td>
-            </tr>
-          </table>
-          <div class="card-subhead">Basic Regex Anchors &amp; Character Classes</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">^ / $ / \b</td>
-              <td class="desc-cell">Start of line / End of line / Word boundary anchors</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">. / \d / \w / \s</td>
-              <td class="desc-cell">Any char / Digit <code>[0-9]</code> / Word char <code>[a-zA-Z0-9_]</code> /
-                Whitespace</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">\D / \W / \S</td>
-              <td class="desc-cell">Non-digit / Non-word char / Non-whitespace char</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">* / + / ?</td>
-              <td class="desc-cell">Match 0 or more / 1 or more / 0 or 1 (optional match)</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">{n} / {n,m}</td>
-              <td class="desc-cell">Match exactly <code>n</code> times / Range <code>n</code> to <code>m</code> times
-              </td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">[abc] / [^abc]</td>
-              <td class="desc-cell">Match any char in set / Match any char NOT in set</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">(group) / a|b</td>
-              <td class="desc-cell">Capturing group (referenced via <code>\1</code>) / Alternation (OR)</td>
-            </tr>
-          </table>
-        </div>
-      </div>
-      <div class="card"
-        data-search="everyday pgrep pkill dtrace bpftrace strace oom deleted files disk leak lsof fuser pidstat perf emergency process tracing logs">
-        <div class="card-title bash"
-         >
-          <span> Emergency Debugging &amp; Tracing</span>
-        </div>
-        <div class="card-body">
-          <div class="card-subhead">Process Inspection (Pgrep &amp; Pkill)</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">pgrep -fl pattern</td>
-              <td class="desc-cell">Find active processes by name/pattern showing PIDs &amp; full command args</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">pkill -f pattern</td>
-              <td class="desc-cell">Kill all processes matching target pattern</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">pstree -aps $PID</td>
-              <td class="desc-cell">Show full parentage process tree and arguments</td>
-            </tr>
-          </table>
-          <div class="card-subhead">Kernel &amp; Dynamic Tracing (BPF / DTrace / Strace)</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">bpftrace -e 'tracepoint:syscalls:sys_enter_* {@[probe]=count()}'</td>
-              <td class="desc-cell"><strong>Linux eBPF (DTrace equivalent)</strong>: count syscalls system-wide in real
-                time</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">dtrace -n 'syscall:::entry {@[execname]=count()}'</td>
-              <td class="desc-cell"><strong>Native DTrace (macOS/BSD)</strong>: aggregate system calls per process</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">strace -c -p $PID</td>
-              <td class="desc-cell">Syscall summary histogram (find hanging or CPU-burning syscall)</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">strace -fp $PID -e trace=file,network -s 512</td>
-              <td class="desc-cell">Live trace file opens &amp; socket traffic for running process</td>
-            </tr>
-          </table>
-          <div class="card-subhead">OOM Kills, Disk Leaks &amp; Backlog</div>
-          <table>
-            <tr>
-              <td class="cmd-cell">dmesg -T | grep -i oom</td>
-              <td class="desc-cell">Audit kernel OOM kills with human-readable timestamps</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">lsof | grep deleted</td>
-              <td class="desc-cell">Find open file descriptors holding disk space of deleted files</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">&gt; /proc/$PID/fd/$FD</td>
-              <td class="desc-cell">Instantly truncate deleted file to 0 bytes without restarting service</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">ss -tulpn</td>
-              <td class="desc-cell">Audit socket queues (non-zero <code>Recv-Q</code> = app thread backlog)</td>
-            </tr>
-            <tr>
-              <td class="cmd-cell">curl -ivs -o /dev/null -w "DNS: %{time_namelookup}s \| TLS: %{time_appconnect}s \|
-                TTFB: %{time_starttransfer}s \| Total: %{time_total}s\n" $URL</td>
-              <td class="desc-cell">Pinpoint exact HTTP latency delay (DNS vs TLS vs backend TTFB)</td>
-            </tr>
-          </table>
-        </div>
-      </div>
+    </div>
   </div>
   <footer class="wrap links"><a href="index.html">Anish Karki ↑</a><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></footer>
-  <script src="js/dashboard.js?v=5"></script>
+  <script src="js/dashboard.js?v=10"></script>
 </body></html>
