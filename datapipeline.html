@@ -1,531 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ETL Data Pipeline | Anish Karki</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- AOS Animation Library -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-  
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/projectcss.css">
+<link rel="icon" href="assets/ak.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle to Vertica pipeline | Anish Karki</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+
+<link rel="stylesheet" href="css/inside.css">
+
+<link rel="stylesheet" href="css/paper.css?v=5">
 </head>
-
 <body>
-  <!-- Scroll Progress Indicator -->
-  <div class="scroll-indicator">
-    <div class="scroll-progress"></div>
-  </div>
-
-  <!-- Particle System -->
-  <div class="particle-system" id="particleSystem"></div>
-
-  <!-- Neural Network Background -->
-  <div class="neural-network" id="neuralNetwork"></div>
-
-  <!-- Navbar -->
-  <div id="project-navbar-placeholder"></div>
-
-  <!-- Project Hero Section -->
-  <section class="project-hero-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-8">
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <!-- Breadcrumbs -->
-            <nav aria-label="breadcrumb" class="mb-4">
-              <ol class="breadcrumb">
-                <li class="breadcrumb-item">
-                  <a href="index.html" class="breadcrumb-link">
-                    <i class="fas fa-home me-1"></i>Home
-                  </a>
-                </li>
-                <li class="breadcrumb-item">
-                  <a href="index.html#projects" class="breadcrumb-link">Projects</a>
-                </li>
-                <li class="breadcrumb-item active">Oracle to Vertica ETL Pipeline</li>
-              </ol>
-            </nav>
-            
-            <div class="project-header">
-              <div class="project-icon-large">
-                <i class="fas fa-exchange-alt"></i>
-              </div>
-              <div class="project-info">
-                <h1 class="project-title">Oracle to Vertica ETL Data Pipeline</h1>
-                <p class="project-subtitle">
-                  High-performance, cost-effective ETL solution transferring 2TB+ daily between Oracle and Vertica databases using Apache Spark, PySpark, and Apache Kafka with $100+ per TB cost savings.
-                </p>
-                <div class="project-badges">
-                  <span class="project-badge success">
-                    <i class="fas fa-check-circle me-1"></i>Completed
-                  </span>
-                  <span class="project-badge date">
-                    <i class="fas fa-calendar me-1"></i>2021
-                  </span>
-                  <span class="project-badge company">
-                    <i class="fas fa-building me-1"></i>Cotiviti Technology
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4" data-aos="fade-left" data-aos-delay="200">
-          <div class="project-stats">
-            <div class="stat-item">
-              <div class="stat-number">2TB+</div>
-              <div class="stat-label">Daily Data Transfer</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">1TB/hr</div>
-              <div class="stat-label">Transfer Rate</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">$100+</div>
-              <div class="stat-label">Saved per TB</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project Details Section -->
-  <section class="project-details-section">
-    <div class="container">
-      <div class="row">
-        <!-- Main Content -->
-        <div class="col-lg-8">
-          <!-- Project Image -->
-          <div class="project-image-container" data-aos="fade-up">
-            <img src="assets/datapipeline.webp" alt="ETL Data Pipeline Architecture" class="project-image">
-            <div class="image-overlay">
-              <div class="overlay-content">
-                <i class="fas fa-expand-alt"></i>
-                <span>View Full Image</span>
-              </div>
-            </div>
-          </div>
-          <p class="text-muted text-center mt-2 mb-4">Image credit: AI generated (ChatGPT)</p>
-
-          <!-- Project Description -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-info-circle me-2"></i>Project Overview
-            </h2>
-            <div class="section-content">
-              <p class="lead">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html#home">Anish Karki</a>
+<nav aria-label="Main"><a href="index.html#projects">Work</a><a href="now.html">Now</a><a href="index.html#experience">Experience</a><a href="library.html">Library</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap inside">
+<a class="back" href="index.html#projects">← Selected work</a>
+<h1>Oracle to Vertica pipeline</h1>
+<p class="dek">I replaced a third-party data transfer tool with a Spark and Kafka pipeline that moves more than two terabytes a day.</p>
+<div class="numbers"><div><b>2TB+</b>Daily Data Transfer</div><div><b>1TB/hr</b>Transfer Rate</div><div><b>$100+</b>Saved per TB</div></div><a href="assets/datapipeline.webp"><img class="preview" src="assets/datapipeline.webp" alt="ETL Data Pipeline Architecture"></a><div class="reading"><aside class="outline"><small>In this project</small><a href="#part0">Project Overview</a>
+<a href="#part1">Technical Architecture</a>
+<a href="#part2">Key Features</a>
+<a href="#part3">Implementation Details</a>
+<a href="#part4">Project Results &amp; Impact</a>
+</aside><div class="prose"><section id="part0"><h2>Project Overview</h2>
+<div class="section-content">
+<p class="lead">
                 Developed a high-performance, cost-effective ETL pipeline solution to replace an expensive third-party tool, successfully transferring over 2TB of data daily between Oracle and Vertica databases while achieving significant cost savings and performance improvements.
               </p>
-              <p>
+<p>
                 This enterprise-grade solution leverages open-source technologies including Apache Spark, PySpark, and Apache Kafka to create a robust, scalable data integration platform that handles massive data volumes with exceptional reliability and performance optimization.
               </p>
-            </div>
-          </div>
+</div></section>
+<section id="part1"><h2>Technical Architecture</h2>
+<div class="section-content">
+<div class="architecture-diagram">
+<div class="arch-component">
 
-          <!-- Technical Architecture -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-cogs me-2"></i>Technical Architecture
-            </h2>
-            <div class="section-content">
-              <div class="architecture-diagram">
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="100">
-                  <div class="component-icon">
-                    <i class="fas fa-database"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>Oracle Source</h4>
-                    <p>Optimized data extraction with parallel processing</p>
-                  </div>
-                </div>
-                <div class="arch-arrow">
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="200">
-                  <div class="component-icon">
-                    <i class="fas fa-fire"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>Spark Engine</h4>
-                    <p>Distributed processing with PySpark transformation</p>
-                  </div>
-                </div>
-                <div class="arch-arrow">
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="300">
-                  <div class="component-icon">
-                    <i class="fas fa-database"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>Vertica Target</h4>
-                    <p>High-speed bulk loading and validation</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+<div class="component-info">
+<h3>Oracle Source</h3>
+<p>Optimized data extraction with parallel processing</p>
+</div>
+</div>
 
-          <!-- Key Features -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-star me-2"></i>Key Features
-            </h2>
-            <div class="section-content">
-              <div class="features-grid">
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
-                  <div class="feature-icon">
-                    <i class="fas fa-bolt"></i>
-                  </div>
-                  <h4>High-Performance Processing</h4>
-                  <p>Apache Spark-powered distributed processing achieving 1TB+ per hour transfer rates with optimized resource utilization.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
-                  <div class="feature-icon">
-                    <i class="fas fa-dollar-sign"></i>
-                  </div>
-                  <h4>Cost-Effective Solution</h4>
-                  <p>Significant cost savings of $100+ per TB by replacing expensive third-party ETL tools with open-source alternatives.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
-                  <div class="feature-icon">
-                    <i class="fas fa-sync"></i>
-                  </div>
-                  <h4>Parallel Data Processing</h4>
-                  <p>Multi-threaded execution with intelligent partitioning strategies for maximum throughput and efficiency.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="400">
-                  <div class="feature-icon">
-                    <i class="fas fa-shield-alt"></i>
-                  </div>
-                  <h4>Data Integrity Assurance</h4>
-                  <p>Comprehensive validation mechanisms and error handling ensuring 100% data accuracy during transfers.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+<div class="arch-component">
 
-          <!-- Implementation Details -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-code me-2"></i>Implementation Details
-            </h2>
-            <div class="section-content">
-              <div class="implementation-tabs">
-                <nav class="nav nav-tabs implementation-nav" id="implementationTabs">
-                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#extraction">Data Extraction</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#processing">Spark Processing</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#loading">Data Loading</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#monitoring">Monitoring</button>
-                </nav>
-                <div class="tab-content implementation-content">
-                  <div class="tab-pane active" id="extraction">
-                    <h4>Oracle Data Extraction Optimization</h4>
-                    <p>Implemented advanced data extraction strategies for maximum efficiency:</p>
-                    <ul>
-                      <li>Parallel query execution across multiple Oracle instances with intelligent partitioning</li>
-                      <li>Optimized connection pooling and resource management for sustained performance</li>
-                      <li>Incremental data extraction using change data capture (CDC) techniques</li>
-                      <li>Memory-efficient streaming mechanisms to handle large result sets</li>
-                      <li>Query optimization and index utilization for faster data retrieval</li>
-                    </ul>
-                    <div class="code-preview">
-                      <pre><code class="language-python"># Oracle extraction with parallel processing
+<div class="component-info">
+<h3>Spark Engine</h3>
+<p>Distributed processing with PySpark transformation</p>
+</div>
+</div>
+
+<div class="arch-component">
+
+<div class="component-info">
+<h3>Vertica Target</h3>
+<p>High-speed bulk loading and validation</p>
+</div>
+</div>
+</div>
+</div></section>
+<section id="part2"><h2>Key Features</h2>
+<div class="section-content">
+<div class="features-grid">
+<div class="feature-card">
+
+<h3>High-Performance Processing</h3>
+<p>Apache Spark-powered distributed processing achieving 1TB+ per hour transfer rates with optimized resource utilization.</p>
+</div>
+<div class="feature-card">
+
+<h3>Cost-Effective Solution</h3>
+<p>Significant cost savings of $100+ per TB by replacing expensive third-party ETL tools with open-source alternatives.</p>
+</div>
+<div class="feature-card">
+
+<h3>Parallel Data Processing</h3>
+<p>Multi-threaded execution with intelligent partitioning strategies for maximum throughput and efficiency.</p>
+</div>
+<div class="feature-card">
+
+<h3>Data Integrity Assurance</h3>
+<p>Comprehensive validation mechanisms and error handling ensuring 100% data accuracy during transfers.</p>
+</div>
+</div>
+</div></section>
+<section id="part3"><h2>Implementation Details</h2>
+<div class="section-content">
+<div class="implementation-tabs">
+
+<div class="tab-content implementation-content">
+<details class="tab-pane active" id="extraction"><summary>Data Extraction</summary>
+<h3>Oracle Data Extraction Optimization</h3>
+<p>Implemented advanced data extraction strategies for maximum efficiency:</p>
+<ul>
+<li>Parallel query execution across multiple Oracle instances with intelligent partitioning</li>
+<li>Optimized connection pooling and resource management for sustained performance</li>
+<li>Incremental data extraction using change data capture (CDC) techniques</li>
+<li>Memory-efficient streaming mechanisms to handle large result sets</li>
+<li>Query optimization and index utilization for faster data retrieval</li>
+</ul>
+<div class="code-preview">
+<pre><code class="language-python"># Oracle extraction with parallel processing
 def extract_oracle_data(table_config):
     with ThreadPoolExecutor(max_workers=10) as executor:
-        futures = [executor.submit(extract_partition, partition) 
+        futures = [executor.submit(extract_partition, partition)
                   for partition in table_config.partitions]
         return [future.result() for future in futures]</code></pre>
-                    </div>
-                  </div>
-                  <div class="tab-pane" id="processing">
-                    <h4>Apache Spark Data Processing Pipeline</h4>
-                    <p>Built sophisticated transformation pipeline using Apache Spark and PySpark:</p>
-                    <ul>
-                      <li>Distributed data processing with automatic scaling based on data volume</li>
-                      <li>Custom PySpark transformations for data type conversion and cleansing</li>
-                      <li>Memory optimization and caching strategies for complex transformations</li>
-                      <li>Data quality validation and anomaly detection during processing</li>
-                      <li>Performance tuning with optimal partition sizes and executor configuration</li>
-                    </ul>
-                  </div>
-                  <div class="tab-pane" id="loading">
-                    <h4>Vertica High-Speed Loading Strategy</h4>
-                    <p>Optimized data loading process for maximum throughput:</p>
-                    <ul>
-                      <li>Bulk loading mechanisms utilizing Vertica's COPY command for fastest ingestion</li>
-                      <li>Dynamic partition management and automatic table optimization</li>
-                      <li>Transaction management with rollback capabilities for data consistency</li>
-                      <li>Parallel loading across multiple Vertica nodes for distributed performance</li>
-                      <li>Real-time monitoring of loading progress and performance metrics</li>
-                    </ul>
-                  </div>
-                  <div class="tab-pane" id="monitoring">
-                    <h4>Comprehensive Monitoring & Alerting</h4>
-                    <p>Enterprise-grade monitoring and operational excellence:</p>
-                    <ul>
-                      <li>Real-time performance metrics and throughput monitoring dashboards</li>
-                      <li>Apache Kafka integration for streaming pipeline status and events</li>
-                      <li>Automated alerting for failures, performance degradation, and SLA breaches</li>
-                      <li>Comprehensive logging and audit trails for troubleshooting and compliance</li>
-                      <li>Integration with existing monitoring infrastructure and notification systems</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+</div>
+</details>
+<details class="tab-pane" id="processing"><summary>Spark Processing</summary>
+<h3>Apache Spark Data Processing Pipeline</h3>
+<p>Built sophisticated transformation pipeline using Apache Spark and PySpark:</p>
+<ul>
+<li>Distributed data processing with automatic scaling based on data volume</li>
+<li>Custom PySpark transformations for data type conversion and cleansing</li>
+<li>Memory optimization and caching strategies for complex transformations</li>
+<li>Data quality validation and anomaly detection during processing</li>
+<li>Performance tuning with optimal partition sizes and executor configuration</li>
+</ul>
+</details>
+<details class="tab-pane" id="loading"><summary>Data Loading</summary>
+<h3>Vertica High-Speed Loading Strategy</h3>
+<p>Optimized data loading process for maximum throughput:</p>
+<ul>
+<li>Bulk loading mechanisms utilizing Vertica's COPY command for fastest ingestion</li>
+<li>Dynamic partition management and automatic table optimization</li>
+<li>Transaction management with rollback capabilities for data consistency</li>
+<li>Parallel loading across multiple Vertica nodes for distributed performance</li>
+<li>Real-time monitoring of loading progress and performance metrics</li>
+</ul>
+</details>
+<details class="tab-pane" id="monitoring"><summary>Monitoring</summary>
+<h3>Comprehensive Monitoring &amp; Alerting</h3>
+<p>Enterprise-grade monitoring and operational excellence:</p>
+<ul>
+<li>Real-time performance metrics and throughput monitoring dashboards</li>
+<li>Apache Kafka integration for streaming pipeline status and events</li>
+<li>Automated alerting for failures, performance degradation, and SLA breaches</li>
+<li>Comprehensive logging and audit trails for troubleshooting and compliance</li>
+<li>Integration with existing monitoring infrastructure and notification systems</li>
+</ul>
+</details>
+</div>
+</div>
+</div></section>
+<section id="part4"><h2>Project Results &amp; Impact</h2>
+<div class="results-grid">
+<div class="result-card">
 
-        <!-- Sidebar -->
-        <div class="col-lg-4">
-          <div class="project-sidebar">
-            <!-- Project Info -->
-            <div class="sidebar-card" data-aos="fade-left">
-              <h3 class="sidebar-title">
-                <i class="fas fa-info-circle me-2"></i>Project Information
-              </h3>
-              <div class="info-list">
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-code"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Technologies</strong>
-                    <span>Python, Apache Spark, PySpark, Oracle, Vertica, Kafka</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-building"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Company</strong>
-                    <span>Cotiviti Technology</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-calendar"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Duration</strong>
-                    <span>6 Months</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-user"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Role</strong>
-                    <span>Senior Data Engineer & Database Specialist</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Challenges & Solutions -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="100">
-              <h3 class="sidebar-title">
-                <i class="fas fa-lightbulb me-2"></i>Key Challenges
-              </h3>
-              <div class="challenge-list">
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fas fa-dollar-sign"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Cost Optimization</strong>
-                    <p>Eliminating expensive third-party ETL tools while maintaining performance</p>
-                  </div>
-                </div>
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fas fa-database"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Volume & Performance</strong>
-                    <p>Processing 2TB+ daily data transfers with sub-hour latency requirements</p>
-                  </div>
-                </div>
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fas fa-shield-alt"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Data Integrity</strong>
-                    <p>Ensuring 100% data accuracy across heterogeneous database systems</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Technologies Used -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="200">
-              <h3 class="sidebar-title">
-                <i class="fas fa-tools me-2"></i>Technologies Used
-              </h3>
-              <div class="tech-stack">
-                <div class="tech-item">
-                  <i class="fab fa-python"></i>
-                  <span>Python</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-fire"></i>
-                  <span>Apache Spark</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-database"></i>
-                  <span>Oracle</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-database"></i>
-                  <span>Vertica</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-stream"></i>
-                  <span>Apache Kafka</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-code-branch"></i>
-                  <span>PySpark</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Related Projects -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="300">
-              <h3 class="sidebar-title">
-                <i class="fas fa-project-diagram me-2"></i>Related Projects
-              </h3>
-              <div class="related-projects">
-                <a href="centralized-backup.html" class="related-project">
-                  <div class="related-icon">
-                    <i class="fas fa-database"></i>
-                  </div>
-                  <div class="related-content">
-                    <h5>Centralized Backup System</h5>
-                    <p>Enterprise backup management across 200+ databases</p>
-                  </div>
-                </a>
-                <a href="databasesize.html" class="related-project">
-                  <div class="related-icon">
-                    <i class="fas fa-brain"></i>
-                  </div>
-                  <div class="related-content">
-                    <h5>Database Size Estimator</h5>
-                    <p>AI-powered LSTM neural network for storage prediction</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Results Section -->
-      <div class="row mt-5">
-        <div class="col-12" data-aos="fade-up">
-          <div class="results-section">
-            <h2 class="section-title text-center mb-5">
-              <i class="fas fa-trophy me-2"></i>Project Results & Impact
-            </h2>
-            <div class="results-grid">
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="100">
-                <div class="result-icon">
-                  <i class="fas fa-database"></i>
-                </div>
-                <div class="result-number">2TB+</div>
-                <div class="result-label">Daily Transfer Volume</div>
-                <div class="result-description">
+<div class="result-number">2TB+</div>
+<div class="result-label">Daily Transfer Volume</div>
+<div class="result-description">
                   Successfully handling massive daily data transfer requirements with consistent performance
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="200">
-                <div class="result-icon">
-                  <i class="fas fa-tachometer-alt"></i>
-                </div>
-                <div class="result-number">1TB/hr</div>
-                <div class="result-label">Peak Transfer Rate</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">1TB/hr</div>
+<div class="result-label">Peak Transfer Rate</div>
+<div class="result-description">
                   High-performance data processing achieving enterprise-grade throughput
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="300">
-                <div class="result-icon">
-                  <i class="fas fa-dollar-sign"></i>
-                </div>
-                <div class="result-number">$100+</div>
-                <div class="result-label">Cost Savings per TB</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">$100+</div>
+<div class="result-label">Cost Savings per TB</div>
+<div class="result-description">
                   Significant cost reduction by replacing expensive third-party ETL solutions
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="400">
-                <div class="result-icon">
-                  <i class="fas fa-check-circle"></i>
-                </div>
-                <div class="result-number">100%</div>
-                <div class="result-label">Data Integrity</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">100%</div>
+<div class="result-label">Data Integrity</div>
+<div class="result-description">
                   Perfect data accuracy maintained across all transfers with comprehensive validation
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Call to Action -->
-  <section class="project-cta-section">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8 text-center" data-aos="fade-up">
-          <div class="cta-card">
-            <div class="cta-icon">
-              <i class="fas fa-rocket"></i>
-            </div>
-            <h3 class="cta-title">Need enterprise ETL solutions?</h3>
-            <p class="cta-description">
-              Let's discuss how I can help optimize your data integration processes, reduce costs, and build high-performance ETL pipelines for your organization's data infrastructure.
-            </p>
-            <div class="cta-buttons">
-              <a href="index.html#contact" class="quantum-btn">
-                <i class="fas fa-envelope me-2"></i>Get In Touch
-              </a>
-              <a href="index.html#projects" class="quantum-btn quantum-btn-outline">
-                <i class="fas fa-project-diagram me-2"></i>View More Projects
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <div id="footer-placeholder"></div>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-
-  <script src="js/script.js"></script>
-
-  </script>
-</body>
-</html>
+</div>
+</div></section>
+<p>Tools · Python · Apache Spark · Oracle · Vertica · Apache Kafka · PySpark</p><a class="next" href="databasesize.html">Next project · Database size forecasting →</a></div></div>
+</main>
+<footer class="wrap links"><a href="index.html">Anish Karki ↑</a><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></footer>
+</body></html>

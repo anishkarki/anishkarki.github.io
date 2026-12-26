@@ -1,106 +1,21 @@
-# Anish Karki - Personal Website
+# Anish Karki
 
-## Overview
-This is the personal website of Anish Karki, a Senior SQL Database Administrator and Cloud Migration Specialist based in Australia.
+Personal site and technical library for a platform engineer working on high-volume OLTP systems.
 
-## Recent Updates (January 2025)
-The website has been completely updated to reflect the latest professional experience and achievements:
+## Local preview
 
-### Professional Information Updates
-- **Title**: Updated to "SQL Database Administrator | Cloud Migration | Azure Certified"
-- **Contact**: Updated email to anish.karki1.618@outlook.com
-- **Location**: Updated to 33 Meredith Street, Banyo, Queensland 4014
-- **LinkedIn**: Updated to https://www.linkedin.com/in/anish-karki-dba/
+Run `python3 -m http.server 8000 --bind 127.0.0.1` in the repository root and open [the local site](http://127.0.0.1:8000/). The Markdown readers need HTTP to load their content.
 
-### Work Experience Updates
-- **Database Engineer** at Kyndryl, Melbourne (Remote) (Oct 2024 - Present) — Client: Major Australian Bank
-- **Founder & Technology Consultant** at A&S Technology, Brisbane (Sep 2024 - Present)
-- **Database Administrator** at Cotiviti Technology, USA (July 2020 - June 2023)
-- **Associate Database Administrator** at Cotiviti Technology, Nepal (July 2018 - July 2020)
+## Site map and editing
 
-### Education Updates
-- **Master of Information and Communication Technology** at University of Sunshine Coast (2023 - June 2025)
-- **Bachelor of Science in Computer Science** at Kathmandu University (2016 - September 2018)
+- [Homepage](index.html): career timeline, project links, hand-drawn Canvas city and portrait safe. HTML, styles and behaviour are together. The safe is a game, not protection for the public photo.
+- [Now](now.html): current projects. Each detail page links to an exercise in [the project lab](lessons/project_lab/).
+- [Library](library.html): the shared [reader](js/library.js) loads [writing](posts.json), [lessons](lesson-data.json) and [cheatsheets](cheatsheets.json). Set a lesson chapter’s `published` flag to false to hide it. Keep content paths stable for saved links. Bookmarks and last read stay in the visitor’s browser.
+- [Shared styles](css/paper.css) follow [reader layout](css/inside.css) or [dashboard layout](css/dashboard.css). The [dashboard script](js/dashboard.js) handles filtering, stars and command copying.
+- [Résumé](assets/Anish-Karki.pdf): update [the PDF source](tools/resume.py) and the homepage together when dates change. Run `python3 tools/resume.py` with Pycairo to regenerate the download. This is optional; hosting needs no build step.
 
-### Certifications Updates
-- Microsoft Azure Database Administrator Associate (DP-300) - 2025
-- Microsoft Azure Administrator Associate (AZ-104) - 2026
-- Microsoft Azure Data Fundamentals (DP-900) - 2024
-- Microsoft Security, Compliance, and Identity Fundamentals (SC-900) - 2023
-- Microsoft Power Platform Fundamentals (PL-900) - 2024
-- HashiCorp Certified: Terraform Associate - 2026
-- Python Fundamentals by PearsonVue - 2024
-
-### Key Projects Updates
-- Greyhound UK Race Data Scraping & Database Design (UniSC)
-- Automated Patch Deployment System (Cotiviti)
-- Hybrid Cloud Architecture Design (Cotiviti)
-- Enterprise Database Migration & Automation (Cotiviti)
-
-## Technical Features
-
-### Enhanced Animations
-- **Floating Particles**: Dynamic particle system in the hero section
-- **DNA Helix Background**: Rotating DNA pattern animation
-- **Glowing Orb Effects**: Pulsing light effects
-- **Enhanced Skill Bars**: Shimmer effects and smooth animations
-- **Timeline Animations**: Pulsing timeline markers
-- **Card Hover Effects**: Enhanced 3D transformations
-
-### Interactive Elements
-- **Ripple Effects**: Button click animations
-- **Smooth Scrolling**: Enhanced easing functions
-- **Parallax Effects**: Hero section depth
-- **Mouse Tracking**: 3D perspective effects
-- **Staggered Animations**: Sequential element reveals
-
-### Visual Enhancements
-- **Gradient Backgrounds**: Multi-layered gradients
-- **Glass Morphism**: Backdrop blur effects
-- **Enhanced Typography**: Gradient text effects
-- **Improved Shadows**: Dynamic shadow systems
-- **Responsive Design**: Mobile-first approach
-
-## Technologies Used
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **CSS Framework**: Bootstrap 5
-- **Animation Libraries**: AOS (Animate On Scroll), Typed.js
-- **Icons**: Font Awesome, Bootstrap Icons
-- **Responsive Design**: Mobile-first CSS with media queries
-
-## File Structure
-```
-anishkarki.github.io/
-├── index.html          # Main homepage
-├── css/
-│   └── style.css      # Enhanced styles with animations
-├── js/
-│   └── script.js      # Interactive functionality
-├── components/
-│   ├── navbar.html    # Navigation component
-│   └── footer.html    # Footer component
-├── assets/            # Images and resources
-└── README.md          # This file
-```
-
-## Browser Compatibility
-- Chrome 80+
-- Firefox 75+
-- Safari 13+
-- Edge 80+
-
-## Performance Features
-- **Lazy Loading**: Images and components load on demand
-- **Optimized Animations**: Hardware-accelerated CSS animations
-- **Smooth Scrolling**: 60fps scroll performance
-- **Responsive Images**: Optimized for different screen sizes
-
-## Contact Information
-- **Email**: anish.karki1.618@outlook.com
-- **Phone**: +61 451165843
-- **Location**: 33 Meredith Street, Banyo, Queensland 4014
-- **LinkedIn**: [anish-karki-dba](https://www.linkedin.com/in/anish-karki-dba/)
-- **Portfolio**: [anishkarki.github.io](https://anishkarki.github.io/)
+Run `python3 tools/check_site.py` to check static links, navigation, anchors and catalogue files before publishing. Preview over HTTP to test interactions.
 
 ## License
-All rights reserved © 2025 Anish Karki
+
+All rights reserved © 2025 Anish Karki. Third-party libraries retain their respective licences in `js/vendor`.

@@ -130,7 +130,6 @@ try {
             id: idCounter++,
             title: title,
             excerpt: excerpt,
-            content: contentBody, // Include full content for search
             category: category,
             tags: tags,
             date: date,

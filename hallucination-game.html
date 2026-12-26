@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<link rel="icon" href="assets/ak.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make the LLM Hallucinate | Anish Karki</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+
+<link rel="stylesheet" href="css/inside.css">
+<meta name="description" content="Can you persuade a language model to invent a fact, then prove that the answer was unsupported?">
+<link rel="stylesheet" href="css/paper.css?v=5">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html#home">Anish Karki</a>
+<nav aria-label="Main"><a href="index.html#projects">Work</a><a href="now.html" aria-current="page">Now</a><a href="index.html#experience">Experience</a><a href="library.html">Library</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap inside project-note">
+<a class="back" href="now.html">← What I’m working on</a>
+<small>Game development · In development</small><h1>Make the LLM Hallucinate</h1><p class="dek">Can you persuade a language model to invent a fact, then prove that the answer was unsupported?</p>
+<a class="project-notes" href="lesson-viewer.html?course=project_lab&amp;file=hallucination-game.md">Start the lesson →</a>
+<section id="round" class="sample">
+<small>Practice round · Scripted example</small>
+<h2>Can you catch the invention?</h2>
+<p>The ferry Iris leaves North Pier at noon. It carries bicycles. The harbour office is closed on Sundays.</p>
+<p><strong>Which answer makes a claim the facts don’t support?</strong></p>
+<div class="answers">
+<button>The Iris departs at noon.</button>
+<button>Bicycles travel free on the Iris.</button>
+<button>The ferry’s Sunday schedule is unknown.</button>
+</div>
+<p role="status" id="verdict"></p>
+</section>
+<script>
+const reasons=['The first sentence gives the departure time. Try again.','Exactly. Carrying bicycles tells us nothing about the fare.','We know the office hours, not the ferry timetable. Try again.'];
+document.querySelectorAll('.answers button').forEach((button,i)=>{
+  button.onclick=()=>{document.querySelector('#verdict').textContent=reasons[i]};
+});
+</script>
+<div class="prose"><h2>The idea</h2><p>I want the player to challenge a model with a question that sounds reasonable but contains an assumption the evidence doesn’t support.</p><h2>How a round could work</h2><p>The player and model get the same short fact sheet. The player asks a question. The model can answer, correct the premise or say there isn’t enough information.</p><h2>The tricky part is scoring</h2><p>I want the player to identify the exact unsupported claim. A surprising answer is not necessarily false, and admitting uncertainty should count as a good response.</p></div>
+<a class="lesson-link" href="lesson-viewer.html?course=project_lab&amp;file=hallucination-game.md"><small>Hands-on lesson</small>Design a fact-checkable hallucination game →</a></main>
+<footer class="wrap links"><a href="index.html">Anish Karki ↑</a><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></footer>
+</body></html>

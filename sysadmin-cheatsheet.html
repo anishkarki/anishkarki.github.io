@@ -1,1040 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<link rel="icon" href="assets/ak.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Basic to Advanced Sysadmin All-in-One Cheatsheet | Anish Karki</title>
   <meta name="description"
     content="Ultimate comprehensive sysadmin cheatsheet containing all commands, configs, and tips from Vim, Tmux, Bash, Sed, Awk, Jq, and Grep. Optimized for desktop viewing and single-page printing.">
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    /* ═══════════════════════════════════════════════════
-       SCREEN THEME: Modern Nebula Glassmorphism
-       ═══════════════════════════════════════════════════ */
-    :root {
-      --bg: #060713;
-      --bg-card: rgba(17, 18, 36, 0.7);
-      --bg-code: rgba(0, 0, 0, 0.35);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-focus: #a855f7;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --text-bright: #ffffff;
-
-      --accent: #06b6d4;
-      --accent-dim: rgba(6, 182, 212, 0.15);
-      --cyan: #06b6d4;
-      --green: #10b981;
-      --orange: #f59e0b;
-      --pink: #ec4899;
-      --purple: #a855f7;
-      --yellow: #f59e0b;
-      --red: #ec4899;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: 14px;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background: var(--bg);
-      background-image:
-        radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
-        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
-      background-attachment: fixed;
-      color: var(--text);
-      line-height: 1.4;
-      padding: 8px 12px 24px;
-      min-height: 100vh;
-    }
-
-    /* ─── Control Bar (Sticky Top) ─── */
-    .controls {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(6, 7, 19, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .controls-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .cat-pills-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      width: 100%;
-      scrollbar-width: none;
-    }
-
-    .cat-pills-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .cat-pill:hover,
-    .cat-pill.active {
-      color: #ffffff;
-      background: rgba(6, 182, 212, 0.2);
-      border-color: var(--accent);
-      box-shadow: 0 0 10px rgba(6, 182, 212, 0.25);
-    }
-
-    /* Pinned Everyday Essentials Section */
-    .everyday-section {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%);
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
-    .everyday-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .everyday-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .everyday-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 12px;
-    }
-
-    td.cmd-cell,
-    pre code {
-      cursor: pointer;
-    }
-
-    td.cmd-cell:hover,
-    pre code:hover {
-      background: rgba(6, 182, 212, 0.15) !important;
-      border-radius: 4px;
-    }
-
-    .star-btn {
-      background: transparent;
-      border: none;
-      color: #64748b;
-      cursor: pointer;
-      font-size: 0.9rem;
-      padding: 2px 6px;
-      transition: color 0.2s ease;
-    }
-
-    .star-btn:hover,
-    .star-btn.starred {
-      color: #f59e0b;
-    }
-
-    .copy-toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #091322;
-      border: 1px solid #10b981;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 8px 16px;
-      border-radius: 10px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .copy-toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand h1 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text-bright);
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, var(--purple) 0%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand .badge {
-      background: rgba(168, 85, 247, 0.12);
-      color: var(--purple);
-      border: 1px solid rgba(168, 85, 247, 0.2);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .search-container {
-      position: relative;
-      flex: 1;
-      max-width: 340px;
-    }
-
-    .search-input {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text-bright);
-      font-size: 0.9rem;
-      padding: 6px 12px 6px 32px;
-      border-radius: 20px;
-      font-family: inherit;
-      outline: none;
-      transition: all 0.25s;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    .action-group {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      color: var(--text-normal);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.25s;
-      font-family: inherit;
-    }
-
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-bright);
-      border-color: var(--text-muted);
-    }
-
-    .btn.primary {
-      background: linear-gradient(135deg, var(--purple) 0%, var(--accent) 100%);
-      color: var(--text-bright);
-      border-color: transparent;
-      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.25);
-    }
-
-    .btn.primary:hover {
-      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
-      transform: translateY(-1px);
-    }
-
-    /* ─── Grid Layout (Row-wise Flow) ─── */
-    .columns-container {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      align-items: start;
-    }
-
-    /* ─── Card Section ─── */
-    .card {
-      break-inside: avoid;
-      margin-bottom: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      transition: all 0.25s ease-in-out;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
-    }
-
-    .card:hover {
-      border-color: var(--border-focus);
-      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
-    }
-
-    .card-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 5px 8px;
-      color: var(--text-bright);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .card-title.bash {
-      background: linear-gradient(90deg, rgba(6, 182, 212, 0.12), transparent);
-      border-left: 4px solid var(--accent);
-    }
-
-    .card-title.tmux {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), transparent);
-      border-left: 4px solid var(--green);
-    }
-
-    .card-title.grep {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), transparent);
-      border-left: 4px solid var(--orange);
-    }
-
-    .card-title.sed {
-      background: linear-gradient(90deg, rgba(168, 85, 247, 0.12), transparent);
-      border-left: 4px solid var(--purple);
-    }
-
-    .card-title.awk {
-      background: linear-gradient(90deg, rgba(6, 182, 212, 0.12), transparent);
-      border-left: 4px solid var(--cyan);
-    }
-
-    .card-title.vim {
-      background: linear-gradient(90deg, rgba(236, 72, 153, 0.12), transparent);
-      border-left: 4px solid var(--pink);
-    }
-
-    .card-title span i {
-      margin-right: 6px;
-    }
-
-    .card-body {
-      padding: 4px 0;
-    }
-
-    /* ─── Tables ─── */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.78rem;
-    }
-
-    th {
-      text-align: left;
-      font-weight: 700;
-      color: var(--accent);
-      padding: 3px 6px;
-      background: rgba(255, 255, 255, 0.01);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.70rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    td {
-      padding: 3px 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      vertical-align: top;
-      word-break: break-word;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    td.cmd-cell {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--text-bright);
-      font-weight: 600;
-      width: 44%;
-    }
-
-    /* Category Specific Command Cell Colors */
-    .card-title.bash+.card-body td.cmd-cell {
-      color: var(--cyan);
-    }
-
-    .card-title.tmux+.card-body td.cmd-cell {
-      color: var(--green);
-    }
-
-    .card-title.grep+.card-body td.cmd-cell {
-      color: var(--orange);
-    }
-
-    .card-title.sed+.card-body td.cmd-cell {
-      color: var(--purple);
-    }
-
-    .card-title.awk+.card-body td.cmd-cell {
-      color: var(--cyan);
-    }
-
-    .card-title.vim+.card-body td.cmd-cell {
-      color: var(--red);
-    }
-
-    .card-title.cursor+.card-body td.cmd-cell {
-      color: #00ffff;
-    }
-
-    .card-title.vscode+.card-body td.cmd-cell {
-      color: #007acc;
-    }
-
-    /* Category Specific Table Header Colors */
-    .card-title.bash+.card-body th {
-      color: var(--cyan);
-    }
-
-    .card-title.tmux+.card-body th {
-      color: var(--green);
-    }
-
-    .card-title.grep+.card-body th {
-      color: var(--orange);
-    }
-
-    .card-title.sed+.card-body th {
-      color: var(--purple);
-    }
-
-    .card-title.awk+.card-body th {
-      color: var(--cyan);
-    }
-
-    .card-title.vim+.card-body th {
-      color: var(--red);
-    }
-
-    .card-title.cursor+.card-body th {
-      color: #00ffff;
-    }
-
-    .card-title.vscode+.card-body th {
-      color: #007acc;
-    }
-
-    /* Category Specific Hover States */
-    .card:has(.card-title.bash):hover {
-      border-color: var(--cyan);
-      box-shadow: 0 8px 25px rgba(6, 182, 212, 0.2);
-    }
-
-    .card:has(.card-title.tmux):hover {
-      border-color: var(--green);
-      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.2);
-    }
-
-    .card:has(.card-title.grep):hover {
-      border-color: var(--orange);
-      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.2);
-    }
-
-    .card:has(.card-title.sed):hover {
-      border-color: var(--purple);
-      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.2);
-    }
-
-    .card:has(.card-title.awk):hover {
-      border-color: var(--cyan);
-      box-shadow: 0 8px 25px rgba(6, 182, 212, 0.2);
-    }
-
-    .card:has(.card-title.vim):hover {
-      border-color: var(--red);
-      box-shadow: 0 8px 25px rgba(236, 72, 153, 0.2);
-    }
-
-    .card:has(.card-title.cursor):hover {
-      border-color: #00ffff;
-      box-shadow: 0 8px 25px rgba(0, 255, 255, 0.25);
-    }
-
-    .card:has(.card-title.vscode):hover {
-      border-color: #007acc;
-      box-shadow: 0 8px 25px rgba(0, 122, 204, 0.25);
-    }
-
-    /* Row-wise flow ordering: Bash -> Vim -> Tmux -> Others */
-    .card:has(.card-title.bash) {
-      order: 10;
-    }
-
-    .card:has(.card-title.vim) {
-      order: 20;
-    }
-
-    .card:has(.card-title.tmux) {
-      order: 30;
-    }
-
-    .card:has(.card-title.grep) {
-      order: 40;
-    }
-
-    .card:has(.card-title.sed) {
-      order: 50;
-    }
-
-    .card:has(.card-title.awk) {
-      order: 60;
-    }
-
-    .card:has(.card-title.cursor) {
-      order: 70;
-    }
-
-    .card:has(.card-title.vscode) {
-      order: 80;
-    }
-
-    td.desc-cell {
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    td.desc-cell strong {
-      color: var(--text-bright);
-      font-weight: 600;
-    }
-
-    /* ─── Category-Specific Visual Differentiation Borders & Shadows ─── */
-    .card[data-cat="process"] {
-      border-left: 4px solid #c084fc !important;
-    }
-
-    .card[data-cat="network"] {
-      border-left: 4px solid #38bdf8 !important;
-    }
-
-    .card[data-cat="storage"] {
-      border-left: 4px solid #60a5fa !important;
-    }
-
-    .card[data-cat="shell"] {
-      border-left: 4px solid #f472b6 !important;
-    }
-
-    .card[data-cat="text"] {
-      border-left: 4px solid #34d399 !important;
-    }
-
-    .card[data-cat="editor"] {
-      border-left: 4px solid #fbbf24 !important;
-    }
-
-    /* Category Pill Tag Badges in Header */
-    .card-cat-badge {
-      font-size: 0.60rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-left: auto;
-      margin-right: 6px;
-    }
-
-    .card-cat-badge.cat-process {
-      background: rgba(168, 85, 247, 0.25);
-      color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.5);
-    }
-
-    .card-cat-badge.cat-network {
-      background: rgba(6, 182, 212, 0.25);
-      color: #bae6fd;
-      border: 1px solid rgba(6, 182, 212, 0.5);
-    }
-
-    .card-cat-badge.cat-storage {
-      background: rgba(59, 130, 246, 0.25);
-      color: #bfdbfe;
-      border: 1px solid rgba(59, 130, 246, 0.5);
-    }
-
-    .card-cat-badge.cat-shell {
-      background: rgba(236, 72, 153, 0.25);
-      color: #fbcfe8;
-      border: 1px solid rgba(236, 72, 153, 0.5);
-    }
-
-    .card-cat-badge.cat-text {
-      background: rgba(16, 185, 129, 0.25);
-      color: #a7f3d0;
-      border: 1px solid rgba(16, 185, 129, 0.5);
-    }
-
-    .card-cat-badge.cat-editor {
-      background: rgba(245, 158, 11, 0.25);
-      color: #fef08a;
-      border: 1px solid rgba(245, 158, 11, 0.5);
-    }
-
-    /* ─── Sub-Headings Dividers ─── */
-    .card-subhead {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--yellow);
-      padding: 4px 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      border-left: 3px solid var(--yellow);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-top: 4px;
-    }
-
-    /* ─── Custom Blocks & Lists ─── */
-    .card-list {
-      padding: 2px 6px;
-      font-size: 0.78rem;
-      background: var(--bg-code);
-    }
-
-    .card-list li {
-      list-style: none;
-      padding: 3px 0;
-      color: var(--text-muted);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-    }
-
-    .card-list li:last-child {
-      border-bottom: none;
-    }
-
-    .card-list li::before {
-      content: "▪";
-      color: var(--accent);
-      margin-right: 6px;
-      font-size: 0.7rem;
-    }
-
-    .card-steps {
-      padding: 6px 10px;
-      font-size: 0.86rem;
-      background: var(--bg-code);
-    }
-
-    .card-steps li {
-      list-style-type: decimal;
-      list-style-position: inside;
-      padding: 3px 0;
-      color: var(--text-muted);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-    }
-
-    .card-steps li:last-child {
-      border-bottom: none;
-    }
-
-    /* ─── Fenced Code Blocks ─── */
-    pre {
-      background: var(--bg-code);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 10px;
-      margin: 6px 8px;
-      overflow-x: auto;
-      font-size: 0.82rem;
-      line-height: 1.3;
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    pre code {
-      background: none;
-      padding: 0;
-      color: var(--text);
-    }
-
-    /* ─── Inline highlights ─── */
-    code.hl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      background: var(--bg-code);
-      color: var(--cyan);
-      padding: 1px 4px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-    }
-
-    /* Token highlighting for shell code */
-    .cm {
-      color: var(--text-muted);
-      font-style: italic;
-    }
-
-    /* Comment */
-    .kw {
-      color: var(--purple);
-      font-weight: 600;
-    }
-
-    /* Keyword */
-    .str {
-      color: var(--green);
-    }
-
-    /* String */
-    .flg {
-      color: var(--orange);
-    }
-
-    /* Flag */
-    .var {
-      color: var(--pink);
-    }
-
-    /* Var */
-    .num {
-      color: var(--yellow);
-    }
-
-    /* Number */
-
-    /* ─── Search Highlight ─── */
-    .search-match {
-      background: rgba(245, 158, 11, 0.25);
-      border-bottom: 1.5px solid var(--yellow);
-      color: var(--text-bright);
-    }
-
-    .card.hidden {
-      display: none !important;
-    }
-
-    /* ─── Everyday Section ─── */
-    .everyday-section {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 2px dashed rgba(255, 255, 255, 0.15);
-    }
-
-    .everyday-section .section-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--yellow);
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .everyday-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media screen and (max-width: 1200px) {
-      .everyday-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media screen and (max-width: 768px) {
-      .everyday-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ─── Footer ─── */
-    .footer {
-      text-align: center;
-      padding: 16px 0 8px;
-      margin-top: 24px;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    /* ═══════════════════════════════════════════════════
-       PRINT THEME: Maximum compression fit-to-page A4
-       ═══════════════════════════════════════════════════ */
-    @media print {
-      :root {
-        --bg: #ffffff;
-        --bg-card: #ffffff;
-        --bg-code: #f6f8fa;
-        --border: #d0d7de;
-        --text: #24292f;
-        --text-muted: #57606a;
-        --text-bright: #0969da;
-        --accent: #0969da;
-        --green: #116329;
-        --orange: #953800;
-        --purple: #8250df;
-        --cyan: #0550ae;
-        --yellow: #4d2d00;
-      }
-
-      html {
-        font-size: 6.8pt;
-      }
-
-      body {
-        background: #ffffff;
-        background-image: none;
-        color: #24292f;
-        padding: 0;
-      }
-
-      @page {
-        size: A4 portrait;
-        margin: 4mm 4mm 4mm 4mm;
-      }
-
-      .controls {
-        display: none !important;
-      }
-
-      .columns-container {
-        column-count: 4;
-        column-gap: 6px;
-        column-rule: 1px solid #d0d7de;
-      }
-
-      .card {
-        margin-bottom: 5px;
-        border-color: #d0d7de;
-        box-shadow: none;
-        backdrop-filter: none;
-        background: #ffffff;
-      }
-
-      .card-title {
-        padding: 1px 4px;
-        font-size: 0.75rem;
-        background: #f6f8fa !important;
-        color: #0969da !important;
-        border-left: 2px solid #0969da !important;
-        border-bottom-color: #d0d7de;
-      }
-
-      .card-subhead {
-        background: #f6f8fa;
-        color: #24292f;
-        font-weight: 700;
-        padding: 1px 4px;
-      }
-
-      table {
-        font-size: 0.72rem;
-      }
-
-      th {
-        padding: 1px 3px;
-        font-size: 0.65rem;
-      }
-
-      td {
-        padding: 1px 3px;
-        border-bottom-color: #d0d7de;
-      }
-
-      td.cmd-cell {
-        color: var(--green);
-        font-weight: 700;
-      }
-
-      pre {
-        background: #f6f8fa !important;
-        border-color: #d0d7de;
-        padding: 1px 3px;
-        margin: 1px 3px;
-        font-size: 0.65rem;
-      }
-
-      pre code {
-        color: #24292f;
-      }
-
-      .footer {
-        margin-top: 4px;
-        padding: 2px 0;
-      }
-    }
-
-    /* Responsive grid logic for viewports */
-    @media screen and (max-width: 1600px) {
-      .columns-container {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media screen and (max-width: 1200px) {
-      .columns-container {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media screen and (max-width: 768px) {
-      .columns-container {
-        grid-template-columns: 1fr;
-      }
-
-      html {
-        font-size: 12px;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/paper.css?v=5">
 </head>
-
 <body>
-
-  <!-- ═══ CONTROLS (Sticky) ═══ -->
+<a class="skip" href="#search">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html#home">Anish Karki</a>
+<nav aria-label="Main"><a href="index.html#projects">Work</a><a href="now.html">Now</a><a href="index.html#experience">Experience</a><a href="library.html" aria-current="true">Library</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
   <div class="controls">
     <div class="controls-top">
-      <div class="brand">
-        <a href="cheatsheets.html" class="btn"
-          style="text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-right: 8px;">
-          <i class="fa-solid fa-arrow-left"></i> Hub
-        </a>
-        <h1>⚡ Sysadmin Command Dashboard</h1>
-        <span class="badge">Master Reference</span>
-      </div>
+      <h1>Sysadmin commands</h1>
       <div class="search-container">
-        <i class="fa fa-search search-icon"></i>
-        <input type="text" id="search" class="search-input" placeholder="Search commands, flags, tools...">
+        <input type="search" aria-label="Search commands" id="search" class="search-input" placeholder="Search commands, flags, tools...">
       </div>
       <div class="action-group">
-        <button class="btn" onclick="toggleCollapseAll()"><i class="fa-solid fa-arrows-up-down"></i>
-          Expand/Collapse</button>
-        <button class="btn primary" onclick="window.print()"><i class="fa fa-print"></i> Print PDF</button>
+        <button class="btn" id="collapse">
+          Collapse all</button>
+        <button class="btn primary" onclick="window.print()"> Print PDF</button>
       </div>
     </div>
-
-    <!-- Category Tabs Bar -->
     <div class="cat-pills-bar">
-      <button class="cat-pill active" onclick="filterCategory('everyday', this)"><i
+      <button class="cat-pill active" data-filter="everyday"><i
           class="fas fa-fire text-warning"></i> Everyday Essentials</button>
-      <button class="cat-pill" onclick="filterCategory('all', this)"><i class="fas fa-border-all"></i> All
+      <button class="cat-pill" data-filter="all"> All
         Cards</button>
-      <button class="cat-pill" onclick="filterCategory('process', this)"><i class="fas fa-microchip"></i> System &
+      <button class="cat-pill" data-filter="process"> System &
         Process</button>
-      <button class="cat-pill" onclick="filterCategory('network', this)"><i class="fas fa-network-wired"></i> Network &
+      <button class="cat-pill" data-filter="network"> Network &
         Ports</button>
-      <button class="cat-pill" onclick="filterCategory('storage', this)"><i class="fas fa-hdd"></i> Storage &
+      <button class="cat-pill" data-filter="storage"> Storage &
         Logs</button>
-      <button class="cat-pill" onclick="filterCategory('shell', this)"><i class="fas fa-terminal"></i> Bash &
+      <button class="cat-pill" data-filter="shell"> Bash &
         Shell</button>
-      <button class="cat-pill" onclick="filterCategory('text', this)"><i class="fas fa-filter"></i> Text Ops</button>
-      <button class="cat-pill" onclick="filterCategory('editor', this)"><i class="fas fa-edit"></i> Vim & Tmux</button>
-      <button class="cat-pill" onclick="filterCategory('starred', this)"><i class="fas fa-star text-warning"></i>
+      <button class="cat-pill" data-filter="text"> Text Ops</button>
+      <button class="cat-pill" data-filter="editor"> Vim & Tmux</button>
+      <button class="cat-pill" data-filter="starred">
         Starred (<span id="starredCount">0</span>)</button>
     </div>
   </div>
-
-  <!-- Floating Toast Notification -->
   <div class="copy-toast" id="copyToast">
-    <i class="fas fa-check-circle text-success me-2"></i> Command copied to clipboard!
+     Command copied to clipboard!
   </div>
-
-  <!-- ═══ COLUMNS CONTAINER ═══ -->
+  <p id="empty" hidden>No matching commands.</p>
   <div class="columns-container" id="columns">
-
-    <!-- ════════════════════════════════════════════
-       EVERYDAY ESSENTIAL CARDS (TOP 20 RAZOR-SHARP DAILY DRIVERS)
-       ════════════════════════════════════════════ -->
-    <!-- 1. Server Health & Process Inspection -->
     <div class="card" id="card-everyday-1"
       data-search="everyday process cpu memory load top htop ps kill free df uptime" data-cat="process"
       data-everyday="true">
       <div class="card-title bash"
-        style="background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), transparent); border-left: 4px solid var(--orange);">
-        <span><i class="fa-solid fa-microchip text-warning"></i> 🔥 1. Server Health & Process Inspection</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+       >
+        <span> 🔥 1. Server Health & Process Inspection</span>
       </div>
       <div class="card-body">
         <table>
@@ -1069,15 +95,12 @@
         </table>
       </div>
     </div>
-
-    <!-- 2. Network, Ports & Connectivity -->
     <div class="card" id="card-everyday-2"
       data-search="everyday network ports ss netstat curl ping ip dig traceroute nc ttfb latency ssl" data-cat="network"
       data-everyday="true">
       <div class="card-title awk"
-        style="background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), transparent); border-left: 4px solid var(--orange);">
-        <span><i class="fa-solid fa-network-wired text-warning"></i> 🔥 2. Network, Ports & Connection Profiling</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+       >
+        <span> 🔥 2. Network, Ports & Connection Profiling</span>
       </div>
       <div class="card-body">
         <table>
@@ -1112,14 +135,11 @@
         </table>
       </div>
     </div>
-
-    <!-- 3. Systemd Services & Live Log Tracing -->
     <div class="card" id="card-everyday-3" data-search="everyday logs service systemctl journalctl tail grep"
       data-cat="storage" data-everyday="true">
       <div class="card-title sed"
-        style="background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), transparent); border-left: 4px solid var(--orange);">
-        <span><i class="fa-solid fa-list-check text-warning"></i> 🔥 3. Systemd Services & Log Tracing</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+       >
+        <span> 🔥 3. Systemd Services & Log Tracing</span>
       </div>
       <div class="card-body">
         <table>
@@ -1154,14 +174,11 @@
         </table>
       </div>
     </div>
-
-    <!-- 4. Disk Cleanup, Leaks & File Sync -->
     <div class="card" id="card-everyday-4" data-search="everyday disk storage lsblk du tar rsync chmod chown lsof deleted proc fd truncate"
       data-cat="storage" data-everyday="true">
       <div class="card-title grep"
-        style="background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), transparent); border-left: 4px solid var(--orange);">
-        <span><i class="fa-solid fa-box-archive text-warning"></i> 🔥 4. Disk Cleanup, Leaks & File Sync</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+       >
+        <span> 🔥 4. Disk Cleanup, Leaks & File Sync</span>
       </div>
       <div class="card-body">
         <table>
@@ -1196,14 +213,11 @@
         </table>
       </div>
     </div>
-
-    <!-- 5. Emergency Prod Firefighting & Tracing -->
     <div class="card" id="card-everyday-6" data-search="everyday emergency oom dmesg smem pss pidstat iostat strace bpftrace profiling syscalls memory leak"
       data-cat="process" data-everyday="true">
       <div class="card-title bash"
-        style="background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), transparent); border-left: 4px solid var(--orange);">
-        <span><i class="fa-solid fa-fire-extinguisher text-warning"></i> 🔥 5. Emergency Prod Firefighting</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+       >
+        <span> 🔥 5. Emergency Prod Firefighting</span>
       </div>
       <div class="card-body">
         <table>
@@ -1234,12 +248,9 @@
         </table>
       </div>
     </div>
-
-    <!-- 6. Vim & Tmux Emergency Keys -->
     <div class="card" id="card-everyday-5" data-search="everyday vim tmux shortcuts save quit detach attach" data-cat="editor" data-everyday="true">
-      <div class="card-title vim" style="background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), transparent); border-left: 4px solid var(--orange);">
-        <span><i class="fa-solid fa-bolt text-warning"></i> 🔥 6. Vim & Tmux Emergency Keys</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+      <div class="card-title vim">
+        <span> 🔥 6. Vim & Tmux Emergency Keys</span>
       </div>
       <div class="card-body">
         <table>
@@ -1253,12 +264,9 @@
         </table>
       </div>
     </div>
-
-    <!-- 7. Insane Bash CLI Power Tricks -->
     <div class="card" id="card-everyday-7" data-search="everyday insane bash cli power shortcuts editor history arguments cd minus sudo typo history disown" data-cat="shell" data-everyday="true">
-      <div class="card-title bash" style="background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), transparent); border-left: 4px solid var(--orange);">
-        <span><i class="fa-solid fa-terminal text-warning"></i> 🔥 7. Insane Bash CLI Power Tricks</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+      <div class="card-title bash">
+        <span> 🔥 7. Insane Bash CLI Power Tricks</span>
       </div>
       <div class="card-body">
         <table>
@@ -1294,12 +302,9 @@
         </table>
       </div>
     </div>
-
-    <!-- 8. Insane Vim Editing Power Tricks -->
     <div class="card" id="card-everyday-8" data-search="everyday insane vim tricks visual block column prepend text objects clipboard jump history registers calculator shell filter" data-cat="editor" data-everyday="true">
-      <div class="card-title vim" style="background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), transparent); border-left: 4px solid var(--orange);">
-        <span><i class="fa-solid fa-wand-magic-sparkles text-warning"></i> 🔥 8. Insane Vim Editing Power Tricks</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+      <div class="card-title vim">
+        <span> 🔥 8. Insane Vim Editing Power Tricks</span>
       </div>
       <div class="card-body">
         <table>
@@ -1339,15 +344,10 @@
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       BASH KEYBOARD SHORTCUTS (VI MODE)
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="bash cli prompt shortcuts readline cursor editing kill yank line movement undo edit vi mode escape normal command">
       <div class="card-title bash">
-        <span><i class="fa-solid fa-keyboard"></i> Bash Line Editing (Vi Mode)</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Bash Line Editing (Vi Mode)</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Enable Vi Mode</div>
@@ -1364,42 +364,42 @@ set editing-mode vi</code></pre>
           <tr>
             <td class="cmd-cell">h / l</td>
             <td class="desc-cell">Cursor <strong>left</strong> / <strong>right</strong> 1 character<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>h</b>
+               >💡 <em>Mnemonic: <b>h</b>
                   left, <b>l</b> right</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">w / b</td>
             <td class="desc-cell">Jump <strong>forward</strong> / <strong>backward</strong> 1 word<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>w</b>ord forward, <b>b</b>ackward word</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">e</td>
             <td class="desc-cell">Jump cursor to <strong>end</strong> of current word<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>e</b>nd
+               >💡 <em>Mnemonic: <b>e</b>nd
                   of word</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">0 / ^</td>
             <td class="desc-cell">Jump cursor to <strong>start</strong> / first non-blank char<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>0</b>
+               >💡 <em>Mnemonic: <b>0</b>
                   index start, <b>^</b> regex start anchor</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">$</td>
             <td class="desc-cell">Jump cursor to <strong>end</strong> of current line<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>$</b>
+               >💡 <em>Mnemonic: <b>$</b>
                   regex line-end anchor</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">f{char} / F{char}</td>
             <td class="desc-cell">Find <strong>next</strong> / <strong>previous</strong> char in line<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>f</b>ind char forward / <b>F</b>ind backward</em></div>
             </td>
           </tr>
@@ -1413,78 +413,73 @@ set editing-mode vi</code></pre>
           <tr>
             <td class="cmd-cell">i / a</td>
             <td class="desc-cell">Insert <strong>before</strong> / Append <strong>after</strong> cursor<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>i</b>nsert / <b>a</b>ppend</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">I / A</td>
             <td class="desc-cell">Insert at <strong>start</strong> / Append at <strong>end</strong> of line<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Capital =
+               >💡 <em>Mnemonic: Capital =
                   full line bounds</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">x / X</td>
             <td class="desc-cell">Delete char <strong>under</strong> / <strong>before</strong> cursor<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>x</b>
+               >💡 <em>Mnemonic: <b>x</b>
                   cut under / <b>X</b> backspace cut</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">dw / db</td>
             <td class="desc-cell">Cut word <strong>after</strong> / <strong>before</strong> cursor<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>d</b>elete <b>w</b>ord / <b>b</b>ackward</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">D / d0</td>
             <td class="desc-cell">Cut text from cursor to <strong>end</strong> / <strong>start</strong> of line<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>D</b>elete end / <b>d0</b> delete start</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">dd / C</td>
             <td class="desc-cell">Cut <strong>entire line</strong> / Change to end of line<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>dd</b>
+               >💡 <em>Mnemonic: <b>dd</b>
                   double delete line / <b>C</b>hange to end</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">p / P</td>
             <td class="desc-cell">Paste last cut/yanked buffer <strong>after</strong> / <strong>before</strong> cursor
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>p</b>aste after / <b>P</b>aste before</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">u / ~</td>
             <td class="desc-cell"><strong>Undo</strong> edit / Toggle character case<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>u</b>ndo / <b>~</b> tilde flip case</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">v</td>
             <td class="desc-cell"><strong>Edit in Vim</strong> (open line in <code>$EDITOR</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>v</b>im
+               >💡 <em>Mnemonic: <b>v</b>im
                   editor launcher</em></div>
             </td>
           </tr>
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       BASH HISTORY (VI & BANGS)
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="bash history vi navigation search bang commands arguments rerun substitution typo index first argument last argument">
       <div class="card-title bash">
-        <span><i class="fa-solid fa-clock-rotate-left"></i> Bash History (Vi &amp; Bangs)</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Bash History (Vi &amp; Bangs)</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Vi History Navigation (Press Esc)</div>
@@ -1496,42 +491,42 @@ set editing-mode vi</code></pre>
           <tr>
             <td class="cmd-cell">k / j</td>
             <td class="desc-cell">Navigate to <strong>previous</strong> (older) / <strong>next</strong> command<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>k</b>
+               >💡 <em>Mnemonic: <b>k</b>
                   up (older) / <b>j</b> down (newer)</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">/pattern</td>
             <td class="desc-cell">Search history <strong>backward</strong> for <code>pattern</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>/</b> Slash search backward</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">?pattern</td>
             <td class="desc-cell">Search history <strong>forward</strong> for <code>pattern</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>?</b> Question search forward</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">n / N</td>
             <td class="desc-cell">Repeat history search in <strong>same</strong> / <strong>opposite</strong> direction
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>n</b>ext match / <b>N</b>ext opposite</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">G</td>
             <td class="desc-cell">Jump to most <strong>recent</strong> command in history<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>G</b>oto latest history prompt</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Ctrl + r</td>
             <td class="desc-cell">Interactive <strong>reverse incremental search</strong>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>R</b>everse search prompt</em></div>
             </td>
           </tr>
@@ -1545,56 +540,56 @@ set editing-mode vi</code></pre>
           <tr>
             <td class="cmd-cell">!!</td>
             <td class="desc-cell">Re-run <strong>entire last command</strong> (e.g. <code>sudo !!</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Bang-bang
+               >💡 <em>Mnemonic: Bang-bang
                   repeat last command</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">!$</td>
             <td class="desc-cell">Insert <strong>last argument</strong> of last command (e.g. <code>cat !$</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>$</b>
+               >💡 <em>Mnemonic: <b>$</b>
                   Last argument anchor</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">!^</td>
             <td class="desc-cell">Insert <strong>first argument</strong> of last command (e.g. <code>mkdir !^</code>)
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>^</b> First argument anchor</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">!*</td>
             <td class="desc-cell">Insert <strong>all arguments</strong> of last command<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>*</b>
+               >💡 <em>Mnemonic: <b>*</b>
                   Wildcard all arguments</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">!:n</td>
             <td class="desc-cell">Insert <strong>n-th argument</strong> of last command (0-indexed)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Index
+               >💡 <em>Mnemonic: Index
                   <b>n</b> argument</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">!string</td>
             <td class="desc-cell">Run last command starting with <code>string</code> (e.g. <code>!git</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Match
+               >💡 <em>Mnemonic: Match
                   command starting string</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">!?string?</td>
             <td class="desc-cell">Run last command containing <code>string</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Match
+              <div>💡 <em>Mnemonic: Match
                   command containing string</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">^old^new</td>
             <td class="desc-cell">Re-run last cmd replacing <code>old</code> with <code>new</code> (fix typo)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Quick
+               >💡 <em>Mnemonic: Quick
                   caret typo substitute</em></div>
             </td>
           </tr>
@@ -1604,43 +599,38 @@ set editing-mode vi</code></pre>
           <tr>
             <td class="cmd-cell">shopt -s histverify</td>
             <td class="desc-cell">Load bang expansion (<code>!!</code>, <code>!$</code>) onto prompt for review before
-              executing<div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡
+              executing<div>💡
                 <em>Mnemonic: <b>Hist</b>ory <b>verify</b> before run</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">HISTTIMEFORMAT="%F %T "</td>
             <td class="desc-cell">Timestamp history output (<code>YYYY-MM-DD HH:MM:SS</code>) for incident post-mortems
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: History
+              <div>💡 <em>Mnemonic: History
                   time format string</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">stty -ixon</td>
             <td class="desc-cell">Disable terminal <code>Ctrl+s</code> freeze / <code>Ctrl+q</code> unfreeze locking<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Disable
+               >💡 <em>Mnemonic: Disable
                   IXON flow control</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">fc -l -20 / fc -s old=new</td>
             <td class="desc-cell">List last 20 commands / re-execute substituting <code>old</code> with <code>new</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>F</b>ix <b>C</b>ommand in editor</em></div>
             </td>
           </tr>
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       BASH SAFETY FLAGS & OPTIONS
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="bash options safety set flags errexit nounset pipefail xtrace default assert replacements">
       <div class="card-title bash">
-        <span><i class="fa-solid fa-gears"></i> Bash Options &amp; Params</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Bash Options &amp; Params</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Safety Flags (shorthand: set -euo pipefail)</div>
@@ -1648,28 +638,28 @@ set editing-mode vi</code></pre>
           <tr>
             <td class="cmd-cell">set -o errexit / -e</td>
             <td class="desc-cell">Exit immediately if any command returns non-zero status<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-e</b>
+               >💡 <em>Mnemonic: <b>-e</b>
                   Error Exit immediately</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">set -o nounset / -u</td>
             <td class="desc-cell">Exit if script references an undefined/unset variable<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-u</b>
+               >💡 <em>Mnemonic: <b>-u</b>
                   Unset variable error</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">set -o pipefail</td>
             <td class="desc-cell">Pipe status matches rightmost command that failed<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Catch
+               >💡 <em>Mnemonic: Catch
                   failure anywhere in pipeline</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">set -o xtrace / -x</td>
             <td class="desc-cell">Trace execution: Print commands to stderr before executing<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-x</b>
+               >💡 <em>Mnemonic: <b>-x</b>
                   eXecution trace debug</em></div>
             </td>
           </tr>
@@ -1679,71 +669,66 @@ set editing-mode vi</code></pre>
           <tr>
             <td class="cmd-cell">${TIMEOUT:-30}</td>
             <td class="desc-cell">Returns <code>30</code> if <code>TIMEOUT</code> is unset/empty (Default)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>:-</b>
+               >💡 <em>Mnemonic: <b>:-</b>
                   Default fallback value</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">${DB_URL:?Need DB}</td>
             <td class="desc-cell">Fails script with <code>Need DB</code> error if unset (Assert)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>:?</b>
+               >💡 <em>Mnemonic: <b>:?</b>
                   Question / Assert required value</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">${FILE/server/client}</td>
             <td class="desc-cell">Replace first match: <code>"/opt/app/src/client.ts"</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Single
+              <div>💡 <em>Mnemonic: Single
                   slash = first match replace</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">${FILE//s/z}</td>
             <td class="desc-cell">Replace all matches: <code>"/opt/app/zrc/zerver.tz"</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Double
+              <div>💡 <em>Mnemonic: Double
                   slash = global replace</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">${FILE#*/}</td>
             <td class="desc-cell">Trim front short: <code>"opt/app/src/server.ts"</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>#</b> Hash = prefix trim (short match)</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">${FILE##*/}</td>
             <td class="desc-cell">Trim front long: <code>"server.ts"</code> (file basename)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>##</b>
+               >💡 <em>Mnemonic: <b>##</b>
                   Double hash = greedy basename trim</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">${FILE%/*}</td>
             <td class="desc-cell">Trim back short: <code>"/opt/app/src"</code> (parent directory)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>%</b>
+               >💡 <em>Mnemonic: <b>%</b>
                   Percent = suffix trim (short match)</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">${FILE%%/*}</td>
             <td class="desc-cell">Trim back long: <code>""</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>%%</b> Double percent = greedy suffix trim</em></div>
             </td>
           </tr>
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       BASH REDIRECTION & STREAM ROUTING
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="bash redirection streams stdout stderr piping subshells process substitution diff comparison">
       <div class="card-title bash">
-        <span><i class="fa-solid fa-shuffle"></i> Redirection &amp; Streams</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Redirection &amp; Streams</span>
       </div>
       <div class="card-body">
         <table>
@@ -1758,28 +743,28 @@ set editing-mode vi</code></pre>
           <tr>
             <td class="cmd-cell">cmd1 |&amp; cmd2</td>
             <td class="desc-cell">Pipe <strong>both</strong> stdout and stderr of cmd1 to cmd2<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>|&amp;</b> Pipe stdout + stderr combined</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">cmd &gt; f 2&gt;&amp;1</td>
             <td class="desc-cell">Redirect stdout to <code>f</code>, redirect stderr (2) to stdout (1)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>2&gt;&amp;1</b> Send stderr(2) to stdout(1)</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">cmd &lt;(other_cmd)</td>
             <td class="desc-cell"><strong>Process substitution</strong> (command output acts as temp file)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>&lt;()</b> Feed command output as file</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">(cd dir &amp;&amp; cmd)</td>
             <td class="desc-cell">Execute in subshell without modifying parent directory<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   Parenthesis = isolated subshell</em></div>
             </td>
           </tr>
@@ -1788,14 +773,9 @@ set editing-mode vi</code></pre>
 diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span> <span class="flag">&lt;(</span>curl -s api.com/v2<span class="flag">)</span></code></pre>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       PROCESS INSPECTION & SIGNALS
-       ════════════════════════════════════════════ -->
     <div class="card" data-search="process job control signals tracing ports hierarchy lsof ss strace kill pstree">
       <div class="card-title bash">
-        <span><i class="fa-solid fa-microchip"></i> Processes &amp; Signal Audits</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Processes &amp; Signal Audits</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Job Operations</div>
@@ -1803,35 +783,35 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
           <tr>
             <td class="cmd-cell">Ctrl + z</td>
             <td class="desc-cell">Suspend current foreground process (sends <code>SIGTSTP</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>Ctrl+Z</b> Zzz suspend process</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">jobs -l</td>
             <td class="desc-cell">List active background jobs with status &amp; PIDs<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-l</b>
+               >💡 <em>Mnemonic: <b>-l</b>
                   List long job details with PID</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">fg %n / bg %n</td>
             <td class="desc-cell">Resume job <code>n</code> in the foreground / background<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>fg</b>
+               >💡 <em>Mnemonic: <b>fg</b>
                   Foreground / <b>bg</b> Background</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">disown -h %n</td>
             <td class="desc-cell">Keep job <code>n</code> running on shell exit (immune to <code>SIGHUP</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Disown
+               >💡 <em>Mnemonic: Disown
                   process from terminal SIGHUP</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">nohup cmd &amp;</td>
             <td class="desc-cell">Run command immune to hangups, logging to <code>nohup.out</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>No
+              <div>💡 <em>Mnemonic: <b>No
                     HUP</b> hangup on exit</em></div>
             </td>
           </tr>
@@ -1841,56 +821,56 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
           <tr>
             <td class="cmd-cell">pgrep -fl pattern</td>
             <td class="desc-cell">Find matching processes with PIDs &amp; full command line arguments<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-f</b>
+               >💡 <em>Mnemonic: <b>-f</b>
                   Full string, <b>-l</b> List name &amp; PID</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">pkill -f pattern</td>
             <td class="desc-cell">Signal/kill all processes matching target command string<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-f</b>
+               >💡 <em>Mnemonic: <b>-f</b>
                   Full pattern process kill</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">lsof -i :8080</td>
             <td class="desc-cell">Show process listening on port 8080<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>L</b>ist <b>S</b>et <b>O</b>pen <b>F</b>iles on Internet port</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">ss -tulanp</td>
             <td class="desc-cell">Socket listeners: TCP, UDP, Listening, Numeric, PID<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>T</b>cp
+               >💡 <em>Mnemonic: <b>T</b>cp
                   <b>U</b>dp <b>L</b>isten <b>A</b>ll <b>N</b>umeric <b>P</b>id</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">strace -p $PID -f -e trace=network,openat</td>
             <td class="desc-cell">Trace network &amp; openat system calls for PID<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>S</b>yscall <b>TRACE</b> process ID</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">bpftrace -e 'tracepoint:syscalls:sys_enter_* {@[probe]=count()}'</td>
             <td class="desc-cell"><strong>Linux eBPF (DTrace equivalent)</strong>: trace kernel syscall probes<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: eBPF Linux
+               >💡 <em>Mnemonic: eBPF Linux
                   dynamic kernel tracer</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">dtrace -n 'syscall:::entry {@[execname]=count()}'</td>
             <td class="desc-cell"><strong>Native DTrace (macOS/BSD)</strong>: aggregate syscalls per executable<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Dynamic
+               >💡 <em>Mnemonic: Dynamic
                   Trace probe count</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">pstree -aps $PID</td>
             <td class="desc-cell">Print process tree parentage &amp; args for PID<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>P</b>rocess <b>S</b>tree <b>A</b>ll <b>P</b>ID <b>S</b>how</em></div>
             </td>
           </tr>
@@ -1924,16 +904,11 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       PRODUCTION EMERGENCY DEBUGGING & INCIDENT RESPONSE
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="emergency prod incident production firefighting oom disk space leaks deleted files socket backlog latency strace perf pidstat iostat smem lock freeze memory oom-killer process debugging profiling">
       <div class="card-title bash"
-        style="background: linear-gradient(90deg, rgba(236, 72, 153, 0.12), transparent); border-left: 4px solid var(--pink);">
-        <span><i class="fa-solid fa-fire-extinguisher"></i> Emergency Prod Debugging</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+       >
+        <span> Emergency Prod Debugging</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Memory &amp; OOM Killer Audits</div>
@@ -1941,21 +916,21 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
           <tr>
             <td class="cmd-cell">dmesg -T | grep -i oom</td>
             <td class="desc-cell">Audit kernel OOM kills with real timestamps (<code>-T</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>dmesg
+               >💡 <em>Mnemonic: <b>dmesg
                     -T</b> Display Kernel timestamped OOM messages</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">smem -r -k -s pss | head -10</td>
             <td class="desc-cell">List top memory consumers by <strong>PSS</strong> (Proportional Set Size)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>smem</b> Shared Memory PSS report</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">cat /proc/meminfo | grep -E "MemAvailable|SUnreclaim"</td>
             <td class="desc-cell">Check real available RAM &amp; kernel slab memory leaks<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Kernel
+               >💡 <em>Mnemonic: Kernel
                   memory info breakdown</em></div>
             </td>
           </tr>
@@ -1965,28 +940,28 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
           <tr>
             <td class="cmd-cell">lsof | grep deleted</td>
             <td class="desc-cell">Find open file descriptors holding space of deleted files<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>lsof</b> List open deleted files holding disk space</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">&gt; /proc/$PID/fd/$FD</td>
             <td class="desc-cell">Truncate open deleted file to 0 bytes without stopping process<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Truncate
+               >💡 <em>Mnemonic: Truncate
                   file descriptor to zero</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">fuser -v /mountpoint</td>
             <td class="desc-cell">Identify processes blocking partition unmount or file locks<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>fuser</b> File user process lock verbose</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">iostat -xz 1 5</td>
             <td class="desc-cell">Monitor disk utilization (<code>%util</code>) &amp; I/O wait latency
-              (<code>await</code>)<div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡
+              (<code>await</code>)<div>💡
                 <em>Mnemonic: <b>-x</b> Extended <b>-z</b> omit zero activity disk stats</em></div>
             </td>
           </tr>
@@ -1996,28 +971,28 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
           <tr>
             <td class="cmd-cell">pidstat -u 1 5 / -d 1 5</td>
             <td class="desc-cell">Per-process CPU &amp; disk I/O breakdown (find thread hogging CPU)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>pidstat</b> Process CPU &amp; Disk stats interval</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">strace -c -p $PID</td>
             <td class="desc-cell">Syscall summary histogram (find which syscall is hanging process)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-c</b>
+               >💡 <em>Mnemonic: <b>-c</b>
                   Count syscall summary histogram</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">strace -fp $PID -e trace=file,network -s 512</td>
             <td class="desc-cell">Live trace file/network syscalls with string preview<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-f</b>
+               >💡 <em>Mnemonic: <b>-f</b>
                   Follow forks, <b>-s</b> String size</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">perf top -p $PID</td>
             <td class="desc-cell">Real-time function-level C/Java profiler without restarting app<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Linux perf
+               >💡 <em>Mnemonic: Linux perf
                   top CPU function profiler</em></div>
             </td>
           </tr>
@@ -2027,7 +1002,7 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
           <tr>
             <td class="cmd-cell">ss -tulpn / ss -s</td>
             <td class="desc-cell">Audit socket queues (non-zero <code>Recv-Q</code> = app thread backlog)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>ss
+               >💡 <em>Mnemonic: <b>ss
                     -s</b> Summary / <b>Recv-Q</b> Backlog</em></div>
             </td>
           </tr>
@@ -2035,21 +1010,16 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
             <td class="cmd-cell">curl -ivs -o /dev/null -w "DNS: %{time_namelookup}s \| TLS: %{time_appconnect}s \|
               TTFB: %{time_starttransfer}s \| Total: %{time_total}s\n" $URL</td>
             <td class="desc-cell">Pinpoint exact HTTP latency delay (DNS vs TLS vs backend TTFB)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>curl
+               >💡 <em>Mnemonic: <b>curl
                     -w</b> Write-out HTTP timing metrics</em></div>
             </td>
           </tr>
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       NETWORK DIAGNOSTICS & PACKET SNIFFING
-       ════════════════════════════════════════════ -->
     <div class="card" data-search="network sockets packet tcpdump netcat nc banner port scanner scan payload tcp udp">
       <div class="card-title bash">
-        <span><i class="fa-solid fa-network-wired"></i> Network Diagnostics</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Network Diagnostics</span>
       </div>
       <div class="card-body">
         <table>
@@ -2060,49 +1030,44 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
           <tr>
             <td class="cmd-cell">ss -tulanp</td>
             <td class="desc-cell">Audit active sockets (TCP, UDP, Listeners, PIDs)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>T</b>cp
+               >💡 <em>Mnemonic: <b>T</b>cp
                   <b>U</b>dp <b>L</b>isten <b>A</b>ll <b>N</b>umeric <b>P</b>id</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">nc -zv 10.0.0.1 22-80</td>
             <td class="desc-cell">Scan ports 22 to 80 (z: zero-IO, v: verbose)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-z</b>
+               >💡 <em>Mnemonic: <b>-z</b>
                   Zero-IO probe, <b>-v</b> Verbose banner</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">nc -w 3 10.0.0.1 80</td>
             <td class="desc-cell">Probe HTTP header banner with a 3s timeout limit<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-w
+               >💡 <em>Mnemonic: <b>-w
                     3</b> Wait timeout 3 seconds</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tcpdump -i eth0 -A port 80</td>
             <td class="desc-cell">Sniff ASCII payload traffic passing on port 80<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-A</b>
+               >💡 <em>Mnemonic: <b>-A</b>
                   Print ASCII payload packets</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tcpdump -i any host 1.1.1.1</td>
             <td class="desc-cell">Monitor all interface packets targetting IP 1.1.1.1<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-i
+               >💡 <em>Mnemonic: <b>-i
                     any</b> Sniff all network interfaces</em></div>
             </td>
           </tr>
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       TMUX SESSION MANAGEMENT
-       ════════════════════════════════════════════ -->
     <div class="card" data-search="tmux sessions nested sockets pair programming rename detach attach list server kill">
       <div class="card-title tmux">
-        <span><i class="fa-solid fa-window-restore"></i> Tmux Session Control</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Tmux Session Control</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">CLI Session Controls</div>
@@ -2110,42 +1075,42 @@ diff <span class="flag">&lt;(</span>curl -s api.com/v1<span class="flag">)</span
           <tr>
             <td class="cmd-cell">tmux new -s $S</td>
             <td class="desc-cell">Create named session <code>$S</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>-s</b> Session name</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tmux attach -t $S</td>
             <td class="desc-cell">Attach to session <code>$S</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>-t</b> Target session</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tmux attach -d -t $S</td>
             <td class="desc-cell">Attach and detach all other clients (steal focus)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-d</b>
+               >💡 <em>Mnemonic: <b>-d</b>
                   Detach others</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tmux ls</td>
             <td class="desc-cell">List active tmux sessions<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>ls</b>
+               >💡 <em>Mnemonic: <b>ls</b>
                   List sessions</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tmux kill-session -t $S</td>
             <td class="desc-cell">Kill session named <code>$S</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Kill
+              <div>💡 <em>Mnemonic: Kill
                   target session</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tmux kill-server</td>
             <td class="desc-cell">Kill all sessions and tmux daemon<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Kill full
+               >💡 <em>Mnemonic: Kill full
                   daemon server</em></div>
             </td>
           </tr>
@@ -2167,71 +1132,66 @@ tmux -S /tmp/shared_socket attach -t pair_session</code></pre>
           <tr>
             <td class="cmd-cell">Prefix + d</td>
             <td class="desc-cell"><strong>Detach</strong> client from current active session<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>d</b>etach session</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + $</td>
             <td class="desc-cell">Rename current active session<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>$</b>
+               >💡 <em>Mnemonic: <b>$</b>
                   Session string rename</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + s</td>
             <td class="desc-cell">Interactive session selection picker<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>s</b>essions picker</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + c</td>
             <td class="desc-cell"><strong>Create</strong> a new window<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>c</b>reate window</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + ,</td>
             <td class="desc-cell">Rename active window<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Comma
+               >💡 <em>Mnemonic: Comma
                   prompt rename</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + p / n</td>
             <td class="desc-cell">Switch to <strong>previous</strong> / <strong>next</strong> window<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>p</b>revious / <b>n</b>ext window</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + w</td>
             <td class="desc-cell">Interactive window picker<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>w</b>indow tree list</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + &amp;</td>
             <td class="desc-cell">Kill active window<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Ampersand
+               >💡 <em>Mnemonic: Ampersand
                   kill window</em></div>
             </td>
           </tr>
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       TMUX PANES & WORKSPACES
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="tmux panes synchronize layouts zoom split join rotate config mode keys vi resize scrollback selection">
       <div class="card-title tmux">
-        <span><i class="fa-solid fa-border-all"></i> Tmux Panes &amp; Sync</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Tmux Panes &amp; Sync</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Pane Control Bindings</div>
@@ -2239,77 +1199,77 @@ tmux -S /tmp/shared_socket attach -t pair_session</code></pre>
           <tr>
             <td class="cmd-cell">Prefix + %</td>
             <td class="desc-cell">Split window <strong>vertically</strong> (left/right)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>%</b>
+               >💡 <em>Mnemonic: <b>%</b>
                   splits left/right side-by-side</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + "</td>
             <td class="desc-cell">Split window <strong>horizontally</strong> (top/bottom)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>"</b>
+               >💡 <em>Mnemonic: <b>"</b>
                   splits top/bottom</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + o</td>
             <td class="desc-cell">Switch cursor focus to next pane<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>o</b>ther pane</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + x</td>
             <td class="desc-cell">Kill active pane<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>x</b>
+               >💡 <em>Mnemonic: <b>x</b>
                   close pane</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + z</td>
             <td class="desc-cell"><strong>Zoom</strong> current pane (toggle full screen)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>z</b>oom toggle fullscreen</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + !</td>
             <td class="desc-cell">Break active pane out into a new separate window<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>!</b>
+               >💡 <em>Mnemonic: <b>!</b>
                   Bang pane out to window</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + Space</td>
             <td class="desc-cell">Cycle layouts (even-vertical, main-horizontal, etc.)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>Space</b> cycle layout structures</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + Ctrl + o</td>
             <td class="desc-cell">Rotate/orbit panes positions inside window<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Orbit pane
+               >💡 <em>Mnemonic: Orbit pane
                   positions</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + Alt + Arrows</td>
             <td class="desc-cell">Micro-adjust pane sizing<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Alt micro
+               >💡 <em>Mnemonic: Alt micro
                   resize</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Prefix + Ctrl + Arrows</td>
             <td class="desc-cell">Adjust pane sizing in steps of 5 columns<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Ctrl 5-col
+               >💡 <em>Mnemonic: Ctrl 5-col
                   step resize</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">join-pane -s :2</td>
             <td class="desc-cell">Pull window 2 into current window layout as a pane<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Join
+               >💡 <em>Mnemonic: Join
                   source window into pane</em></div>
             </td>
           </tr>
@@ -2319,14 +1279,14 @@ tmux -S /tmp/shared_socket attach -t pair_session</code></pre>
           <tr>
             <td class="cmd-cell">:setw synchronize-panes on</td>
             <td class="desc-cell">Mirror keyboard input to <strong>all panes</strong> in window<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   Synchronize multi-pane cluster</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:setw synchronize-panes off</td>
             <td class="desc-cell">Disable synchronize input mode<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Disable
+               >💡 <em>Mnemonic: Disable
                   sync cluster</em></div>
             </td>
           </tr>
@@ -2346,36 +1306,31 @@ tmux -S /tmp/shared_socket attach -t pair_session</code></pre>
           <tr>
             <td class="cmd-cell">tmux list-buffers</td>
             <td class="desc-cell">View list of all copied text segments in memory<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: List
+               >💡 <em>Mnemonic: List
                   clipboard buffers</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tmux show-buffer -b 0</td>
             <td class="desc-cell">Display content of index buffer 0<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Show
+               >💡 <em>Mnemonic: Show
                   buffer index 0</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">tmux save-buffer -b 0 log.txt</td>
             <td class="desc-cell">Save contents of buffer 0 into <code>log.txt</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Save
+              <div>💡 <em>Mnemonic: Save
                   buffer to disk file</em></div>
             </td>
           </tr>
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       TMUX AUTOMATION & CONFIGURATION
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="tmux configuration automation script template tmux.conf bindings mouse history scrollback term">
       <div class="card-title tmux">
-        <span><i class="fa-solid fa-sliders"></i> Tmux Config &amp; Scripting</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Tmux Config &amp; Scripting</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">spinup_workspace.sh (Automation Template)</div>
@@ -2396,34 +1351,26 @@ tmux attach-session -t <span class="var">$S</span></code></pre>
 <span class="kw">set</span> -g prefix C-a
 <span class="kw">bind</span> C-a send-prefix
 <span class="kw">bind</span> r source-file ~/.tmux.conf \; display "Reloaded!"
-
 <span class="kw">bind</span> | split-window -h -c <span class="str">"#{pane_current_path}"</span>
 <span class="kw">bind</span> - split-window -v -c <span class="str">"#{pane_current_path}"</span>
 <span class="kw">unbind</span> '"'
 <span class="kw">unbind</span> %
-
 <span class="kw">bind</span> -n M-Left previous-window
 <span class="kw">bind</span> -n M-Right next-window
 <span class="kw">bind</span> -r H resize-pane -L <span class="num">5</span>
 <span class="kw">bind</span> -r J resize-pane -D <span class="num">5</span>
 <span class="kw">bind</span> -r K resize-pane -U <span class="num">5</span>
 <span class="kw">bind</span> -r L resize-pane -R <span class="num">5</span>
-
 <span class="kw">set</span> -g renumber-windows on
 <span class="kw">set</span> -g mouse on
 <span class="kw">set</span> -g history-limit <span class="num">50000</span>
 <span class="kw">set</span> -g default-terminal "screen-256color"</code></pre>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       GREP SEARCH ENGINE
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="grep recursive search flags context matches inverse pcre matching regex classes lines">
       <div class="card-title grep">
-        <span><i class="fa-solid fa-magnifying-glass"></i> Grep Pattern Matching</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Grep Pattern Matching</span>
       </div>
       <div class="card-body">
         <table>
@@ -2434,77 +1381,77 @@ tmux attach-session -t <span class="var">$S</span></code></pre>
           <tr>
             <td class="cmd-cell">-r / -R</td>
             <td class="desc-cell">Recursive search directory / Follow symlinks recursive<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-r</b>
+               >💡 <em>Mnemonic: <b>-r</b>
                   Recursive search</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-i</td>
             <td class="desc-cell">Case-insensitive string comparisons<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-i</b>
+               >💡 <em>Mnemonic: <b>-i</b>
                   Ignore case</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-v</td>
             <td class="desc-cell">Invert match (output lines that DO NOT match pattern)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-v</b>
+               >💡 <em>Mnemonic: <b>-v</b>
                   inVert match</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-c</td>
             <td class="desc-cell">Output count of matching line totals only<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-c</b>
+               >💡 <em>Mnemonic: <b>-c</b>
                   Count matches</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-l / -L</td>
             <td class="desc-cell">List files containing match / list files WITHOUT match<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-l</b>
+               >💡 <em>Mnemonic: <b>-l</b>
                   List matching filenames</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-o</td>
             <td class="desc-cell">Output <strong>only the matched segment</strong> (splits to newlines)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-o</b>
+               >💡 <em>Mnemonic: <b>-o</b>
                   Only matching text</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-E</td>
             <td class="desc-cell">Extended regex engine (unescaped support for <code>+ ? {} () |</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-E</b>
+               >💡 <em>Mnemonic: <b>-E</b>
                   Extended regex engine</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-P</td>
             <td class="desc-cell">Perl Regex PCRE (enables <code>\d \w \s</code>, lookbehinds)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-P</b>
+               >💡 <em>Mnemonic: <b>-P</b>
                   Perl PCRE regex engine</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-A n / -B n</td>
             <td class="desc-cell">Print <code>n</code> lines <strong>After</strong> / <strong>Before</strong> matched
-              line<div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              line<div>💡 <em>Mnemonic:
                   <b>-A</b> After / <b>-B</b> Before context</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-C n</td>
             <td class="desc-cell">Print <code>n</code> lines of surrounding context<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-C</b>
+               >💡 <em>Mnemonic: <b>-C</b>
                   Context lines total</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">--exclude-dir=D</td>
             <td class="desc-cell">Exclude folder patterns (e.g. <code>--exclude-dir={.git,vendor}</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Exclude
+               >💡 <em>Mnemonic: Exclude
                   directory pattern</em></div>
             </td>
           </tr>
@@ -2514,49 +1461,49 @@ tmux attach-session -t <span class="var">$S</span></code></pre>
           <tr>
             <td class="cmd-cell">^ / $ / \b</td>
             <td class="desc-cell">Start of line / End of line / Word boundary anchors<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>^</b>
+               >💡 <em>Mnemonic: <b>^</b>
                   Start, <b>$</b> End, <b>\b</b> Boundary</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">. / \d / \w / \s</td>
             <td class="desc-cell">Any char / Digit <code>[0-9]</code> / Word char <code>[a-zA-Z0-9_]</code> / Whitespace
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>\d</b> Digit, <b>\w</b> Word, <b>\s</b> Space</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">\D / \W / \S</td>
             <td class="desc-cell">Non-digit / Non-word char / Non-whitespace char<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Capital =
+               >💡 <em>Mnemonic: Capital =
                   NOT (negated class)</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">* / + / ?</td>
             <td class="desc-cell">Match 0 or more / 1 or more / 0 or 1 (optional match)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>*</b>
+               >💡 <em>Mnemonic: <b>*</b>
                   Any, <b>+</b> One+, <b>?</b> Optional</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">{n} / {n,m}</td>
             <td class="desc-cell">Match exactly <code>n</code> times / Range <code>n</code> to <code>m</code> times<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Quantifier
+               >💡 <em>Mnemonic: Quantifier
                   count bounds</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">[abc] / [^abc]</td>
             <td class="desc-cell">Match any char in set / Match any char NOT in set<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Set
+               >💡 <em>Mnemonic: Set
                   character range</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">(group) / a|b</td>
             <td class="desc-cell">Capturing group (referenced via <code>\1</code>) / Alternation (OR)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Group
+               >💡 <em>Mnemonic: Group
                   capture / OR choice</em></div>
             </td>
           </tr>
@@ -2567,15 +1514,10 @@ grep <span class="flag">-oP</span> <span class="str">"\b\d{1,3}(\.\d{1,3}){3}\b"
 grep <span class="flag">-A</span> <span class="num">10</span> <span class="str">"Kernel panic"</span> /var/log/messages</code></pre>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       SED BASICS & REPLACEMENTS
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="sed stream editor substitution deletion in-place backup regex range address scopes delimiters matched string print head tail syntax">
       <div class="card-title sed">
-        <span><i class="fa-solid fa-scissors"></i> Sed Stream Editing Basics</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Sed Stream Editing Basics</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Syntax: <code>sed [options] 'address command' input_file</code></div>
@@ -2588,21 +1530,21 @@ grep <span class="flag">-A</span> <span class="num">10</span> <span class="str">
           <tr>
             <td class="cmd-cell">-n</td>
             <td class="desc-cell">Suppress default stdout printing (use with <code>p</code> command)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-n</b>
+               >💡 <em>Mnemonic: <b>-n</b>
                   No auto-print stdout</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-i</td>
             <td class="desc-cell">In-place edit: GNU: <code>-i</code> | macOS/BSD: <code>-i ''</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>-i</b> In-place disk update</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">-E / -r</td>
             <td class="desc-cell">Use Extended Regular Expressions (avoids escaping parenthesis/braces)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>-E</b>
+               >💡 <em>Mnemonic: <b>-E</b>
                   Extended regex parsing</em></div>
             </td>
           </tr>
@@ -2668,15 +1610,10 @@ grep <span class="flag">-A</span> <span class="num">10</span> <span class="str">
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       SED ADVANCED SCRIPTING & LOGIC
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="sed hold space pattern space branching memory loop conditional label file io multiline variables logic append insert change print line number backreference">
       <div class="card-title sed">
-        <span><i class="fa-solid fa-code-branch"></i> Sed Logic &amp; Advanced Operations</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Sed Logic &amp; Advanced Operations</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Addressing &amp; Backreferences</div>
@@ -2768,15 +1705,10 @@ sed <span class="flag">-n</span> <span class="str">'1!G;h;$p'</span> input.txt</
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       AWK LOG PARSING & FIELD FILTERING
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="awk fields records columns variables sum average delimiter filter match pattern calculations math stats csv separator log parsing print">
       <div class="card-title awk">
-        <span><i class="fa-solid fa-calculator"></i> Awk Log Parsing &amp; Fields</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Awk Log Parsing &amp; Fields</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Syntax: <code>awk [options] 'pattern { action }' input_file</code></div>
@@ -2856,15 +1788,10 @@ sed <span class="flag">-n</span> <span class="str">'1!G;h;$p'</span> input.txt</
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       AWK DATA AGGREGATION & HASH MAPS
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="awk arrays associative frequency counts if else string functions deduplicate one liners printf formatting multifile loop condition math stats">
       <div class="card-title awk">
-        <span><i class="fa-solid fa-chart-bar"></i> Awk Arrays &amp; Aggregations</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Awk Arrays &amp; Aggregations</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Arithmetic Logs Aggregations</div>
@@ -2873,14 +1800,14 @@ awk '{ sum += $5 } END { print sum }' file.log
 <span class="cm"># Average column 5:</span>
 awk '{ s += $5 } END { print s/NR }' file.log
 <span class="cm"># Find Min/Max of column 1:</span>
-awk 'NR==1 {min=max=$1} 
-     $1&gt;max {max=$1} 
-     $1&lt;min {min=$1} 
+awk 'NR==1 {min=max=$1}
+     $1&gt;max {max=$1}
+     $1&lt;min {min=$1}
      END {print "Min:", min, "Max:", max}'</code></pre>
         <div class="card-subhead">Associative Arrays (Hash Maps)</div>
         <pre><code><span class="cm"># Count frequency of column 1 (e.g. log IPs):</span>
-awk '{ hits[$1]++ } END { 
-  for (ip in hits) print ip, hits[ip] 
+awk '{ hits[$1]++ } END {
+  for (ip in hits) print ip, hits[ip]
 }' access.log | sort -rn -k2</code></pre>
         <div class="card-subhead">Flow Control &amp; String Actions</div>
         <table>
@@ -2926,14 +1853,9 @@ awk '{ hits[$1]++ } END {
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       JQ STRUCTURAL PARSING
-       ════════════════════════════════════════════ -->
     <div class="card" data-search="jq json parser select filter export csv json keys path nested arrays">
       <div class="card-title awk">
-        <span><i class="fa-solid fa-code"></i> Jq JSON Processor</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Jq JSON Processor</span>
       </div>
       <div class="card-body">
         <table>
@@ -2968,15 +1890,10 @@ jq <span class="str">'.users[] | select(.role=="admin") | .email'</span>
 jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @csv'</span> &gt; f.csv</code></pre>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       VIM BASIC MOVEMENT & SCROLLING
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="vim basic movement cursor navigation scroll word line end start search match find scroll page offset marks coordinates screen relative slow fast">
       <div class="card-title vim">
-        <span><i class="fa-solid fa-compass"></i> Vim Movement &amp; Scrolling</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Vim Movement &amp; Scrolling</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Move Slow (Character-by-Character)</div>
@@ -3081,15 +1998,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       VIM EDITING & OPERATIONS
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="vim editing insert mode delete operators yank copy paste undo redo change case increment decrement count replacement modifiers join text">
       <div class="card-title vim">
-        <span><i class="fa-solid fa-pen-to-square"></i> Vim Editing &amp; Operations</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Vim Editing &amp; Operations</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Entering Insert &amp; New Line Modes</div>
@@ -3199,15 +2111,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       VIM TEXT OBJECTS & VISUAL BLOCK
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="vim text objects visual mode block selection inner around sentence paragraph tag quotes brackets column prepending formatting filter shell sort jq">
       <div class="card-title vim">
-        <span><i class="fa-solid fa-cubes"></i> Vim Text Objects &amp; Visual</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Vim Text Objects &amp; Visual</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Syntax format: [operator] [count] [i/a] [object]</div>
@@ -3266,15 +2173,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </ul>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       VIM SEARCH, REGEX & REPLACE
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="vim search regex find replace substitute magic visual limit boundary duplicate words global command matching exclusion target replacement">
       <div class="card-title vim">
-        <span><i class="fa-solid fa-magnifying-glass"></i> Vim Search &amp; Replace</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Vim Search &amp; Replace</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Pattern Searching &amp; Finding</div>
@@ -3363,15 +2265,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       VIM BUFFERS & SPLITS
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="vim buffers quickfix splits tabs windows horizontal vertical resize layouts workspace switch navigation next previous pane tabs">
       <div class="card-title vim">
-        <span><i class="fa-solid fa-window-restore"></i> Vim Buffers &amp; Splits</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Vim Buffers &amp; Splits</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Multiple Files &amp; Buffers</div>
@@ -3483,15 +2380,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </table>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       VIM REGISTERS & MACROS
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="vim registers macros automation history replay paste command line calculations expression blackhole clipboard unnamed recording play visual execution">
       <div class="card-title vim">
-        <span><i class="fa-solid fa-circle-play"></i> Vim Registers &amp; Macros</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Vim Registers &amp; Macros</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Vim Register System (prefix with "reg)</div>
@@ -3569,15 +2461,10 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
         </ol>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       VIM CONFIG & QUICKFIX
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="vim quickfix workspace search files navigation config mapping settings leader window undo search save quit write shell">
       <div class="card-title vim">
-        <span><i class="fa-solid fa-sliders"></i> Vim Config &amp; Commands</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+        <span> Vim Config &amp; Commands</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">File &amp; Command Ex Actions</div>
@@ -3589,42 +2476,42 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
           <tr>
             <td class="cmd-cell">:w / :w {file}</td>
             <td class="desc-cell">Write (save) current file / Write to filename <code>{file}</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>:w</b> Write/save file</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:q / :q!</td>
             <td class="desc-cell">Quit file / Quit and discard any unsaved modifications<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>:q</b>
+               >💡 <em>Mnemonic: <b>:q</b>
                   Quit / <b>:q!</b> Force quit</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:wq / :x / ZZ</td>
             <td class="desc-cell">Write changes and quit file (save and close)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Write
+               >💡 <em>Mnemonic: Write
                   &amp; Quit shortcut</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:!{command}</td>
             <td class="desc-cell">Run external shell <code>{command}</code> (e.g. <code>:!df -h</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>:!</b>
+               >💡 <em>Mnemonic: <b>:!</b>
                   Bang shell execution</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:r {file}</td>
             <td class="desc-cell">Read: insert contents of <code>{file}</code> below cursor line<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>:r</b>
+               >💡 <em>Mnemonic: <b>:r</b>
                   Read file into buffer</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:r !{command}</td>
             <td class="desc-cell">Run shell <code>{command}</code> and insert its stdout below cursor<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Read
+               >💡 <em>Mnemonic: Read
                   command output into buffer</em></div>
             </td>
           </tr>
@@ -3634,28 +2521,28 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
           <tr>
             <td class="cmd-cell">:vimgrep /P/ **/*</td>
             <td class="desc-cell">Search workspace files for pattern <code>P</code>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Vim
+              <div>💡 <em>Mnemonic: Vim
                   grep workspace search</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:copen / :cclose</td>
             <td class="desc-cell">Open interactive quickfix search list / Close window<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>copen</b> Quickfix window open/close</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:cnext / :cprev</td>
             <td class="desc-cell">Jump to next / previous search coordinate<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>cnext</b> Quickfix next result</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">:cfdo %s/o/n/g | up</td>
             <td class="desc-cell">Replace <code>o</code> with <code>n</code> on all matching files &amp; save (update)
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   Quickfix file-do substitute &amp; update</em></div>
             </td>
           </tr>
@@ -3666,40 +2553,30 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
 <span class="kw">set</span> cursorline
 <span class="kw">set</span> hidden
 <span class="kw">set</span> splitbelow splitright
-
 <span class="kw">set</span> expandtab
 <span class="kw">set</span> shiftwidth=<span class="num">4</span> tabstop=<span class="num">4</span> softtabstop=<span class="num">4</span>
 <span class="kw">set</span> ignorecase smartcase
-
 <span class="kw">set</span> undofile
 <span class="kw">set</span> undodir=~/.vim/undodir
 <span class="kw">set</span> clipboard=unnamedplus
-
 <span class="kw">let</span> mapleader = <span class="str">" "</span>
 <span class="kw">inoremap</span> jk &lt;Esc&gt;
 <span class="kw">nnoremap</span> &lt;leader&gt;w :w&lt;CR&gt;
 <span class="kw">nnoremap</span> &lt;leader&gt;q :q&lt;CR&gt;
 <span class="kw">nnoremap</span> &lt;leader&gt;&lt;space&gt; :nohlsearch&lt;CR&gt;
-
 <span class="kw">nnoremap</span> &lt;C-h&gt; &lt;C-w&gt;h
 <span class="kw">nnoremap</span> &lt;C-j&gt; &lt;C-w&gt;j
 <span class="kw">nnoremap</span> &lt;C-k&gt; &lt;C-w&gt;k
 <span class="kw">nnoremap</span> &lt;C-l&gt; &lt;C-w&gt;l
-
 <span class="kw">vnoremap</span> &lt; &lt;gv
 <span class="kw">vnoremap</span> &gt; &gt;gv</code></pre>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       CURSOR AI & PROMPT ENGINEERING
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="cursor ai prompt engineering shortcuts composer context files docs git folders privacy ignore costar agent prompt">
       <div class="card-title cursor"
-        style="background: linear-gradient(90deg, #161b22, var(--bg-card)); border-left: 3px solid #00ffff;">
-        <span><i class="fa-solid fa-robot"></i> Cursor AI &amp; Prompting</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+       >
+        <span> Cursor AI &amp; Prompting</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Core AI Key Bindings</div>
@@ -3711,28 +2588,28 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
           <tr>
             <td class="cmd-cell">Ctrl + K</td>
             <td class="desc-cell">Inline Generate/Edit: inline code block edits and comments<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>K</b>ode edit inline</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Ctrl + L</td>
             <td class="desc-cell">Chat Sidebar: ask questions, review logs, explain patterns<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>L</b>og
+               >💡 <em>Mnemonic: <b>L</b>og
                   &amp; chat sidebar</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">Ctrl + I</td>
             <td class="desc-cell">Composer: multi-file agent capable of directory modifications<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>I</b>ntelligent composer agent</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">@</td>
             <td class="desc-cell">Context Trigger: prompt dropdown resource selector<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>@</b>
+               >💡 <em>Mnemonic: <b>@</b>
                   Context reference target</em></div>
             </td>
           </tr>
@@ -3746,35 +2623,35 @@ jq <span class="flag">-r</span> <span class="str">'.items[] | [.id, .name] | @cs
           <tr>
             <td class="cmd-cell">@Files</td>
             <td class="desc-cell">Precision: reference exact files (e.g. <code>@auth.js</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Exact file
+               >💡 <em>Mnemonic: Exact file
                   scope</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">@Codebase</td>
             <td class="desc-cell">Semantic: search index vector database for matches<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Global
+               >💡 <em>Mnemonic: Global
                   codebase vector search</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">@Docs</td>
             <td class="desc-cell">Reference third-party library documentations<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: External
+               >💡 <em>Mnemonic: External
                   documentation index</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">@Git</td>
             <td class="desc-cell">Reference diffs, stashes, commits (e.g. <code>@Git (Working Copy)</code>)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Git diffs
+               >💡 <em>Mnemonic: Git diffs
                   &amp; commit state</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell">@Folders</td>
             <td class="desc-cell">Scope query context search to subdirectory<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   Subdirectory folder scope</em></div>
             </td>
           </tr>
@@ -3803,16 +2680,11 @@ secrets/</code></pre>
         </ul>
       </div>
     </div>
-
-    <!-- ════════════════════════════════════════════
-       VSCODE EDITOR & JUMPS
-       ════════════════════════════════════════════ -->
     <div class="card"
       data-search="vscode editor navigation split pane window multiscreen jumps shortcuts definition references symbol">
       <div class="card-title vscode"
-        style="background: linear-gradient(90deg, #1e1e1e, var(--bg-card)); border-left: 3px solid #007acc;">
-        <span><i class="fa-solid fa-code"></i> VSCode Editor &amp; Jumps</span>
-        <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+       >
+        <span> VSCode Editor &amp; Jumps</span>
       </div>
       <div class="card-body">
         <div class="card-subhead">Multiscreen &amp; Split Pane Management</div>
@@ -3824,77 +2696,77 @@ secrets/</code></pre>
           <tr>
             <td class="cmd-cell"><code>Ctrl + \</code></td>
             <td class="desc-cell"><strong>Split Editor</strong>: splits current editor into side-by-side panes<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>\</b>
+               >💡 <em>Mnemonic: <b>\</b>
                   Backslash splits pane</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + 1/2/3</code></td>
             <td class="desc-cell"><strong>Focus Pane</strong>: jump directly to 1st, 2nd, or 3rd editor group<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Group
+               >💡 <em>Mnemonic: Group
                   number focus</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + PgUp/PgDn</code></td>
             <td class="desc-cell"><strong>Switch Tabs</strong>: move to previous/next tab in current pane<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Page
+               >💡 <em>Mnemonic: Page
                   Up/Down tab switch</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + W</code> / <code>Ctrl + K W</code></td>
             <td class="desc-cell"><strong>Close Tab</strong> / <strong>Close Entire Group</strong>
-              <div style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+              <div>💡 <em>Mnemonic:
                   <b>W</b>ipe tab / group</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + K Ctrl + W</code></td>
             <td class="desc-cell"><strong>Close All Tabs</strong> in the active pane<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Wipe all
+               >💡 <em>Mnemonic: Wipe all
                   open tabs</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + K ➔</code> / <code>Ctrl + K ⬅</code></td>
             <td class="desc-cell"><strong>Move Tab</strong>: moves active tab to a new split pane on right/left<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Move tab
+               >💡 <em>Mnemonic: Move tab
                   direction</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + K ⬆</code> / <code>Ctrl + K ⬇</code></td>
             <td class="desc-cell">Split the editor vertically (above/below)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Vertical
+               >💡 <em>Mnemonic: Vertical
                   pane split</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + K Ctrl + ➔/⬅</code></td>
             <td class="desc-cell"><strong>Focus Adjacent</strong>: move focus to adjacent split pane<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Focus
+               >💡 <em>Mnemonic: Focus
                   adjacent direction</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + Shift + T</code></td>
             <td class="desc-cell"><strong>Reopen Tab</strong>: restores the last closed file tab<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Re-open
+               >💡 <em>Mnemonic: Re-open
                   closed <b>T</b>ab</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + K Z</code></td>
             <td class="desc-cell"><strong>Zen Mode</strong>: distraction-free coding across panes<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>Z</b>en
+               >💡 <em>Mnemonic: <b>Z</b>en
                   full screen mode</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + B</code></td>
             <td class="desc-cell"><strong>Toggle Sidebar</strong>: hide/show file explorer<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>B</b>ar
+               >💡 <em>Mnemonic: <b>B</b>ar
                   sidebar toggle</em></div>
             </td>
           </tr>
@@ -3904,56 +2776,56 @@ secrets/</code></pre>
           <tr>
             <td class="cmd-cell"><code>Ctrl + P</code></td>
             <td class="desc-cell">Quick Open / Jump to file by name<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>P</b>ath file quick open</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + Shift + F</code></td>
             <td class="desc-cell">Global search across entire workspace<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>F</b>ind in files globally</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + G</code></td>
             <td class="desc-cell">Go to line / column number<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>G</b>oto line prompt</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>F12</code> / <code>Alt + F12</code></td>
             <td class="desc-cell">Go to Definition / Peek Definition inline<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: F12
+               >💡 <em>Mnemonic: F12
                   Definition jump</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Shift + F12</code></td>
             <td class="desc-cell">Find All References (usages of symbol)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Find
+               >💡 <em>Mnemonic: Find
                   symbol references</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + -</code> / <code>Ctrl + Shift + -</code></td>
             <td class="desc-cell">Go Back / Go Forward in cursor history<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Jump
+               >💡 <em>Mnemonic: Jump
                   history back/forward</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + T</code></td>
             <td class="desc-cell">Go to Symbol in Workspace (global search)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Global
+               >💡 <em>Mnemonic: Global
                   <b>T</b>ag symbol search</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Ctrl + Shift + O</code></td>
             <td class="desc-cell">Go to Symbol in Editor (file outline view)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>O</b>utline file symbols</em></div>
             </td>
           </tr>
@@ -3963,28 +2835,28 @@ secrets/</code></pre>
           <tr>
             <td class="cmd-cell"><code>Ctrl + D</code></td>
             <td class="desc-cell">Add selection to next find match (multicursor)<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   <b>D</b>uplicate match cursor</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Alt + Click</code></td>
             <td class="desc-cell">Insert multiple cursors manually<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+               >💡 <em>Mnemonic:
                   Multi-cursor click</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Shift + Alt + ⬆/⬇</code></td>
             <td class="desc-cell">Copy current line up or down<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Duplicate
+               >💡 <em>Mnemonic: Duplicate
                   line up/down</em></div>
             </td>
           </tr>
           <tr>
             <td class="cmd-cell"><code>Alt + ⬆/⬇</code></td>
             <td class="desc-cell">Move current line up or down<div
-                style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Move line
+               >💡 <em>Mnemonic: Move line
                   up/down</em></div>
             </td>
           </tr>
@@ -3999,19 +2871,10 @@ secrets/</code></pre>
         </table>
       </div>
     </div>
-
-  </div><!-- /columns-container -->
-
-  <!-- ═══ EVERYDAY ESSENTIALS ═══ -->
-  <div class="everyday-section">
-    <h2 class="section-title"><i class="fa-solid fa-star me-2"></i> Everyday Essentials</h2>
-    <div class="everyday-grid">
-      <!-- Card 1: Tmux & Vim Interactive Loops -->
       <div class="card"
         data-search="everyday tmux windows horizontal panes toggle mouse view copy scroll mode netrw explorer vertical split side by side insert before after word copy line syntax highlight select all ggVG">
         <div class="card-title tmux">
-          <span><i class="fa-solid fa-terminal"></i> Tmux &amp; Vim Dev Loops</span>
-          <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+          <span> Tmux &amp; Vim Dev Loops</span>
         </div>
         <div class="card-body">
           <div class="card-subhead">Tmux Environment Setup</div>
@@ -4019,63 +2882,63 @@ secrets/</code></pre>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ c</td>
               <td class="desc-cell">Create a new window (2 windows total)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>C</b>reate new window tab</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ %</td>
               <td class="desc-cell">Split window vertically (side-by-side panes)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>%</b>
+                 >💡 <em>Mnemonic: <b>%</b>
                     symbol splits screen left/right</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ "</td>
               <td class="desc-cell">Split window horizontally (2 vertical panes)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>"</b>
+                 >💡 <em>Mnemonic: <b>"</b>
                     quotes stack top over bottom</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ o</td>
               <td class="desc-cell"><strong>Cycle Focus</strong>: toggle/move cursor to next pane<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Move to
+                 >💡 <em>Mnemonic: Move to
                     <b>O</b>ther pane</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ z</td>
               <td class="desc-cell"><strong>Toggle Zoom</strong>: maximize active pane fullscreen &amp; back<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Z</b>oom in/out active pane</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ [ (Press q to exit)</td>
               <td class="desc-cell">Enter Copy/View Mode (scroll through terminal logs)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>[</b>
+                 >💡 <em>Mnemonic: <b>[</b>
                     Open square bracket to copy/scroll</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ !</td>
               <td class="desc-cell"><strong>Break Pane</strong>: break active pane out into a new window<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>!</b>
+                 >💡 <em>Mnemonic: <b>!</b>
                     Bang pane out to new window</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ Spacebar</td>
               <td class="desc-cell"><strong>Cycle Layouts</strong>: toggle between built-in split structures<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Space</b> through screen layouts</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + b ➔ :set -g mouse on/off</td>
               <td class="desc-cell">Toggle mouse control (scrolling vs text selection)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Mouse</b> toggle on/off</em></div>
               </td>
             </tr>
@@ -4085,153 +2948,150 @@ secrets/</code></pre>
             <tr>
               <td class="cmd-cell">vim . (or :Ex in editor)</td>
               <td class="desc-cell">Open Netrw folder tree / directory explorer<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Ex</b>plore current folder</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + d / Ctrl + u</td>
               <td class="desc-cell">Scroll Down / Up half-page (fast file movement)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>D</b>own half-page / <b>U</b>p half-page</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">:vs filename (or :vsp) / :sp</td>
               <td class="desc-cell">Open file in <strong>vertical / horizontal split</strong><div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>V</b>ertical <b>S</b>plit / <b>S</b>plit <b>P</b>ane</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + w ➔ h / j / k / l / w</td>
               <td class="desc-cell"><strong>Move Cursor / Cycle Focus</strong> between split screens<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>W</b>indow direction key</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">I / A  /  bi / ea</td>
               <td class="desc-cell">Insert at <strong>start / end of line</strong> &amp; word boundaries<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     Line start/end &amp; word bounds</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">dd / 5dd / daw</td>
               <td class="desc-cell">Delete line / 5 lines / word under cursor<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>D</b>elete <b>D</b>-line / <b>D</b>elete <b>A</b> <b>W</b>ord</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">yyp</td>
               <td class="desc-cell">Duplicate current line directly below<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Y</b>ank line &amp; <b>P</b>aste below</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">ggVG</td>
               <td class="desc-cell"><strong>Select All</strong> in Vim (<code>gg</code> top, <code>V</code> linewise visual, <code>G</code> bottom)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>g</b>o-top ➔ <b>V</b>isual line ➔ <b>G</b>oto-bottom</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl+v ➔ I ➔ # ➔ Esc Esc</td>
               <td class="desc-cell"><strong>Visual Block Column Prepend</strong>: Comment out or prepend text on 50 lines simultaneously!<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Ctrl+V</b> Block ➔ <b>I</b>nsert ➔ Esc Esc</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">ci"  /  ci(  /  ci{</td>
               <td class="desc-cell"><strong>Change Inside Quotes/Brackets</strong>: Wipe inner content of quotes/braces and start insert<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>c</b>hange <b>i</b>nside quotes/brackets</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">da"  /  da{</td>
               <td class="desc-cell"><strong>Delete Around Quotes/Brackets</strong>: Delete quotes/brackets AND all enclosed text<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>d</b>elete <b>a</b>round quotes/brackets</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">"+y  /  "+p</td>
               <td class="desc-cell"><strong>System Clipboard Sync</strong>: Copy/Paste directly between Vim and system clipboard<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>"+</b> system register yank/paste</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + o  /  Ctrl + i</td>
               <td class="desc-cell"><strong>Jump History</strong>: Move cursor backwards / forwards through edit locations across files<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Ctrl+O</b> Older location / <b>Ctrl+I</b> Newer</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">"_dd</td>
               <td class="desc-cell"><strong>Black Hole Register Delete</strong>: Delete line without overwriting your copied clipboard buffer<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>"_</b> Black hole trash register</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + x ➔ Ctrl + e</td>
               <td class="desc-cell"><strong>Bash Edit Prompt in Vim</strong>: Open current command line directly in Vim editor to write multiline scripts &amp; loops!<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Ctrl+X Ctrl+E</b> eXecute Editor prompt</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Alt + .  (or Esc .)</td>
               <td class="desc-cell"><strong>Paste Last Argument</strong>: Cycle &amp; paste arguments from previous commands instantly<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Alt+.</b> Paste last token</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">sudo !!  /  ^old^new</td>
               <td class="desc-cell"><strong>Sudo Re-run / Typo Fixer</strong>: Re-run last command as root / Replace <code>old</code> with <code>new</code><div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>sudo !!</b> root re-run / <b>^</b> caret replace</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Ctrl + r ➔ =</td>
               <td class="desc-cell"><strong>Inline Vim Calculator</strong>: Type equations in insert mode (e.g. <code>1024*8</code>) to output result <code>8192</code><div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Ctrl+R =</b> Expression calculator register</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">:'&lt;,'&gt;!sort</td>
               <td class="desc-cell"><strong>Shell Filter Selection</strong>: Pipe highlighted visual lines through shell tools (<code>sort</code>, <code>uniq</code>, <code>jq</code>)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>!</b> Bang pipe visual selection to shell</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">:syntax on/off</td>
               <td class="desc-cell">Toggle syntax highlight (turns off to speed up huge files)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Syntax</b> highlighting toggle</em></div>
               </td>
             </tr>
           </table>
         </div>
       </div>
-
-      <!-- Card 2: Log Filtering & Searches -->
       <div class="card"
         data-search="everyday find replace words sentence file clear highlight first last line jump number grep sed awk log output parsing regex">
         <div class="card-title grep">
-          <span><i class="fa-solid fa-magnifying-glass"></i> Text Searches &amp; Log Filters</span>
-          <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+          <span> Text Searches &amp; Log Filters</span>
         </div>
         <div class="card-body">
           <div class="card-subhead">Vim Search &amp; Replace</div>
@@ -4239,42 +3099,42 @@ secrets/</code></pre>
             <tr>
               <td class="cmd-cell">/pattern</td>
               <td class="desc-cell">Search and highlight pattern matches<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>/</b>
+                 >💡 <em>Mnemonic: <b>/</b>
                     Forward slash to search forward</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">:noh</td>
               <td class="desc-cell">Clear active search highlights<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>No</b> <b>H</b>ighlight</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">:%s/old/new/g</td>
               <td class="desc-cell">Replace <strong>all</strong> occurrences globally in full file<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>%</b>
+                 >💡 <em>Mnemonic: <b>%</b>
                     (entire file) <b>S</b>ubstitute <b>G</b>lobally</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">:s/old/new/g</td>
               <td class="desc-cell">Replace <strong>all</strong> occurrences in current sentence / line<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>S</b>ubstitute current line <b>G</b>lobally</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">gg / G</td>
               <td class="desc-cell">Jump to <strong>first line</strong> / <strong>last line</strong> of file<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>g</b>o-ground (top) / <b>G</b>rand-end (bottom)</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">:123 (or 123G)</td>
               <td class="desc-cell">Jump directly to line number 123<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Line
+                 >💡 <em>Mnemonic: Line
                     number <b>123</b> + <b>G</b>oto</em></div>
               </td>
             </tr>
@@ -4284,63 +3144,63 @@ secrets/</code></pre>
             <tr>
               <td class="cmd-cell">grep -C 5 "ERROR" log.txt</td>
               <td class="desc-cell">Show match with 5 lines of <strong>Context</strong> (before &amp; after)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-C</b> Context lines surrounding match</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">grep -v "DEBUG\|INFO" log.txt</td>
               <td class="desc-cell">Invert match: <strong>exclude</strong> debug and info noise<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-v</b> In<b>v</b>ert / negative filter</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">grep -c "FATAL" log.txt</td>
               <td class="desc-cell">Fast count occurrences of pattern in huge files<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-c</b> <b>C</b>ount total matches only</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">sed -i 's/old/new/g' conf.txt</td>
               <td class="desc-cell">In-place string substitution (modifies file directly)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-i</b> <b>I</b>n-place edit on disk</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">sed -i '/pattern/d' file.txt</td>
               <td class="desc-cell">Delete all lines matching pattern in-place<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Pattern
+                 >💡 <em>Mnemonic: Pattern
                     <b>d</b>elete in-place</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">sed -i 's/^regex.*/new_line/' file.txt</td>
               <td class="desc-cell">Replace lines matching regex with a new line in-place<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>^</b>Anchor start to end and replace line</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">sed -n '50,100p' log.txt</td>
               <td class="desc-cell">Print line range 50 to 100 of output<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-n</b> quiet + range <b>p</b>rint</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">awk '{print $1}' log.txt | sort | uniq -c | sort -nr | head</td>
               <td class="desc-cell">Extract 1st col (IPs), count uniques, show top 10<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Extract
+                 >💡 <em>Mnemonic: Extract
                     ➔ Sort ➔ <b>Uniq -c</b> ➔ Top ranking</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">awk -F',' '$3 &gt; 500 {print $1, $3}' data.csv</td>
               <td class="desc-cell">Extract columns from CSV where col 3 exceeds 500<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-F</b> Field separator comma + condition</em></div>
               </td>
             </tr>
@@ -4350,35 +3210,32 @@ secrets/</code></pre>
             <tr>
               <td class="cmd-cell">split -b 500M huge.log part_</td>
               <td class="desc-cell">Split large log into 500MB chunk files<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-b</b> <b>B</b>yte size chunking (MB)</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">split -l 100000 huge.log part_</td>
               <td class="desc-cell">Split large log into 100,000 line chunk files<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-l</b> <b>L</b>ine count chunking</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">split -d -l 50000 huge.log part_</td>
               <td class="desc-cell">Split file with numeric suffixes (part_00, part_01)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-d</b> <b>D</b>igit numerical suffix</em></div>
               </td>
             </tr>
           </table>
         </div>
       </div>
-
-      <!-- Card 3: Production Git Operations & Workflow -->
       <div class="card"
         data-search="everyday git status parse diff stash pop rebase merge force with lease reset hard tags head origin refs squash commits soft reset">
         <div class="card-title vim"
-          style="background: linear-gradient(90deg, rgba(236, 72, 153, 0.12), transparent); border-left: 4px solid var(--red);">
-          <span><i class="fa-brands fa-git-alt"></i> Production Git Operations</span>
-          <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+         >
+          <span> Production Git Operations</span>
         </div>
         <div class="card-body">
           <div class="card-subhead">Branch, Squash &amp; Index Syncing</div>
@@ -4446,13 +3303,10 @@ secrets/</code></pre>
           </table>
         </div>
       </div>
-
-      <!-- Card 4: Bash Vi Mode & History Tricks -->
       <div class="card"
         data-search="everyday bash vi mode command prompt shortcuts cursor movement editing history bang arguments rerun typo substitution histverify stty fc">
         <div class="card-title bash">
-          <span><i class="fa-solid fa-keyboard"></i> Bash Vi Mode &amp; History</span>
-          <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+          <span> Bash Vi Mode &amp; History</span>
         </div>
         <div class="card-body">
           <div class="card-subhead">Bash CLI Vi Mode (Essential Shortcuts)</div>
@@ -4460,56 +3314,56 @@ secrets/</code></pre>
             <tr>
               <td class="cmd-cell">set -o vi</td>
               <td class="desc-cell">Enable Vi mode (add <code>set editing-mode vi</code> to <code>~/.inputrc</code>)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>set</b> <b>o</b>ption <b>vi</b> keybindings</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Esc ➔ h / l / w / b</td>
               <td class="desc-cell">Cursor left, right, word forward, word back<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>h</b>
+                 >💡 <em>Mnemonic: <b>h</b>
                     left, <b>l</b> right, <b>w</b>ord forward, <b>b</b>ackward</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Esc ➔ 0 / $</td>
               <td class="desc-cell">Jump cursor to <strong>start</strong> / <strong>end</strong> of line<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>0</b>
+                 >💡 <em>Mnemonic: <b>0</b>
                     index start / <b>$</b> regex line end</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Esc ➔ i / a / I / A</td>
               <td class="desc-cell">Insert before, append after, insert at start, append at end<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>i</b>nsert / <b>a</b>ppend (Capital = line bounds)</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Esc ➔ x / X</td>
               <td class="desc-cell">Delete char <strong>under</strong> / <strong>before</strong> cursor<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>x</b>
+                 >💡 <em>Mnemonic: <b>x</b>
                     cut under / <b>X</b> backspace cut</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Esc ➔ dw / db / dd</td>
               <td class="desc-cell">Cut word after / before cursor / cut entire line<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>d</b>elete <b>w</b>ord / <b>b</b>ackward / <b>d</b>ouble-delete line</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Esc ➔ D / d0 / p / u</td>
               <td class="desc-cell">Cut to end / start of line / paste buffer / undo edit<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>D</b>elete end / <b>p</b>aste / <b>u</b>ndo</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Esc ➔ v</td>
               <td class="desc-cell"><strong>Edit in Vim</strong> (open line in <code>$EDITOR</code>)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Open
+                 >💡 <em>Mnemonic: Open
                     full prompt in <b>V</b>im editor</em></div>
               </td>
             </tr>
@@ -4519,56 +3373,53 @@ secrets/</code></pre>
             <tr>
               <td class="cmd-cell">!! / !$ / !^</td>
               <td class="desc-cell">Re-run <strong>last cmd</strong> / last argument / first argument<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>!!</b> bang-bang (again) / <b>!$</b> end / <b>!^</b> start arg</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">!* / !string</td>
               <td class="desc-cell">Insert all arguments / run last command starting with string<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>!*</b> wildcard all args / <b>!str</b> match cmd start</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">^old^new</td>
               <td class="desc-cell">Re-run last command replacing <code>old</code> with <code>new</code> (fix typo)<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: Quick
+                 >💡 <em>Mnemonic: Quick
                     caret typo substitute</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">Esc ➔ k / j / /pattern</td>
               <td class="desc-cell">Previous / next command in history / search backward<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic: <b>k</b>
+                 >💡 <em>Mnemonic: <b>k</b>
                     up (older) / <b>j</b> down (newer) / <b>/</b> search</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">shopt -s histverify</td>
               <td class="desc-cell">Load bang expansions onto prompt for review before execute<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>Hist</b>ory <b>verify</b> before run</em></div>
               </td>
             </tr>
             <tr>
               <td class="cmd-cell">stty -ixon / fc</td>
               <td class="desc-cell">Disable <code>Ctrl+S</code> terminal lock / edit &amp; re-run in Vim<div
-                  style="font-size:0.68rem; color:var(--orange); opacity:0.9; margin-top:2px;">💡 <em>Mnemonic:
+                 >💡 <em>Mnemonic:
                     <b>-ixon</b> disable XON/XOFF lock / <b>f</b>ix <b>c</b>ommand</em></div>
               </td>
             </tr>
           </table>
         </div>
       </div>
-
-      <!-- Card 5: Systems & Ansible Automation -->
       <div class="card"
         data-search="everyday systemctl status check daemon service restart reload journalctl log follow logs errors ansible playbooks hosts adhoc syntax">
         <div class="card-title sed"
-          style="background: linear-gradient(90deg, rgba(168, 85, 247, 0.12), transparent); border-left: 4px solid var(--purple);">
-          <span><i class="fa-solid fa-gears"></i> Systems &amp; Ansible Automation</span>
-          <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+         >
+          <span> Systems &amp; Ansible Automation</span>
         </div>
         <div class="card-body">
           <div class="card-subhead">Systemctl &amp; Journalctl Logs</div>
@@ -4684,14 +3535,11 @@ secrets/</code></pre>
           </table>
         </div>
       </div>
-
-      <!-- Card 6: Emergency Debugging & Tracing -->
       <div class="card"
         data-search="everyday pgrep pkill dtrace bpftrace strace oom deleted files disk leak lsof fuser pidstat perf emergency process tracing logs">
         <div class="card-title bash"
-          style="background: linear-gradient(90deg, rgba(236, 72, 153, 0.12), transparent); border-left: 4px solid var(--pink);">
-          <span><i class="fa-solid fa-fire-extinguisher"></i> Emergency Debugging &amp; Tracing</span>
-          <i class="fa-solid fa-chevron-down" style="font-size:0.6rem"></i>
+         >
+          <span> Emergency Debugging &amp; Tracing</span>
         </div>
         <div class="card-body">
           <div class="card-subhead">Process Inspection (Pgrep &amp; Pkill)</div>
@@ -4755,229 +3603,7 @@ secrets/</code></pre>
           </table>
         </div>
       </div>
-    </div>
   </div>
-
-  <!-- ═══ FOOTER ═══ -->
-  <div class="footer">
-    Anish Karki · Principal Sysadmin Master Dashboard · <span id="year"></span> · Press <code>Ctrl + P</code> to print
-    PDF
-  </div>
-
-  <!-- ═══ SCRIPTS ═══ -->
-  <script src="js/script.js"></script>
-  <script>
-    // Dynamic Year
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    let starredCardIds = JSON.parse(localStorage.getItem('sysadmin_starred') || '[]');
-
-    // Assign IDs to cards for starring
-    document.querySelectorAll('.card').forEach((card, idx) => {
-      if (!card.id) card.id = 'sys-card-' + idx;
-      const titleEl = card.querySelector('.card-title');
-      if (titleEl && !titleEl.querySelector('.star-btn')) {
-        const starBtn = document.createElement('button');
-        starBtn.className = 'star-btn';
-        starBtn.title = 'Bookmark card';
-        starBtn.innerHTML = `<i class="${starredCardIds.includes(card.id) ? 'fas fa-star text-warning' : 'far fa-star'}"></i>`;
-        starBtn.onclick = (e) => toggleStarCard(e, card.id);
-        titleEl.insertBefore(starBtn, titleEl.children[1] || null);
-      }
-    });
-
-    updateStarredCount();
-
-    // Cache cards array for fast masonry layout updates
-    let allCards = [];
-    const orderMap = {
-      'bash': 10,
-      'vim': 20,
-      'tmux': 30,
-      'grep': 40,
-      'sed': 50,
-      'awk': 60,
-      'cursor': 70,
-      'vscode': 80
-    };
-
-    function initDashboard() {
-      allCards = Array.from(document.querySelectorAll('#columns .card'));
-
-      const catLabels = {
-        'process': 'PROCESS',
-        'network': 'NETWORK',
-        'storage': 'STORAGE',
-        'shell': 'SHELL',
-        'text': 'TEXT OPS',
-        'editor': 'VIM / TMUX'
-      };
-
-      // Dynamically inject visual category badges into card headers
-      allCards.forEach(card => {
-        const cat = card.getAttribute('data-cat') || 'shell';
-        const titleEl = card.querySelector('.card-title');
-        if (titleEl && !titleEl.querySelector('.card-cat-badge')) {
-          const badge = document.createElement('span');
-          badge.className = `card-cat-badge cat-${cat}`;
-          badge.textContent = catLabels[cat] || cat.toUpperCase();
-          const starBtn = titleEl.querySelector('.star-btn');
-          if (starBtn) {
-            titleEl.insertBefore(badge, starBtn);
-          } else {
-            const chevron = titleEl.querySelector('.fa-chevron-down, .fa-chevron-up');
-            if (chevron) {
-              titleEl.insertBefore(badge, chevron);
-            } else {
-              titleEl.appendChild(badge);
-            }
-          }
-        }
-      });
-
-      // Sort cards by order mapping once at start
-      allCards.sort((a, b) => {
-        const titleA = a.querySelector('.card-title');
-        const titleB = b.querySelector('.card-title');
-        const classA = titleA ? Array.from(titleA.classList).find(c => orderMap[c]) : '';
-        const classB = titleB ? Array.from(titleB.classList).find(c => orderMap[c]) : '';
-        const orderA = orderMap[classA] || 99;
-        const orderB = orderMap[classB] || 99;
-        return orderA - orderB;
-      });
-
-      // Default filter to Everyday Essentials on load
-      const everydayBtn = document.querySelector('.cat-pill.active');
-      filterCategory('everyday', everydayBtn);
-    }
-
-    function filterCategory(cat, pillBtn) {
-      if (pillBtn) {
-        document.querySelectorAll('.cat-pill').forEach(btn => btn.classList.remove('active'));
-        pillBtn.classList.add('active');
-      }
-
-      allCards.forEach(card => {
-        const isEveryday = card.getAttribute('data-everyday') === 'true';
-        const cardCat = card.getAttribute('data-cat') || 'shell';
-        const cardId = card.id;
-
-        if (cat === 'everyday') {
-          if (isEveryday) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        } else if (cat === 'all') {
-          card.classList.remove('hidden');
-        } else if (cat === 'starred') {
-          if (starredCardIds.includes(cardId)) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        } else {
-          if (cardCat === cat) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        }
-      });
-
-      layoutMasonry();
-    }
-
-    function toggleStarCard(event, cardId) {
-      if (event) event.stopPropagation();
-      const index = starredCardIds.indexOf(cardId);
-      if (index > -1) {
-        starredCardIds.splice(index, 1);
-      } else {
-        starredCardIds.push(cardId);
-      }
-      localStorage.setItem('sysadmin_starred', JSON.stringify(starredCardIds));
-      updateStarIcons();
-      updateStarredCount();
-    }
-
-    function updateStarIcons() {
-      document.querySelectorAll('.card').forEach(card => {
-        const cardId = card.id;
-        const starIcon = card.querySelector('.star-btn i');
-        if (starIcon && cardId) {
-          if (starredCardIds.includes(cardId)) {
-            starIcon.className = 'fas fa-star text-warning';
-          } else {
-            starIcon.className = 'far fa-star';
-          }
-        }
-      });
-    }
-
-    function updateStarredCount() {
-      const countEl = document.getElementById('starredCount');
-      if (countEl) countEl.textContent = starredCardIds.length;
-    }
-
-    // 1-Click Copy on Command Cells
-    document.addEventListener('click', function (e) {
-      const target = e.target.closest('td.cmd-cell, pre code');
-      if (target) {
-        const textToCopy = target.innerText.trim();
-        if (textToCopy) {
-          navigator.clipboard.writeText(textToCopy).then(() => {
-            showCopyToast('Copied: ' + (textToCopy.length > 30 ? textToCopy.substring(0, 30) + '...' : textToCopy));
-          });
-        }
-      }
-    });
-
-    function showCopyToast(msg) {
-      const toast = document.getElementById('copyToast');
-      if (toast) {
-        toast.innerHTML = `<i class="fas fa-check-circle text-success me-2"></i> ${msg}`;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
-      }
-    }
-
-    function layoutMasonry() {
-      const container = document.getElementById('columns');
-      if (!container) return;
-
-      const width = window.innerWidth;
-      let numCols = 4;
-      if (width <= 768) numCols = 1;
-      else if (width <= 1200) numCols = 2;
-      else if (width <= 1600) numCols = 3;
-
-      container.innerHTML = '';
-
-      const colElements = [];
-      for (let i = 0; i < numCols; i++) {
-        const col = document.createElement('div');
-        col.className = 'masonry-col';
-        container.appendChild(col);
-        colElements.push(col);
-      }
-
-      let visibleIndex = 0;
-      allCards.forEach(card => {
-        if (!card.classList.contains('hidden')) {
-          const colTarget = visibleIndex % numCols;
-          colElements[colTarget].appendChild(card);
-          visibleIndex++;
-        } else {
-          container.appendChild(card);
-        }
-      });
-    }
-
-    window.addEventListener('resize', layoutMasonry);
-    document.addEventListener('DOMContentLoaded', initDashboard);
-  </script>
-
-</body>
-
-</html>
+  <footer class="wrap links"><a href="index.html">Anish Karki ↑</a><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></footer>
+  <script src="js/dashboard.js?v=5"></script>
+</body></html>

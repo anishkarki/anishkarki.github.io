@@ -1,533 +1,189 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coffee Sales Analytics | Anish Karki</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- AOS Animation Library -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-  
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/projectcss.css">
+<link rel="icon" href="assets/ak.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee sales analytics | Anish Karki</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+
+<link rel="stylesheet" href="css/inside.css">
+
+<link rel="stylesheet" href="css/paper.css?v=5">
 </head>
-
 <body>
-  <!-- Scroll Progress Indicator -->
-  <div class="scroll-indicator">
-    <div class="scroll-progress"></div>
-  </div>
-
-  <!-- Particle System -->
-  <div class="particle-system" id="particleSystem"></div>
-
-  <!-- Neural Network Background -->
-  <div class="neural-network" id="neuralNetwork"></div>
-
-  <!-- Navbar -->
-  <div id="project-navbar-placeholder"></div>
-
-  <!-- Project Hero Section -->
-  <section class="project-hero-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-8">
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <!-- Breadcrumbs -->
-            <nav aria-label="breadcrumb" class="mb-4">
-              <ol class="breadcrumb">
-                <li class="breadcrumb-item">
-                  <a href="index.html" class="breadcrumb-link">
-                    <i class="fas fa-home me-1"></i>Home
-                  </a>
-                </li>
-                <li class="breadcrumb-item">
-                  <a href="index.html#projects" class="breadcrumb-link">Projects</a>
-                </li>
-                <li class="breadcrumb-item active">Coffee Sales Analytics</li>
-              </ol>
-            </nav>
-            
-            <div class="project-header">
-              <div class="project-icon-large">
-                <i class="fas fa-coffee"></i>
-              </div>
-              <div class="project-info">
-                <h1 class="project-title">Coffee Sales Analytics</h1>
-                <p class="project-subtitle">
-                  Comprehensive data visualization dashboard created using Excel and Power BI, applying advanced visualization theories and principles to transform raw sales data into actionable business insights.
-                </p>
-                <div class="project-badges">
-                  <span class="project-badge success">
-                    <i class="fas fa-check-circle me-1"></i>Completed
-                  </span>
-                  <span class="project-badge date">
-                    <i class="fas fa-calendar me-1"></i>2021
-                  </span>
-                  <span class="project-badge company">
-                    <i class="fas fa-graduation-cap me-1"></i>Data Visualization Course
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4" data-aos="fade-left" data-aos-delay="200">
-          <div class="project-stats">
-            <div class="stat-item">
-              <div class="stat-number">HD</div>
-              <div class="stat-label">Grade Achieved</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">100%</div>
-              <div class="stat-label">Data Coverage</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">5+</div>
-              <div class="stat-label">Key Insights</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project Details Section -->
-  <section class="project-details-section">
-    <div class="container">
-      <div class="row">
-        <!-- Main Content -->
-        <div class="col-lg-8">
-          <!-- Project Image -->
-          <div class="project-image-container" data-aos="fade-up">
-            <img src="assets/salesanalytics.png" alt="Coffee Sales Analytics Dashboard" class="project-image">
-            <div class="image-overlay">
-              <div class="overlay-content">
-                <i class="fas fa-expand-alt"></i>
-                <span>View Full Image</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project Description -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-info-circle me-2"></i>Project Overview
-            </h2>
-            <div class="section-content">
-              <p class="lead">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html#home">Anish Karki</a>
+<nav aria-label="Main"><a href="index.html#projects">Work</a><a href="now.html">Now</a><a href="index.html#experience">Experience</a><a href="library.html">Library</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap inside">
+<a class="back" href="index.html#projects">← Selected work</a>
+<h1>Coffee sales analytics</h1>
+<p class="dek">I used Excel and Power BI to explore sales trends and show how product choices affect revenue.</p>
+<div class="numbers"><div><b>HD</b>Grade Achieved</div><div><b>100%</b>Data Coverage</div><div><b>5+</b>Key Insights</div></div><a href="assets/salesanalytics.png"><img class="preview" src="assets/salesanalytics.png" alt="Coffee Sales Analytics Dashboard"></a><div class="reading"><aside class="outline"><small>In this project</small><a href="#part0">Project Overview</a>
+<a href="#part1">Technical Architecture</a>
+<a href="#part2">Key Features</a>
+<a href="#part3">Implementation Details</a>
+<a href="#part4">Project Results &amp; Impact</a>
+</aside><div class="prose"><section id="part0"><h2>Project Overview</h2>
+<div class="section-content">
+<p class="lead">
                 This project was a comprehensive data visualization coursework where I created a dynamic dashboard for dummy coffee sales data, applying all major visualization theories including Tufte's visualization principles and Gestalt principles to make the dashboard more effective and intuitive.
               </p>
-              <p>
+<p>
                 The project encompassed the entire data analytics pipeline - from raw data preprocessing and cleaning to the development of interactive dashboards that provide clear, actionable insights for business decision-making. The focus was on creating visualizations that not only looked professional but also effectively communicated complex data patterns to stakeholders.
               </p>
-            </div>
-          </div>
+</div></section>
+<section id="part1"><h2>Technical Architecture</h2>
+<div class="section-content">
+<div class="architecture-diagram">
+<div class="arch-component">
 
-          <!-- Technical Architecture -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-cogs me-2"></i>Technical Architecture
-            </h2>
-            <div class="section-content">
-              <div class="architecture-diagram">
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="100">
-                  <div class="component-icon">
-                    <i class="fas fa-database"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>Raw Data</h4>
-                    <p>Coffee sales dataset with customer and product information</p>
-                  </div>
-                </div>
-                <div class="arch-arrow">
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="200">
-                  <div class="component-icon">
-                    <i class="fas fa-file-excel"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>Excel Processing</h4>
-                    <p>Data preprocessing, cleaning, and initial analysis</p>
-                  </div>
-                </div>
-                <div class="arch-arrow">
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="300">
-                  <div class="component-icon">
-                    <i class="fas fa-chart-line"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>Power BI Dashboard</h4>
-                    <p>Interactive visualization and business intelligence</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+<div class="component-info">
+<h3>Raw Data</h3>
+<p>Coffee sales dataset with customer and product information</p>
+</div>
+</div>
 
-          <!-- Key Features -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-star me-2"></i>Key Features
-            </h2>
-            <div class="section-content">
-              <div class="features-grid">
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
-                  <div class="feature-icon">
-                    <i class="fas fa-broom"></i>
-                  </div>
-                  <h4>Data Preprocessing</h4>
-                  <p>Comprehensive data cleaning and preparation using Excel's advanced features and Python scripting for data quality assurance.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
-                  <div class="feature-icon">
-                    <i class="fas fa-eye"></i>
-                  </div>
-                  <h4>Tufte's Principles</h4>
-                  <p>Applied Edward Tufte's data visualization principles for clarity, precision, and efficiency in data presentation.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
-                  <div class="feature-icon">
-                    <i class="fas fa-puzzle-piece"></i>
-                  </div>
-                  <h4>Gestalt Principles</h4>
-                  <p>Implemented Gestalt psychology principles for visual organization, grouping, and cognitive ease of understanding.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="400">
-                  <div class="feature-icon">
-                    <i class="fas fa-mouse-pointer"></i>
-                  </div>
-                  <h4>Interactive Dashboard</h4>
-                  <p>Dynamic Power BI dashboard with drill-down capabilities, filters, and cross-visualization interactions.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+<div class="arch-component">
 
-          <!-- Implementation Details -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-code me-2"></i>Implementation Details
-            </h2>
-            <div class="section-content">
-              <div class="implementation-tabs">
-                <nav class="nav nav-tabs implementation-nav" id="implementationTabs">
-                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#dataPrep">Data Preparation</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#visualization">Visualization Theory</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#dashboard">Dashboard Design</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#insights">Business Insights</button>
-                </nav>
-                <div class="tab-content implementation-content">
-                  <div class="tab-pane active" id="dataPrep">
-                    <h4>Data Preprocessing Pipeline</h4>
-                    <p>Executed comprehensive data cleaning and preparation workflow:</p>
-                    <ul>
-                      <li>Identified and handled missing values, outliers, and inconsistent data formats</li>
-                      <li>Created calculated fields and derived metrics for enhanced analysis</li>
-                      <li>Standardized product categories and customer segments</li>
-                      <li>Implemented data validation rules and quality checks</li>
-                      <li>Generated summary statistics and data profiling reports</li>
-                    </ul>
-                    <div class="code-preview">
-                      <pre><code class="language-python"># Data cleaning process
+<div class="component-info">
+<h3>Excel Processing</h3>
+<p>Data preprocessing, cleaning, and initial analysis</p>
+</div>
+</div>
+
+<div class="arch-component">
+
+<div class="component-info">
+<h3>Power BI Dashboard</h3>
+<p>Interactive visualization and business intelligence</p>
+</div>
+</div>
+</div>
+</div></section>
+<section id="part2"><h2>Key Features</h2>
+<div class="section-content">
+<div class="features-grid">
+<div class="feature-card">
+
+<h3>Data Preprocessing</h3>
+<p>Comprehensive data cleaning and preparation using Excel's advanced features and Python scripting for data quality assurance.</p>
+</div>
+<div class="feature-card">
+
+<h3>Tufte's Principles</h3>
+<p>Applied Edward Tufte's data visualization principles for clarity, precision, and efficiency in data presentation.</p>
+</div>
+<div class="feature-card">
+
+<h3>Gestalt Principles</h3>
+<p>Implemented Gestalt psychology principles for visual organization, grouping, and cognitive ease of understanding.</p>
+</div>
+<div class="feature-card">
+
+<h3>Interactive Dashboard</h3>
+<p>Dynamic Power BI dashboard with drill-down capabilities, filters, and cross-visualization interactions.</p>
+</div>
+</div>
+</div></section>
+<section id="part3"><h2>Implementation Details</h2>
+<div class="section-content">
+<div class="implementation-tabs">
+
+<div class="tab-content implementation-content">
+<details class="tab-pane active" id="dataPrep"><summary>Data Preparation</summary>
+<h3>Data Preprocessing Pipeline</h3>
+<p>Executed comprehensive data cleaning and preparation workflow:</p>
+<ul>
+<li>Identified and handled missing values, outliers, and inconsistent data formats</li>
+<li>Created calculated fields and derived metrics for enhanced analysis</li>
+<li>Standardized product categories and customer segments</li>
+<li>Implemented data validation rules and quality checks</li>
+<li>Generated summary statistics and data profiling reports</li>
+</ul>
+<div class="code-preview">
+<pre><code class="language-python"># Data cleaning process
 df_clean = df.dropna().fillna(method='forward')
 df_clean['Revenue'] = df_clean['Quantity'] * df_clean['Unit_Price']
 df_clean['Date'] = pd.to_datetime(df_clean['Date'])</code></pre>
-                    </div>
-                  </div>
-                  <div class="tab-pane" id="visualization">
-                    <h4>Visualization Theory Application</h4>
-                    <p>Applied fundamental visualization principles for effective data communication:</p>
-                    <ul>
-                      <li><strong>Tufte's Data-Ink Ratio:</strong> Maximized data representation while minimizing chart junk</li>
-                      <li><strong>Gestalt Proximity:</strong> Grouped related elements to show relationships</li>
-                      <li><strong>Color Theory:</strong> Used consistent color schemes for categorical data</li>
-                      <li><strong>Visual Hierarchy:</strong> Emphasized key metrics through size and positioning</li>
-                      <li><strong>Cognitive Load:</strong> Simplified complex visualizations for better understanding</li>
-                    </ul>
-                  </div>
-                  <div class="tab-pane" id="dashboard">
-                    <h4>Dashboard Architecture</h4>
-                    <p>Designed comprehensive dashboard with multiple visualization types:</p>
-                    <ul>
-                      <li>Executive summary with key performance indicators (KPIs)</li>
-                      <li>Time-series analysis for sales trends and seasonality</li>
-                      <li>Geographic distribution maps for regional performance</li>
-                      <li>Product category analysis with market share breakdown</li>
-                      <li>Customer segmentation and behavior analysis</li>
-                      <li>Interactive filters for dynamic data exploration</li>
-                    </ul>
-                  </div>
-                  <div class="tab-pane" id="insights">
-                    <h4>Business Insights & Recommendations</h4>
-                    <p>Generated actionable insights to improve sales and marketing strategies:</p>
-                    <ul>
-                      <li>Identified peak sales periods and seasonal trends for inventory planning</li>
-                      <li>Discovered high-performing product categories and underperforming segments</li>
-                      <li>Analyzed customer purchasing patterns for targeted marketing campaigns</li>
-                      <li>Recommended pricing strategies based on elasticity analysis</li>
-                      <li>Provided geographic expansion opportunities based on market analysis</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+</div>
+</details>
+<details class="tab-pane" id="visualization"><summary>Visualization Theory</summary>
+<h3>Visualization Theory Application</h3>
+<p>Applied fundamental visualization principles for effective data communication:</p>
+<ul>
+<li><b>Tufte's Data-Ink Ratio:</b> Maximized data representation while minimizing chart junk</li>
+<li><b>Gestalt Proximity:</b> Grouped related elements to show relationships</li>
+<li><b>Color Theory:</b> Used consistent color schemes for categorical data</li>
+<li><b>Visual Hierarchy:</b> Emphasized key metrics through size and positioning</li>
+<li><b>Cognitive Load:</b> Simplified complex visualizations for better understanding</li>
+</ul>
+</details>
+<details class="tab-pane" id="dashboard"><summary>Dashboard Design</summary>
+<h3>Dashboard Architecture</h3>
+<p>Designed comprehensive dashboard with multiple visualization types:</p>
+<ul>
+<li>Executive summary with key performance indicators (KPIs)</li>
+<li>Time-series analysis for sales trends and seasonality</li>
+<li>Geographic distribution maps for regional performance</li>
+<li>Product category analysis with market share breakdown</li>
+<li>Customer segmentation and behavior analysis</li>
+<li>Interactive filters for dynamic data exploration</li>
+</ul>
+</details>
+<details class="tab-pane" id="insights"><summary>Business Insights</summary>
+<h3>Business Insights &amp; Recommendations</h3>
+<p>Generated actionable insights to improve sales and marketing strategies:</p>
+<ul>
+<li>Identified peak sales periods and seasonal trends for inventory planning</li>
+<li>Discovered high-performing product categories and underperforming segments</li>
+<li>Analyzed customer purchasing patterns for targeted marketing campaigns</li>
+<li>Recommended pricing strategies based on elasticity analysis</li>
+<li>Provided geographic expansion opportunities based on market analysis</li>
+</ul>
+</details>
+</div>
+</div>
+</div></section>
+<section id="part4"><h2>Project Results &amp; Impact</h2>
+<div class="results-grid">
+<div class="result-card">
 
-        <!-- Sidebar -->
-        <div class="col-lg-4">
-          <div class="project-sidebar">
-            <!-- Project Info -->
-            <div class="sidebar-card" data-aos="fade-left">
-              <h3 class="sidebar-title">
-                <i class="fas fa-info-circle me-2"></i>Project Information
-              </h3>
-              <div class="info-list">
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-code"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Technologies</strong>
-                    <span>Excel, Python, DAX, Power BI</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-graduation-cap"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Course</strong>
-                    <span>Data Visualization</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-calendar"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Duration</strong>
-                    <span>1 Semester</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-user"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Role</strong>
-                    <span>Data Analyst & Visualization Specialist</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Learning Outcomes -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="100">
-              <h3 class="sidebar-title">
-                <i class="fas fa-lightbulb me-2"></i>Learning Outcomes
-              </h3>
-              <div class="challenge-list">
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fas fa-chart-pie"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Visualization Theory</strong>
-                    <p>Mastered Tufte's and Gestalt principles for effective data communication</p>
-                  </div>
-                </div>
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fas fa-tools"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Technical Skills</strong>
-                    <p>Advanced proficiency in Excel and Power BI for business intelligence</p>
-                  </div>
-                </div>
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fas fa-brain"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Analytical Thinking</strong>
-                    <p>Developed skills in translating data into actionable business insights</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Technologies Used -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="200">
-              <h3 class="sidebar-title">
-                <i class="fas fa-tools me-2"></i>Technologies Used
-              </h3>
-              <div class="tech-stack">
-                <div class="tech-item">
-                  <i class="fas fa-file-excel"></i>
-                  <span>Excel</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fab fa-python"></i>
-                  <span>Python</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-database"></i>
-                  <span>DAX</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-chart-bar"></i>
-                  <span>Power BI</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-palette"></i>
-                  <span>Design Theory</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-analytics"></i>
-                  <span>Statistical Analysis</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Related Projects -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="300">
-              <h3 class="sidebar-title">
-                <i class="fas fa-project-diagram me-2"></i>Related Projects
-              </h3>
-              <div class="related-projects">
-                <a href="energyconsumption.html" class="related-project">
-                  <div class="related-icon">
-                    <i class="fas fa-bolt"></i>
-                  </div>
-                  <div class="related-content">
-                    <h5>Energy Consumption Analytics</h5>
-                    <p>Building energy usage patterns and optimization</p>
-                  </div>
-                </a>
-                <a href="centralized-backup.html" class="related-project">
-                  <div class="related-icon">
-                    <i class="fas fa-database"></i>
-                  </div>
-                  <div class="related-content">
-                    <h5>Centralized Backup System</h5>
-                    <p>Enterprise database backup management solution</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Results Section -->
-      <div class="row mt-5">
-        <div class="col-12" data-aos="fade-up">
-          <div class="results-section">
-            <h2 class="section-title text-center mb-5">
-              <i class="fas fa-trophy me-2"></i>Project Results & Impact
-            </h2>
-            <div class="results-grid">
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="100">
-                <div class="result-icon">
-                  <i class="fas fa-medal"></i>
-                </div>
-                <div class="result-number">HD</div>
-                <div class="result-label">Grade Achieved</div>
-                <div class="result-description">
+<div class="result-number">HD</div>
+<div class="result-label">Grade Achieved</div>
+<div class="result-description">
                   Received High Distinction for excellent application of visualization theory and dashboard design
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="200">
-                <div class="result-icon">
-                  <i class="fas fa-chart-line"></i>
-                </div>
-                <div class="result-number">100%</div>
-                <div class="result-label">Theory Application</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">100%</div>
+<div class="result-label">Theory Application</div>
+<div class="result-description">
                   Successfully implemented both Tufte's and Gestalt principles in all visualizations
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="300">
-                <div class="result-icon">
-                  <i class="fas fa-lightbulb"></i>
-                </div>
-                <div class="result-number">8+</div>
-                <div class="result-label">Key Insights</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">8+</div>
+<div class="result-label">Key Insights</div>
+<div class="result-description">
                   Generated comprehensive business insights for sales strategy optimization
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="400">
-                <div class="result-icon">
-                  <i class="fas fa-tools"></i>
-                </div>
-                <div class="result-number">4</div>
-                <div class="result-label">Tools Mastered</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">4</div>
+<div class="result-label">Tools Mastered</div>
+<div class="result-description">
                   Advanced proficiency gained in Excel, Power BI, Python, and DAX
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Call to Action -->
-  <section class="project-cta-section">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8 text-center" data-aos="fade-up">
-          <div class="cta-card">
-            <div class="cta-icon">
-              <i class="fas fa-chart-pie"></i>
-            </div>
-            <h3 class="cta-title">Need data visualization expertise?</h3>
-            <p class="cta-description">
-              Let's discuss how I can help transform your raw data into compelling, actionable insights through effective visualization and business intelligence solutions.
-            </p>
-            <div class="cta-buttons">
-              <a href="index.html#contact" class="quantum-btn">
-                <i class="fas fa-envelope me-2"></i>Get In Touch
-              </a>
-              <a href="index.html#projects" class="quantum-btn quantum-btn-outline">
-                <i class="fas fa-project-diagram me-2"></i>View More Projects
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <div id="footer-placeholder"></div>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  <script src="js/script.js"></script>
-
-  <style>
-    /* Project-specific styles */
-
-  </style>
-
-  <script src="js/script.js"></script>
-</body>
-</html>
+</div>
+</div></section>
+<p>Tools · Excel · Python · DAX · Power BI · Design Theory · Statistical Analysis</p><a class="next" href="healthcare-fraud.html">Next project · Healthcare fraud detection →</a></div></div>
+</main>
+<footer class="wrap links"><a href="index.html">Anish Karki ↑</a><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></footer>
+</body></html>

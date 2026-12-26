@@ -5,7 +5,12 @@
     "difficulty": "intermediate",
     "icon": "fas fa-cogs",
     "iconColor": "var(--neutron-cyan)",
-    "topics": ["Playbooks", "Inventory Management", "Roles & Modules", "CI/CD Integration"],
+    "topics": [
+      "Playbooks",
+      "Inventory Management",
+      "Roles & Modules",
+      "CI/CD Integration"
+    ],
     "chapters": [
       {
         "number": 1,
@@ -19,307 +24,348 @@
         "title": "Installation & Setup",
         "description": "Setting up Ansible on various platforms",
         "duration": "25 min",
-        "file": "02-installation.md"
+        "file": "02-installation.md",
+        "published": false
       },
       {
         "number": 3,
         "title": "Inventory Management",
         "description": "Managing hosts and groups in Ansible",
         "duration": "40 min",
-        "file": "03-inventory.md"
+        "file": "03-inventory.md",
+        "published": false
       },
       {
         "number": 4,
         "title": "Ad-Hoc Commands",
         "description": "Running quick commands across multiple servers",
         "duration": "35 min",
-        "file": "04-adhoc-commands.md"
+        "file": "04-adhoc-commands.md",
+        "published": false
       },
       {
         "number": 5,
         "title": "Playbooks Basics",
         "description": "Writing your first Ansible playbooks",
         "duration": "45 min",
-        "file": "05-playbooks-basics.md"
+        "file": "05-playbooks-basics.md",
+        "published": false
       },
       {
         "number": 6,
         "title": "Variables & Facts",
         "description": "Working with variables and gathering facts",
         "duration": "40 min",
-        "file": "06-variables-facts.md"
+        "file": "06-variables-facts.md",
+        "published": false
       },
       {
         "number": 7,
         "title": "Handlers & Templates",
         "description": "Using handlers and Jinja2 templates",
         "duration": "50 min",
-        "file": "07-handlers-templates.md"
+        "file": "07-handlers-templates.md",
+        "published": false
       },
       {
         "number": 8,
         "title": "Roles & Galaxy",
         "description": "Organizing playbooks with roles",
         "duration": "55 min",
-        "file": "08-roles-galaxy.md"
+        "file": "08-roles-galaxy.md",
+        "published": false
       },
       {
         "number": 9,
         "title": "Ansible Vault",
         "description": "Securing sensitive data with Vault",
         "duration": "30 min",
-        "file": "09-vault.md"
+        "file": "09-vault.md",
+        "published": false
       },
       {
         "number": 10,
         "title": "Error Handling",
         "description": "Managing errors and conditions",
         "duration": "35 min",
-        "file": "10-error-handling.md"
+        "file": "10-error-handling.md",
+        "published": false
       },
       {
         "number": 11,
         "title": "Testing Playbooks",
         "description": "Testing and debugging Ansible code",
         "duration": "40 min",
-        "file": "11-testing.md"
+        "file": "11-testing.md",
+        "published": false
       },
       {
         "number": 12,
         "title": "CI/CD Integration",
         "description": "Integrating Ansible with CI/CD pipelines",
         "duration": "60 min",
-        "file": "12-cicd.md"
+        "file": "12-cicd.md",
+        "published": false
       }
     ]
   },
   "postgresql_advanced": {
-  "title": "PostgreSQL Advanced Mastery",
-  "description": "Deep dive into PostgreSQL architecture, performance tuning, HA, replication, and disaster recovery. Focused for database administrators and performance engineers.",
-  "difficulty": "advanced",
-  "icon": "fas fa-server",
-  "iconColor": "var(--photon-blue)",
-  "topics": [
-    "Architecture & Internals",
-    "Backup & Recovery",
-    "Monitoring & Observability",
-    "Replication & High Availability",
-    "Performance Tuning"
-  ],
-  "chapters": [
-    {
-      "number": 1,
-      "title": "PostgreSQL Architecture & Core Internals",
-      "description": "Explore PostgreSQL processes, shared buffers, WAL, and background workers.",
-      "duration": "75 min",
-      "file": "01-architecture-core.md"
-    },
-    {
-      "number": 2,
-      "title": "Corruption Detection & Data Integrity",
-      "description": "Detect and mitigate corruption using checksums, control files, and page verification.",
-      "duration": "65 min",
-      "file": "02-corruption-integrity.md"
-    },
-    {
-      "number": 3,
-      "title": "Backup Strategies & PITR",
-      "description": "Logical vs physical backups, pg_basebackup, WAL archiving, and Point-in-Time Recovery.",
-      "duration": "70 min",
-      "file": "03-backup-strategies.md"
-    },
-    {
-      "number": 4,
-      "title": "Restore & Disaster Recovery",
-      "description": "Recovery.conf, timeline switching, and fast recovery techniques.",
-      "duration": "60 min",
-      "file": "04-restore-recovery.md"
-    },
-    {
-      "number": 5,
-      "title": "Monitoring & Observability",
-      "description": "Using pg_stat_statements, pgBadger, pgMonitor, and Grafana for performance insights.",
-      "duration": "75 min",
-      "file": "05-monitoring-observability.md"
-    },
-    {
-      "number": 6,
-      "title": "Replication & Streaming Internals",
-      "description": "Synchronous/asynchronous streaming, logical replication, slots, and failover logic.",
-      "duration": "80 min",
-      "file": "06-replication-internals.md"
-    },
-    {
-      "number": 7,
-      "title": "High Availability & Failover Management",
-      "description": "Patroni, repmgr, keepalived, and automatic failover orchestration.",
-      "duration": "80 min",
-      "file": "07-high-availability.md"
-    },
-    {
-      "number": 8,
-      "title": "Performance Tuning & Optimization",
-      "description": "PostgreSQL configuration tuning, autovacuum, caching, planner statistics, and I/O optimization.",
-      "duration": "85 min",
-      "file": "08-performance-tuning.md"
-    },
-    {
-      "number": 9,
-      "title": "Query Optimization Deep Dive",
-      "description": "Understanding EXPLAIN plans, planner cost parameters, and advanced index strategies.",
-      "duration": "70 min",
-      "file": "09-query-optimization.md"
-    },
-    {
-      "number": 10,
-      "title": "WAL Internals & Crash Recovery",
-      "description": "Write-ahead logging design, checkpointing, and recovery sequence analysis.",
-      "duration": "75 min",
-      "file": "10-wal-internals.md"
-    },
-    {
-      "number": 11,
-      "title": "Storage & Tablespace Management",
-      "description": "Data files, TOAST tables, FSM/VISMAP pages, and disk layout optimization.",
-      "duration": "60 min",
-      "file": "11-storage-tablespace.md"
-    },
-    {
-      "number": 12,
-      "title": "Locking, Concurrency & Deadlocks",
-      "description": "MVCC internals, lock types, deadlock prevention, and transaction tuning.",
-      "duration": "70 min",
-      "file": "12-locking-concurrency.md"
-    },
-    {
-      "number": 13,
-      "title": "Maintenance & Vacuum Operations",
-      "description": "Autovacuum tuning, bloat management, reindexing, and analyze strategies.",
-      "duration": "65 min",
-      "file": "13-maintenance-vacuum.md"
-    },
-    {
-      "number": 14,
-      "title": "Disaster Simulations & Failover Testing",
-      "description": "Practicing failover, node failure, corruption restore, and resilience validation.",
-      "duration": "70 min",
-      "file": "14-disaster-simulation.md"
-    },
-    {
-      "number": 15,
-      "title": "Enterprise Operations & Automation",
-      "description": "CI/CD pipelines for DB schema, backup automation, and performance regression testing.",
-      "duration": "75 min",
-      "file": "15-enterprise-automation.md"
-    }
-  ]
-}
-,
+    "title": "PostgreSQL Advanced Mastery",
+    "description": "Deep dive into PostgreSQL architecture, performance tuning, HA, replication, and disaster recovery. Focused for database administrators and performance engineers.",
+    "difficulty": "advanced",
+    "icon": "fas fa-server",
+    "iconColor": "var(--photon-blue)",
+    "topics": [
+      "Architecture & Internals",
+      "Backup & Recovery",
+      "Monitoring & Observability",
+      "Replication & High Availability",
+      "Performance Tuning"
+    ],
+    "chapters": [
+      {
+        "number": 1,
+        "title": "PostgreSQL Architecture & Core Internals",
+        "description": "Explore PostgreSQL processes, shared buffers, WAL, and background workers.",
+        "duration": "75 min",
+        "file": "01-architecture-core.md"
+      },
+      {
+        "number": 2,
+        "title": "Corruption Detection & Data Integrity",
+        "description": "Detect and mitigate corruption using checksums, control files, and page verification.",
+        "duration": "65 min",
+        "file": "02-corruption-integrity.md"
+      },
+      {
+        "number": 3,
+        "title": "Backup Strategies & PITR",
+        "description": "Logical vs physical backups, pg_basebackup, WAL archiving, and Point-in-Time Recovery.",
+        "duration": "70 min",
+        "file": "03-backup-strategies.md",
+        "published": false
+      },
+      {
+        "number": 4,
+        "title": "Restore & Disaster Recovery",
+        "description": "Recovery.conf, timeline switching, and fast recovery techniques.",
+        "duration": "60 min",
+        "file": "04-restore-recovery.md",
+        "published": false
+      },
+      {
+        "number": 5,
+        "title": "Monitoring & Observability",
+        "description": "Using pg_stat_statements, pgBadger, pgMonitor, and Grafana for performance insights.",
+        "duration": "75 min",
+        "file": "05-monitoring-observability.md",
+        "published": false
+      },
+      {
+        "number": 6,
+        "title": "Replication & Streaming Internals",
+        "description": "Synchronous/asynchronous streaming, logical replication, slots, and failover logic.",
+        "duration": "80 min",
+        "file": "06-replication-internals.md"
+      },
+      {
+        "number": 7,
+        "title": "High Availability & Failover Management",
+        "description": "Patroni, repmgr, keepalived, and automatic failover orchestration.",
+        "duration": "80 min",
+        "file": "07-high-availability.md",
+        "published": false
+      },
+      {
+        "number": 8,
+        "title": "Performance Tuning & Optimization",
+        "description": "PostgreSQL configuration tuning, autovacuum, caching, planner statistics, and I/O optimization.",
+        "duration": "85 min",
+        "file": "08-performance-tuning.md",
+        "published": false
+      },
+      {
+        "number": 9,
+        "title": "Query Optimization Deep Dive",
+        "description": "Understanding EXPLAIN plans, planner cost parameters, and advanced index strategies.",
+        "duration": "70 min",
+        "file": "09-query-optimization.md",
+        "published": false
+      },
+      {
+        "number": 10,
+        "title": "WAL Internals & Crash Recovery",
+        "description": "Write-ahead logging design, checkpointing, and recovery sequence analysis.",
+        "duration": "75 min",
+        "file": "10-wal-internals.md",
+        "published": false
+      },
+      {
+        "number": 11,
+        "title": "Storage & Tablespace Management",
+        "description": "Data files, TOAST tables, FSM/VISMAP pages, and disk layout optimization.",
+        "duration": "60 min",
+        "file": "11-storage-tablespace.md",
+        "published": false
+      },
+      {
+        "number": 12,
+        "title": "Locking, Concurrency & Deadlocks",
+        "description": "MVCC internals, lock types, deadlock prevention, and transaction tuning.",
+        "duration": "70 min",
+        "file": "12-locking-concurrency.md",
+        "published": false
+      },
+      {
+        "number": 13,
+        "title": "Maintenance & Vacuum Operations",
+        "description": "Autovacuum tuning, bloat management, reindexing, and analyze strategies.",
+        "duration": "65 min",
+        "file": "13-maintenance-vacuum.md",
+        "published": false
+      },
+      {
+        "number": 14,
+        "title": "Disaster Simulations & Failover Testing",
+        "description": "Practicing failover, node failure, corruption restore, and resilience validation.",
+        "duration": "70 min",
+        "file": "14-disaster-simulation.md",
+        "published": false
+      },
+      {
+        "number": 15,
+        "title": "Enterprise Operations & Automation",
+        "description": "CI/CD pipelines for DB schema, backup automation, and performance regression testing.",
+        "duration": "75 min",
+        "file": "15-enterprise-automation.md",
+        "published": false
+      }
+    ]
+  },
   "kubernetes": {
     "title": "Kubernetes Orchestration",
     "description": "Deep dive into container orchestration with Kubernetes. Learn cluster management, deployment strategies, service mesh, and production-ready configurations.",
     "difficulty": "advanced",
     "icon": "fas fa-dharmachakra",
     "iconColor": "#326CE5",
-    "topics": ["Pods & Deployments", "Services & Ingress", "StatefulSets", "Helm Charts"],
+    "topics": [
+      "Pods & Deployments",
+      "Services & Ingress",
+      "StatefulSets",
+      "Helm Charts"
+    ],
     "chapters": [
       {
         "number": 1,
         "title": "Kubernetes Overview",
         "description": "Understanding Kubernetes architecture",
         "duration": "40 min",
-        "file": "01-overview.md"
+        "file": "01-overview.md",
+        "published": false
       },
       {
         "number": 2,
         "title": "Cluster Setup",
         "description": "Setting up local and cloud clusters",
         "duration": "50 min",
-        "file": "02-cluster-setup.md"
+        "file": "02-cluster-setup.md",
+        "published": false
       },
       {
         "number": 3,
         "title": "Pods & Containers",
         "description": "Working with pods and containers",
         "duration": "45 min",
-        "file": "03-pods-containers.md"
+        "file": "03-pods-containers.md",
+        "published": false
       },
       {
         "number": 4,
         "title": "Deployments",
         "description": "Managing deployments and rollouts",
         "duration": "55 min",
-        "file": "04-deployments.md"
+        "file": "04-deployments.md",
+        "published": false
       },
       {
         "number": 5,
         "title": "Services & Networking",
         "description": "Service types and networking concepts",
         "duration": "60 min",
-        "file": "05-services-networking.md"
+        "file": "05-services-networking.md",
+        "published": false
       },
       {
         "number": 6,
         "title": "ConfigMaps & Secrets",
         "description": "Managing configuration and secrets",
         "duration": "40 min",
-        "file": "06-configmaps-secrets.md"
+        "file": "06-configmaps-secrets.md",
+        "published": false
       },
       {
         "number": 7,
         "title": "Persistent Storage",
         "description": "Working with volumes and storage",
         "duration": "55 min",
-        "file": "07-persistent-storage.md"
+        "file": "07-persistent-storage.md",
+        "published": false
       },
       {
         "number": 8,
         "title": "StatefulSets",
         "description": "Managing stateful applications",
         "duration": "50 min",
-        "file": "08-statefulsets.md"
+        "file": "08-statefulsets.md",
+        "published": false
       },
       {
         "number": 9,
         "title": "Ingress Controllers",
         "description": "Setting up ingress for external access",
         "duration": "45 min",
-        "file": "09-ingress.md"
+        "file": "09-ingress.md",
+        "published": false
       },
       {
         "number": 10,
         "title": "Resource Management",
         "description": "CPU and memory limits and requests",
         "duration": "40 min",
-        "file": "10-resource-management.md"
+        "file": "10-resource-management.md",
+        "published": false
       },
       {
         "number": 11,
         "title": "Helm Package Manager",
         "description": "Using Helm for application deployment",
         "duration": "60 min",
-        "file": "11-helm.md"
+        "file": "11-helm.md",
+        "published": false
       },
       {
         "number": 12,
         "title": "Monitoring & Logging",
         "description": "Prometheus and ELK stack integration",
         "duration": "65 min",
-        "file": "12-monitoring.md"
+        "file": "12-monitoring.md",
+        "published": false
       },
       {
         "number": 13,
         "title": "Security & RBAC",
         "description": "Implementing security policies",
         "duration": "55 min",
-        "file": "13-security-rbac.md"
+        "file": "13-security-rbac.md",
+        "published": false
       },
       {
         "number": 14,
         "title": "Production Best Practices",
         "description": "Running Kubernetes in production",
         "duration": "70 min",
-        "file": "14-production.md"
+        "file": "14-production.md",
+        "published": false
       }
     ]
   },
@@ -329,93 +375,110 @@
     "difficulty": "intermediate",
     "icon": "fas fa-robot",
     "iconColor": "#FFB800",
-    "topics": ["Bash Scripting", "Python Automation", "Cron Jobs", "Log Processing"],
-  "chapters": [
-    {
-      "number": 1,
-      "title": "Project Setup & Directory Architecture",
-      "description": "Designing a scalable, maintainable Bash project structure",
-      "duration": "30 min",
-      "file": "01-project-structure.md"
-    },
-    {
-      "number": 2,
-      "title": "Reliable Project Root Detection",
-      "description": "Never hardcode paths: dynamic root resolution with symlinks support",
-      "duration": "20 min",
-      "file": "02-path-resolution.md"
-    },
-    {
-      "number": 3,
-      "title": "Rust-Inspired Logging System",
-      "description": "Build a type-safe, level-filtered logger with debug tracing",
-      "duration": "35 min",
-      "file": "03-logging-system.md"
-    },
-    {
-      "number": 4,
-      "title": "Modular Design with Library Functions",
-      "description": "Encapsulate logic in reusable, testable modules (topic.sh, offset.sh)",
-      "duration": "40 min",
-      "file": "04-modular-bash.md"
-    },
-    {
-      "number": 5,
-      "title": "Filesystem as a Database",
-      "description": "Storing topics, partitions, and offsets using structured directories",
-      "duration": "30 min",
-      "file": "05-filesystem-db.md"
-    },
-    {
-      "number": 6,
-      "title": "Partitioning & Message Routing",
-      "description": "Implement topic partitions and hash-based routing",
-      "duration": "45 min",
-      "file": "06-partitioning.md"
-    },
-    {
-      "number": 7,
-      "title": "Producer-Consumer Patterns",
-      "description": "Multi-producer safety and multi-partition consumer loops",
-      "duration": "50 min",
-      "file": "07-producer-consumer.md"
-    },
-    {
-      "number": 8,
-      "title": "Debug Mode & Tracing",
-      "description": "Enable `set -x` globally with log redirection for deep debugging",
-      "duration": "25 min",
-      "file": "08-debug-mode.md"
-    },
-    {
-      "number": 9,
-      "title": "Graceful Shutdown & Signal Handling",
-      "description": "Trap SIGINT/SIGTERM for clean process termination",
-      "duration": "20 min",
-      "file": "09-signal-handling.md"
-    },
-    {
-      "number": 10,
-      "title": "Testing Distributed Behavior",
-      "description": "Write integration tests for multi-consumer, multi-partition scenarios",
-      "duration": "40 min",
-      "file": "10-testing.md"
-    },
-    {
-      "number": 11,
-      "title": "CLI Design & Argument Parsing",
-      "description": "Build a user-friendly, consistent command interface",
-      "duration": "30 min",
-      "file": "11-cli-design.md"
-    },
-    {
-      "number": 12,
-      "title": "Future-Proofing: Preparing for Multi-Broker",
-      "description": "Architectural decisions that enable clustering and coordination",
-      "duration": "35 min",
-      "file": "12-future-proofing.md"
-    }
-  ]
+    "topics": [
+      "Bash Scripting",
+      "Python Automation",
+      "Cron Jobs",
+      "Log Processing"
+    ],
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Project Setup & Directory Architecture",
+        "description": "Designing a scalable, maintainable Bash project structure",
+        "duration": "30 min",
+        "file": "01-project-structure.md",
+        "published": false
+      },
+      {
+        "number": 2,
+        "title": "Reliable Project Root Detection",
+        "description": "Never hardcode paths: dynamic root resolution with symlinks support",
+        "duration": "20 min",
+        "file": "02-path-resolution.md",
+        "published": false
+      },
+      {
+        "number": 3,
+        "title": "Rust-Inspired Logging System",
+        "description": "Build a type-safe, level-filtered logger with debug tracing",
+        "duration": "35 min",
+        "file": "03-logging-system.md",
+        "published": false
+      },
+      {
+        "number": 4,
+        "title": "Modular Design with Library Functions",
+        "description": "Encapsulate logic in reusable, testable modules (topic.sh, offset.sh)",
+        "duration": "40 min",
+        "file": "04-modular-bash.md",
+        "published": false
+      },
+      {
+        "number": 5,
+        "title": "Filesystem as a Database",
+        "description": "Storing topics, partitions, and offsets using structured directories",
+        "duration": "30 min",
+        "file": "05-filesystem-db.md",
+        "published": false
+      },
+      {
+        "number": 6,
+        "title": "Partitioning & Message Routing",
+        "description": "Implement topic partitions and hash-based routing",
+        "duration": "45 min",
+        "file": "06-partitioning.md",
+        "published": false
+      },
+      {
+        "number": 7,
+        "title": "Producer-Consumer Patterns",
+        "description": "Multi-producer safety and multi-partition consumer loops",
+        "duration": "50 min",
+        "file": "07-producer-consumer.md",
+        "published": false
+      },
+      {
+        "number": 8,
+        "title": "Debug Mode & Tracing",
+        "description": "Enable `set -x` globally with log redirection for deep debugging",
+        "duration": "25 min",
+        "file": "08-debug-mode.md",
+        "published": false
+      },
+      {
+        "number": 9,
+        "title": "Graceful Shutdown & Signal Handling",
+        "description": "Trap SIGINT/SIGTERM for clean process termination",
+        "duration": "20 min",
+        "file": "09-signal-handling.md",
+        "published": false
+      },
+      {
+        "number": 10,
+        "title": "Testing Distributed Behavior",
+        "description": "Write integration tests for multi-consumer, multi-partition scenarios",
+        "duration": "40 min",
+        "file": "10-testing.md",
+        "published": false
+      },
+      {
+        "number": 11,
+        "title": "CLI Design & Argument Parsing",
+        "description": "Build a user-friendly, consistent command interface",
+        "duration": "30 min",
+        "file": "11-cli-design.md",
+        "published": false
+      },
+      {
+        "number": 12,
+        "title": "Future-Proofing: Preparing for Multi-Broker",
+        "description": "Architectural decisions that enable clustering and coordination",
+        "duration": "35 min",
+        "file": "12-future-proofing.md",
+        "published": false
+      }
+    ]
   },
   "openstack_terraform": {
     "title": "OpenStack Terraform Lab",
@@ -511,84 +574,96 @@
         "title": "SQL Server Architecture & SQLOS",
         "description": "Explore SQL Server process model, thread scheduling, memory management, and SQLOS internals.",
         "duration": "45 min",
-        "file": "01-architecture-sqlos.md"
+        "file": "01-architecture-sqlos.md",
+        "published": false
       },
       {
         "number": 2,
         "title": "Instance Configuration & Best Practices",
         "description": "Configuring memory limits, MaxDOP, cost threshold for parallelism, and database files.",
         "duration": "50 min",
-        "file": "02-instance-configuration.md"
+        "file": "02-instance-configuration.md",
+        "published": false
       },
       {
         "number": 3,
         "title": "Security, Logins, & Auditing",
         "description": "Implement logins, users, server roles, database permissions, and audit specifications.",
         "duration": "45 min",
-        "file": "03-security-auditing.md"
+        "file": "03-security-auditing.md",
+        "published": false
       },
       {
         "number": 4,
         "title": "Backup Strategies & Recovery Models",
         "description": "Full, differential, and transaction log backup strategies, recovery models, and tail-log restores.",
         "duration": "60 min",
-        "file": "04-backup-strategies.md"
+        "file": "04-backup-strategies.md",
+        "published": false
       },
       {
         "number": 5,
         "title": "Transaction Log & VLF Architecture",
         "description": "Deep dive into Write-Ahead Logging, virtual log files (VLFs), and log growth management.",
         "duration": "50 min",
-        "file": "05-transaction-log.md"
+        "file": "05-transaction-log.md",
+        "published": false
       },
       {
         "number": 6,
         "title": "Automation with SQL Server Agent & PowerShell",
         "description": "Automating maintenance plans, database consistency checks, and alert notifications.",
         "duration": "55 min",
-        "file": "06-automation-agent.md"
+        "file": "06-automation-agent.md",
+        "published": false
       },
       {
         "number": 7,
         "title": "High Availability with AlwaysOn AG",
         "description": "Architecting multi-node AlwaysOn Availability Groups, listener configuration, and failover options.",
         "duration": "75 min",
-        "file": "07-alwayson-ag.md"
+        "file": "07-alwayson-ag.md",
+        "published": false
       },
       {
         "number": 8,
         "title": "Query Tuning & DMV Observability",
         "description": "Analyzing execution plans, index tuning, memory grants, and troubleshooting with Dynamic Management Views.",
         "duration": "70 min",
-        "file": "08-query-tuning.md"
+        "file": "08-query-tuning.md",
+        "published": false
       },
       {
         "number": 9,
         "title": "TempDB Configuration & Optimization",
         "description": "Configuring multiple TempDB data files, resolving allocation bottlenecks, and trace flags.",
         "duration": "45 min",
-        "file": "09-tempdb-optimization.md"
+        "file": "09-tempdb-optimization.md",
+        "published": false
       },
       {
         "number": 10,
         "title": "Extended Events & Performance Tracing",
         "description": "Configuring lightweight profiling sessions using Extended Events (xEvents) and trace sessions.",
         "duration": "55 min",
-        "file": "10-extended-events.md"
+        "file": "10-extended-events.md",
+        "published": false
       },
       {
         "number": 11,
         "title": "Corruption Recovery & Repair Operations",
         "description": "Detecting physical corruptions, running DBCC CHECKDB, page-level restores, and emergency recovery.",
         "duration": "60 min",
-        "file": "11-corruption-recovery.md"
+        "file": "11-corruption-recovery.md",
+        "published": false
       },
       {
         "number": 12,
         "title": "Enterprise Migration Strategies",
         "description": "Migrating large scale SQL Server databases with minimal downtime using replication and log shipping.",
         "duration": "65 min",
-        "file": "12-migration-strategies.md"
+        "file": "12-migration-strategies.md",
+        "published": false
       }
     ]
   },
@@ -611,56 +686,91 @@
         "title": "Distributed Systems & Cassandra Introduction",
         "description": "Understanding CAP theorem, decentralized masterless architectures, and Cassandra fundamentals.",
         "duration": "40 min",
-        "file": "01-distributed-fundamentals.md"
+        "file": "01-distributed-fundamentals.md",
+        "published": false
       },
       {
         "number": 2,
         "title": "Architecture: Gossip, Snitches, & Ring Topology",
         "description": "How Cassandra manages cluster topology, failure detection, data distribution, and snitches.",
         "duration": "50 min",
-        "file": "02-architecture-ring.md"
+        "file": "02-architecture-ring.md",
+        "published": false
       },
       {
         "number": 3,
         "title": "Cassandra Data Modeling: Query-Driven Design",
         "description": "Learn to design tables optimized for query access patterns rather than normalization.",
         "duration": "60 min",
-        "file": "03-data-modeling.md"
+        "file": "03-data-modeling.md",
+        "published": false
       },
       {
         "number": 4,
         "title": "CQL Fundamentals & Primary/Partition Keys",
         "description": "Understanding partitioning keys, clustering columns, composite keys, and clustering order.",
         "duration": "45 min",
-        "file": "04-cql-keys.md"
+        "file": "04-cql-keys.md",
+        "published": false
       },
       {
         "number": 5,
         "title": "Write & Read Paths Internals (SSTables, Memtables)",
         "description": "Deep dive into CommitLogs, Memtables, SSTables, Bloom Filters, and Row Caches.",
         "duration": "55 min",
-        "file": "05-read-write-paths.md"
+        "file": "05-read-write-paths.md",
+        "published": false
       },
       {
         "number": 6,
         "title": "Distributed Consensus & Consistency Levels",
         "description": "Configuring Tunable Consistency (ONE, QUORUM, ALL), Hinted Handoffs, and Read Repairs.",
         "duration": "50 min",
-        "file": "06-consistency-tuning.md"
+        "file": "06-consistency-tuning.md",
+        "published": false
       },
       {
         "number": 7,
         "title": "Compaction Strategies & Tombstones",
         "description": "Managing tombstone accumulation and choosing SizeTiered, Leveled, or TimeWindow compaction.",
         "duration": "60 min",
-        "file": "07-compaction-strategies.md"
+        "file": "07-compaction-strategies.md",
+        "published": false
       },
       {
         "number": 8,
         "title": "Troubleshooting & JVM Performance Tuning",
         "description": "Debugging GC pauses, node recovery with nodetool, schema synchronization, and stress testing.",
         "duration": "70 min",
-        "file": "08-performance-jvm.md"
+        "file": "08-performance-jvm.md",
+        "published": false
+      }
+    ]
+  },
+  "project_lab": {
+    "title": "Current projects lab",
+    "description": "Hands-on exercises from my current projects.",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "Test a local coding model with a Python bug",
+        "description": "How can I run a coding assistant on my own hardware and tell whether it actually helps?",
+        "duration": "Practical exercise",
+        "file": "home-llm.md"
+      },
+      {
+        "number": 2,
+        "title": "Turn a bug report into a regression test",
+        "description": "How do I turn unexpected behaviour into a small patch that a maintainer can verify?",
+        "duration": "Practical exercise",
+        "file": "open-source-fixes.md"
+      },
+      {
+        "number": 3,
+        "title": "Design a fact-checkable hallucination game",
+        "description": "Can you persuade a language model to invent a fact, then prove that the answer was unsupported?",
+        "duration": "Practical exercise",
+        "file": "hallucination-game.md"
       }
     ]
   }

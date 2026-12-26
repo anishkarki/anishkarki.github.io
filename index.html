@@ -1,974 +1,865 @@
-<!DOCTYPE html>
-<html lang="en">
-
+<!doctype html>
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anish Karki | Database Engineer | PostgreSQL 17 • Azure Cloud Platform • Patroni • Terraform</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-  <!-- Google Fonts - Monospace -->
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- AOS Animation Library -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+<link rel="icon" href="assets/ak.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anish Karki — Platform, Database and Infrastructure Engineer | Brisbane</title>
+<meta name="description" content="Anish Karki, platform and database engineer in Brisbane. Projects and technical writing on payment systems, Azure infrastructure, database reliability and agentic engineering.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+<style>
+:root{
+  --paper:#f7f4ee;--ink:#1b2130;--slate:#525a6b;--jade:#2f6f62;--blue:#1f4e8c;
+  --line:#d8dcd5;--serif:'Source Serif 4',Georgia,serif;--ease:cubic-bezier(.16,1,.3,1);
+  scroll-padding-top:28px
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.62 'DM Sans',Arial,sans-serif}
+.wrap{width:min(1104px,88%);margin-inline:auto}
+.flex,nav,.actions,.resources{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+.flex{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+h1,h2,h3,p,dl,dd,figure,ul{margin:0}
+h1,h2,h3,.brand{font:500 1em/1.12 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(54px,5.8vw,72px);font-weight:600}
+h2{font-size:clamp(36px,3.8vw,48px)}
+h3{font-size:clamp(26px,2.4vw,32px)}
+p,dd,li{max-width:66ch}
+a,button,summary{font:600 16px/1.45 'DM Sans',Arial,sans-serif;color:var(--blue);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;transition:color .22s,background .22s,transform .22s}
+button{border:none;background:none;padding:0}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
+.skip{position:fixed;z-index:5;top:12px;left:12px;background:white;padding:8px 16px}
+.skip:not(:focus){clip-path:inset(50%);pointer-events:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header{border-bottom:1px solid var(--line)}header .flex{min-height:88px}
+.brand{font-size:25px;font-weight:600;color:var(--ink)}
+nav{gap:30px}nav a{font-weight:500;color:var(--ink);min-width:44px;justify-content:center}
+.hero{align-items:center;padding-block:clamp(48px,6vw,80px)}
+.intro,.illustration{grid-column:span 6;min-width:0}
+.location,.label,dt{color:var(--jade);font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.location{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.title{font-weight:500;letter-spacing:-.03em;font-size:clamp(21px,2vw,26px);line-height:1.35;margin:8px 0 20px;text-wrap:balance;max-width:34ch}
+.intro p:not(.location,.title){max-width:46ch;color:var(--slate)}
+.intro .value+p{margin-top:10px}
+.actions{gap:16px;margin-top:28px}
+.button{justify-content:center;gap:12px;padding:12px 22px;min-height:50px;border-radius:10px;border:1px solid var(--blue)}
+.button:hover{background:#e7edf4;text-decoration:none;transform:translateY(-2px)}
+.button:active{transform:translateY(1px)}
+.solid{color:white;background:var(--blue)}.solid:hover{background:#163b70}
+.room{position:relative;overflow:hidden;isolation:isolate;border-radius:14px;background:#123748;box-shadow:0 12px 36px #10281d13;aspect-ratio:3/2}
+.room canvas{display:block;width:100%;height:100%}
+#pause{position:absolute;bottom:12px;right:12px;width:44px;height:44px;justify-content:center;background:#102932d9;border:1px solid #ffffff85;border-radius:50%;color:white;font-size:17px;text-decoration:none}
+#pause:focus-visible{outline-color:white;outline-offset:1px}
+.illustration figcaption{display:flex;justify-content:space-between;align-items:center;color:var(--slate);font-size:14px;gap:8px;margin-top:4px}
+#replay{font-size:14px}
+section{margin-bottom:104px}
+.head{margin-bottom:32px}
+#now{padding:40px 0;border-block:1px solid var(--line)}
+#now h2{font-size:34px}
+#now .head{margin-bottom:24px}
+.desk{display:grid;grid-template-columns:repeat(3,1fr)}
+.desk a{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;align-items:start;color:var(--ink);padding-right:24px}
+.desk a+a{border-left:1px solid var(--line);padding-left:28px}
+.desk a:last-child{padding-right:0}
+.desk svg{grid-row:1/3;width:44px;height:44px;color:var(--jade);stroke-width:1.4}
+.desk strong{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.4}
+.desk span{font-weight:400;color:var(--slate);line-height:1.5}
+.desk a:hover{text-decoration:none}.desk a:hover strong{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.case{grid-column:span 6;display:flex;flex-direction:column;gap:16px;background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,40px);box-shadow:0 4px 14px #142b2d05}
+.case p,.bio p,.job p,li,dd,#education article{color:var(--slate);font-size:17px}
+.case p{margin-bottom:8px}.case .result{margin:auto 0 0;color:var(--ink);border-top:1px solid var(--line);padding-top:20px;font-weight:600}
+.case a{align-self:flex-start}
+details{border-top:1px solid var(--line)}
+summary{display:flex;list-style:none;gap:12px;width:fit-content}
+summary:before{content:'+';font-size:22px;font-weight:400}details[open]>summary:before{content:'−'}
+summary::-webkit-details-marker{display:none}
+#projects details,.job details,.puzzle details{border:0}
+#projects details{margin-top:20px}
+.links,.matrix{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.notebook>a{display:grid;grid-template-columns:150px 1fr auto;gap:16px;padding:24px 0;border-top:1px solid var(--line);color:var(--ink);font:500 clamp(23px,2.15vw,30px)/1.24 var(--serif);letter-spacing:-.025em}
+.notebook>a:last-child{border-bottom:1px solid var(--line)}
+.notebook .label{font-family:'DM Sans',Arial,sans-serif}
+.notebook>a:hover{color:var(--blue)}
+.notebook .resources{margin:0 0 18px}
+.job{display:grid;grid-template-columns:24% 1fr;gap:24px;position:relative}
+.job .dates{font-size:15px;color:var(--slate);padding:3px 0;font-variant-numeric:tabular-nums}
+.job>div{border-left:1px solid #afc3b9;padding:0 0 34px 32px;position:relative}
+.job>div:before{content:'';position:absolute;width:11px;height:11px;top:8px;left:-8px;border:2px solid var(--jade);background:var(--paper);border-radius:50%}
+.job:first-child>div:before{background:var(--jade)}
+.job:last-child>div{border-color:transparent}
+.job h3{font:700 21px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:-.025em}
+.job p{margin-top:8px}
+ul{padding-left:22px}li{margin-top:8px}li::marker{color:var(--jade)}
+.extra{padding:10px 0}.extra:last-child{border-bottom:1px solid var(--line)}
+.extra summary{font-size:18px}.matrix{margin:16px 0 24px;gap:24px}dd{margin-top:6px}
+#education article{padding:12px 0}#education h3{font-size:23px;color:var(--ink)}
+.credentials span:first-child{margin-right:12px}.credentials a{display:inline-block;padding:8px 0}
+.bio{grid-column:1/7}.bio h2{margin-bottom:24px}.bio p+p{margin-top:16px}
+.bio .question{font:500 clamp(23px,2.4vw,30px)/1.28 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.bio .resources{margin-top:20px}
+#about{align-items:start}
+.puzzle figcaption{font:500 28px/1.25 var(--serif)}
+.puzzle p,.puzzle li{font-size:16px;line-height:1.45}
+.puzzle p{margin:8px 0;color:var(--slate)}
+.safe{position:relative;perspective:1100px;margin:16px 0;aspect-ratio:1.72;border-radius:14px;border:9px solid #34414a;background:#121b20;box-shadow:0 6px 12px #13243426,inset 0 0 0 4px #111}
+.safe img,.door{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}
+.safe img{object-fit:cover;object-position:center 26%;opacity:0;transition:opacity .5s .35s}
+.door{background:linear-gradient(125deg,#465561,#202a32 65%,#303b43);box-shadow:inset 0 0 0 2px #101820,inset 0 0 0 4px #ffffff18;transform-origin:left;backface-visibility:hidden;transition:transform 1s .55s cubic-bezier(.6,0,.2,1),opacity .35s 1.1s;display:grid;place-items:center}
+.door:before,.door:after{content:"";position:absolute;left:-6px;top:14%;width:14px;height:21%;background:linear-gradient(90deg,#20262a,#9ca9ac,#303a40);border-radius:3px}
+.door:after{top:65%}
+.wheel{width:36%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#d3dadb 0 1deg,transparent 1deg 9deg),#243038;border:5px solid #a8b4b8;box-shadow:0 6px 10px #0008;display:grid;place-items:center;transition:transform .6s ease-in-out}
+.wheel:before{content:"";width:80%;aspect-ratio:1;border-radius:50%;background:linear-gradient(90deg,transparent 48%,#f7c081 48% 52%,transparent 52%) center top/100% 22% no-repeat,linear-gradient(145deg,#919da3,#37424b);box-shadow:0 2px 6px #000b}
+.open .wheel{transform:rotate(315deg)}.open .door{transform:rotateY(-108deg);opacity:0;pointer-events:none}.open img{opacity:1}
+.clues{padding:0;list-style:none;margin:16px 0}.clues li{display:flex;gap:16px;align-items:center}
+.clues b{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.16em}
+.puzzle form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.puzzle input{width:116px;text-align:center;letter-spacing:.3em;font:600 22px 'DM Sans',sans-serif;height:52px;border:1px solid var(--slate);border-radius:12px;color:var(--ink)}
+button.button{cursor:pointer;font-family:inherit;transition:background .25s,transform .25s}
+.puzzle form[hidden],.puzzle [hidden]{display:none}
+#progress{color:var(--jade);font-weight:600}
+.puzzle{grid-column:8/-1;max-width:404px;justify-self:end;background:white;border:1px solid var(--line);padding:24px;border-radius:14px}
+.puzzle form input{font-family:inherit}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.book{display:flex;flex-direction:column;align-items:flex-start}
+.book .cover{height:154px;width:111px;display:flex;align-items:end;justify-content:center;position:relative;overflow:hidden;background:var(--cloth);border-radius:2px 6px 6px 2px;box-shadow:inset 5px 0 5px #0002,2px 3px 0 -1px #eee8d7,3px 5px 0 -1px var(--cloth),5px 9px 15px #102d301c;margin:0 0 28px}
+.cover:before{content:'';position:absolute;inset:0 auto 0 7px;border-left:1px solid #fff3;box-shadow:1px 0 #0002}
+.cover:after{content:attr(data-topic);position:absolute;left:16px;top:16px;font:600 15px/1.1 var(--serif);color:#fffdf5;letter-spacing:-.02em}
+.cover svg{width:100%;color:#ffedc9;stroke-width:1.25}
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css">
+.book h3{font-size:27px}.book small{display:block;margin:10px 0 16px;color:var(--jade);font-size:15px}
+.book p{font-size:17px;color:var(--slate);margin:0 0 12px}.book>a{margin-top:auto}
+#contact{margin:0;text-align:center;padding:80px 0;background:#ebf0e9;border-block:1px solid var(--line)}
+#contact h2{margin:0 auto 16px;max-width:24ch}
+#contact p{margin:auto;color:var(--slate);max-width:48ch}
+#contact .actions{justify-content:center}
+#contact #copy-status{font-size:15px;color:var(--jade);min-height:24px;margin:16px auto 0}
+footer{padding:28px 0}footer a{font-size:15px}
+@media(max-width:940px){
+.wrap{width:92%}nav{gap:18px}
+.desk a{display:block;padding:0 14px}.desk svg{margin-bottom:12px}.desk a+a{padding-left:18px}.desk span{display:block;margin-top:6px}
+.shelf{gap:24px}.puzzle{padding:18px}
+}
+@media(min-width:741px) and (max-width:940px){
+.shelf{grid-template-columns:1fr}.book{display:grid;grid-template-columns:128px 1fr;gap:4px 16px;border-top:1px solid var(--line);padding-top:24px}
+.book .cover{grid-row:1/5}.book h3{text-wrap:initial}.book small,.book p{margin:0}.book>a{justify-self:start}
+}
+@media(max-width:740px){
+.wrap{width:calc(100% - 40px)}body{font-size:17px}
+header .flex{min-height:72px;gap:4px}.brand{font-size:19px}nav{gap:12px}nav a{font-size:14px}
+.grid,.links,.matrix,.shelf,.desk{grid-template-columns:1fr}.grid>*{grid-column:1}
+.hero{padding:32px 0;gap:32px}.location{font-size:12px;margin-bottom:8px}
+h1{font-size:44px}.title{font-size:21px;margin:8px 0 16px}.actions{margin-top:22px;gap:12px}
+.button{padding:12px 16px;gap:8px}.illustration figcaption{font-size:13px}
+section{margin-bottom:64px}.head{margin-bottom:20px;gap:4px}
+#now{padding:28px 0 8px}#now .head{margin-bottom:4px}
+.desk a,.desk a+a{display:grid;grid-template-columns:36px 1fr;border:0;padding:18px 0;gap:4px 14px}
+.desk a+a{border-top:1px solid var(--line)}.desk svg{width:36px;height:36px}.desk span{margin-top:0}
+.notebook>a{grid-template-columns:1fr auto;gap:6px;font-size:22px;padding:18px 0}.notebook .label{grid-column:1/-1}
+.notebook .resources{gap:16px;margin-bottom:8px}
+.job{display:block;position:relative;padding-left:24px}
+.job>div{border:0;padding:4px 0 28px;position:static}
+.job:before{content:'';position:absolute;left:4px;top:12px;bottom:-10px;border-left:1px solid #afc3b9}
+.job:last-child:before{display:none}.job>div:before{left:-3px;top:7px}
+.job h3{font-size:19px}.puzzle{width:100%;justify-self:center}
+.shelf{gap:28px}.book{display:block;border-top:1px solid var(--line);padding-top:24px}
+.book .cover{float:left;width:80px;height:112px;margin:0 20px 16px 0}.cover:after{font-size:11px;left:12px}
+.book h3{font-size:24px}.book p{clear:both;margin:0}.book small{font-size:14px}
+#contact{padding:52px 0}footer.flex{gap:0}footer .resources{gap:4px 16px}
+}
+@media(max-width:560px){header .flex{display:block;padding-block:8px}nav{justify-content:space-between;gap:4px}}
+@media(max-width:360px){.hero{padding-top:20px}.intro .value+p{margin-top:6px}.title{font-size:19px}.actions{margin-top:16px}nav a{min-width:36px;font-size:13px}.button{font-size:15px;padding:10px 12px}.puzzle{padding:14px}}
+@media(prefers-reduced-motion:no-preference){
+section{transition:opacity .5s var(--ease),transform .5s var(--ease)}.waiting:not(:focus-within):not(:target){opacity:0;transform:translateY(10px)}
+}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;transform:none!important}#pause,#replay,.open .door{display:none}}
+@media print{header,.illustration,.actions,.puzzle,#contact,footer,.notebook{display:none}.waiting{opacity:1;transform:none}section{margin:20px 0}}
+.signal-panel{padding:12px 16px;background:#202f36;border-radius:12px;color:#fff;margin:14px 0}
+.signal-panel button{color:white;justify-content:center;width:100%}
+.lamps{display:flex;gap:10px}
+.lamps span{flex:1;border:1px solid #90a4a8;border-radius:7px;padding:6px;text-align:center;font-weight:700;transition:background .2s}
+.lamps .active{color:#19242b;background:#ffd390;outline:2px solid white}
+.puzzle .signal-panel p{color:white;text-align:center;font-size:15px;min-height:22px;margin:4px 0}
+.puzzle form{gap:10px}.puzzle form input{flex:1;min-width:86px;max-width:150px}
+.puzzle .clues{margin-top:10px}.clues li{padding-bottom:6px;border-bottom:1px solid var(--line)}
+.puzzle .new-code{font-weight:500}
+</style>
 </head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap flex"><a class="brand" href="#home">Anish Karki</a>
+<nav aria-label="Main"><a href="#projects">Work</a><a href="now.html">Now</a><a href="#experience">Experience</a><a href="library.html">Library</a><a href="#contact">Contact</a></nav></div></header>
+<main id="main">
+<div class="wrap">
+<div class="hero grid">
+<div class="intro">
+<p class="location"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Brisbane, Australia</p>
+<h1>Anish Karki</h1>
+<p class="title">Platform, Database and Infrastructure Engineer</p>
+<p class="value">I work on database reliability and Azure infrastructure for payment systems. My focus is how distributed systems behave under load, during failover and after recovery.</p>
+<p>I automate provisioning and maintenance on Azure and develop diagnostic tools for production incidents.</p>
+<div class="actions">
+<a class="button solid" href="mailto:anish.karki1.618@outlook.com">Contact me <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a class="button" href="assets/Anish-Karki.pdf" download>Résumé <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+</div></div>
+<figure class="illustration"><div class="room">
+<canvas width="1440" height="960" role="img" aria-label="Neural signals converge into a city plan. Sunlight reaches the towers, the train arrives, and rooftop gardens grow above a lone walker by the river."></canvas>
+<button type="button" id="pause" aria-label="Pause animation">Ⅱ</button>
+</div><figcaption>Neural networks and urban systems <button id="replay" type="button">↻ Replay</button></figcaption></figure>
+</div>
+<section id="now">
+<div class="head flex"><h2>Work in progress</h2><a href="now.html">Project notes →</a></div>
+<div class="desk">
+<a href="home-llm.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1m-1 11h1m8-11h3m-3 11h3"/></svg><strong>Local inference for software development ↗</strong><span>I’m building a home inference server to evaluate coding models against regression tests, memory limits and response times.</span></a>
+<a href="open-source-fixes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 8v8m12 0v-6q0-5-5-5h-1m3-3-3 3 3 3"/></svg><strong>Open-source contributions ↗</strong><span>I’m isolating defects in pandas and Patroni and preparing reproducible test cases to accompany the proposed fixes.</span></a>
+<a href="hallucination-game.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8q4 0 5 6l1 6c.5 4-3 4-5 1l-2-2H9l-2 2c-2 3-5.5 3-5-1l1-6q1-6 5-6Z M6 11h4m-2-2v4m7-1h.3m2-2h.3"/></svg><strong>Make the LLM Hallucinate ↗</strong><span>An experimental game in which players elicit unsupported claims from a language model, then assess each claim against a fixed body of evidence.</span></a>
+</div></section>
+<section class="notebook" id="library">
+<div class="head flex"><h2>Engineering notes</h2><a href="library.html">Search the library →</a></div>
+<div class="resources"><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></div>
+<a href="post.html?file=Posts_Curated%2Fautovacuum-baseline-maker-design-notes.md"><span class="label">Writing</span><span>Establishing a performance baseline for PostgreSQL autovacuum</span><span aria-hidden="true">→</span></a>
+<a href="lesson-viewer.html?course=postgresql_advanced&amp;file=06-replication-internals.md"><span class="label">Lesson</span><span>PostgreSQL streaming replication: internals and data flow</span><span aria-hidden="true">→</span></a>
+<a href="sysadmin-cheatsheet.html"><span class="label">Cheatsheet</span><span>Linux diagnostics for production incidents</span><span aria-hidden="true">→</span></a>
+</section>
+<section id="projects">
+<div class="head flex"><h2>Engineering projects</h2></div>
+<div class="grid">
+<article class="case">
+<div class="label">SQL Server · Python</div>
+<h3>SQL Server backup monitoring</h3>
+<p>I replaced per-server checks with a Python service that queries backup jobs across more than 200 databases in parallel. A consolidated dashboard distinguishes failed jobs from overdue runs.</p>
+<p class="result">Backup verification time fell by 85%.</p>
+<a href="centralized-backup.html">Monitoring architecture →</a>
+</article>
+<article class="case">
+<div class="label">PostgreSQL · Python</div>
+<h3>Cross-engine migration validation</h3>
+<p>I built a Python framework to validate migrations from Oracle and SQL Server to PostgreSQL. It compares row counts, schema definitions and configuration settings across source and target systems.</p>
+<p class="result">Across more than 50 databases, validation time fell from one working day to 30 minutes.</p>
+<a href="datamigrationvalidator.html">Validation methodology →</a>
+</article>
+</div>
+<details><summary>Additional projects</summary><div class="links"><a href="datapipeline.html">Oracle-to-Vertica data pipeline</a><a href="databasesize.html">Database size prediction</a><a href="weatheranalytics.html">Weather forecasting</a><a href="energyconsumption.html">Energy demand forecasting</a><a href="DMADMBOK.html">Queensland Health data assessment</a><a href="coffeesales.html">Coffee sales analytics</a><a href="healthcare-fraud.html">Healthcare fraud detection</a></div></details></section>
+<section id="experience"><div class="head flex"><h2>Professional experience</h2><a href="assets/Anish-Karki.pdf" download>Download résumé ↓</a></div>
+<div class="timeline"><article class="job"><span class="dates">Oct 2025 – Present</span><div><h3>Platform Engineer · NAB</h3><p>I contribute to the payment switch transformation by supporting Azure infrastructure and database services. The broader programme includes management of the ACI platform.</p><details><summary>Technical responsibilities</summary><ul>
+<li>Correlate Grafana metrics with OpenSearch logs to investigate production incidents.</li>
+<li>Assess how service failures propagate through a transaction and review designs for performance bottlenecks and security risks.</li>
+<li>Provision and patch Azure virtual machines and managed database environments with Terraform, Ansible, PowerShell and the Azure CLI.</li>
+<li>Automate operational checks in Python and Bash. Develop Model Context Protocol (MCP) servers for database diagnostics.</li>
+</ul></details></div></article>
+<article class="job"><span class="dates">Oct 2025 – Nov 2026</span><div><h3>Database Engineer · Kyndryl</h3><p>I automated the deployment of highly available PostgreSQL clusters across cloud providers and regions, with Patroni managing failover.</p><details><summary>Technical responsibilities</summary><ul>
+<li>Managed replication, monitoring, maintenance and recovery throughout the PostgreSQL cluster lifecycle.</li>
+<li>Provisioned and patched Azure virtual machines using Terraform and Ansible.</li>
+<li>Conducted security audits and documented deployment procedures and rollback plans for production changes.</li>
+<li>Built MCP servers to investigate replication lag and identify sessions blocking PostgreSQL queries.</li>
+</ul></details></div></article>
+<article class="job"><span class="dates">Sep 2023 – Sep 2025</span><div><h3>Data Consultant · A&amp;S Technology</h3><p>I designed SQL Server databases for small businesses and deployed the applications that used them on Azure.</p><details><summary>Technical responsibilities</summary><ul>
+<li>Mapped business workflows to relational schemas and configured access controls for each application.</li>
+<li>Integrated timesheet and business management applications around a common set of operational records.</li>
+</ul></details></div></article>
+<article class="job"><span class="dates">Jun 2018 – Jun 2023</span><div><h3>Database Administrator → Senior DBA · Cotiviti Technology</h3><p>I administered transactional workloads on MySQL and SQL Server and supported analytical workloads on Vertica.</p><details><summary>Technical responsibilities</summary><ul>
+<li>Automated SQL Server index maintenance, statistics updates and integrity checks.</li>
+<li>Configured Always On availability groups and log shipping for recovery. Monitored replication health, blocking and deadlocks.</li>
+<li>Tuned over 1,000 queries and stored procedures, improving analytics performance by 70%.</li>
+</ul></details></div></article>
+</div>
+<div id="stack"><details class="extra" id="skills"><summary>Technical expertise</summary>
+<dl class="matrix">
+<div><dt>Database platforms</dt><dd>Relational and analytical systems: PostgreSQL, SQL Server, MySQL, Vertica and IBM Db2. Distributed wide-column and document stores: Apache Cassandra and MongoDB.</dd></div>
+<div><dt>Payments and resilience</dt><dd>Payment switch transformation, transaction recovery, database replication, Patroni failover and disaster recovery exercises.</dd></div>
+<div><dt>Platform engineering</dt><dd>Self-service database provisioning through APIs and command-line tools. Infrastructure as code with Terraform and Bicep, configuration management with Ansible and workload orchestration with Kubernetes operators.</dd></div>
+<div><dt>Observability and reliability</dt><dd>Linux performance profiling, Grafana metrics, OpenSearch logs and OpenTelemetry traces. Service-level objectives and error budgets guide reliability decisions.</dd></div>
+<div><dt>Software delivery</dt><dd>Python, Rust, Bash and PowerShell for systems tooling. GitOps and CI/CD workflows incorporate policy checks, automated testing and rollback procedures.</dd></div>
+<div><dt>Capacity planning and FinOps</dt><dd>Assessment of resource utilisation, peak demand and failover capacity against the cost of Azure compute and database services.</dd></div>
+<div><dt>Model Context Protocol</dt><dd>Design and implementation of MCP servers that expose cloud and database operations to development agents for provisioning, administration and diagnostics.</dd></div>
+<div><dt>Agentic engineering</dt><dd>Recursive development workflows in which test results inform the next code change. Explicit stopping conditions determine when to return control to an engineer.</dd></div>
+</dl>
+</details></div><details class="extra" id="education"><summary>Education</summary>
+<article>
+<div><h3>University of the Sunshine Coast</h3>2023 – Jun 2025 · Australia</div>
+<div><b>Master of Information and Communication Technology</b></div>
+</article>
+<article>
+<div><h3>Kathmandu University</h3>2016 – Sep 2018 · Nepal</div>
+<div><b>Bachelor of Science in Computer Science</b></div>
+</article></details>
+<details class="extra" id="certifications"><summary>Certifications</summary>
+<ul class="credentials">
+<li><span>Microsoft · DP-300</span>Azure Database Administrator Associate</li>
+<li><span>Microsoft · AZ-104</span>Azure Administrator Associate</li>
+<li><span>HashiCorp</span>Terraform Associate</li>
+<li><a href="https://www.credly.com/badges/58621465-0bde-450a-9943-1f18c9a0423b"><span>Microsoft · DP-900</span>Azure Data Fundamentals <span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.credly.com/badges/d3acabf5-3778-464f-8836-1fca7f9ec23e"><span>Microsoft · SC-900</span>Security, Compliance, and Identity Fundamentals <span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.credly.com/badges/baa07914-10bf-4d39-9ffd-b1c9bb1bdac2"><span>Microsoft · PL-900</span>Power Platform Fundamentals <span aria-hidden="true">↗</span></a></li>
+<li><a href="https://www.credly.com/badges/f4847346-10b4-46fa-b97e-47433f7d2220"><span>Pearson VUE</span>Python Fundamentals <span aria-hidden="true">↗</span></a></li>
+</ul>
+</details></section>
+<section id="books"><div class="head"><h2>Recommended reading for platform engineers</h2></div>
+<div class="shelf">
+<article class="book">
+<div class="cover" aria-hidden="true" style="--cloth:#254d60" data-topic="Data"><svg viewBox="0 0 110 100"><ellipse cx="58" cy="19" rx="43" ry="17"/><ellipse cx="58" cy="28" rx="43" ry="17"/><ellipse cx="58" cy="37" rx="43" ry="17"/><ellipse cx="58" cy="46" rx="43" ry="17"/><ellipse cx="58" cy="55" rx="43" ry="17"/><ellipse cx="58" cy="64" rx="43" ry="17"/><ellipse cx="58" cy="73" rx="43" ry="17"/><ellipse cx="58" cy="82" rx="43" ry="17"/></svg></div>
+<h3>Designing Data-Intensive Applications</h3>
+<small>Martin Kleppmann · First edition</small><p>I recommend the replication chapter for its treatment of stale reads. It connects a design choice, such as reading from a replica, to the consistency a user can expect after a write.</p><a href="https://dataintensive.net/" aria-label="Explore the book: Designing Data-Intensive Applications">Explore the book ↗</a>
+</article>
+<article class="book">
+<div class="cover" aria-hidden="true" style="--cloth:#934736" data-topic="Reliability"><svg viewBox="0 0 110 100"><path d="M0 35h24l8 -8 9 15 13 -26 11 31 9 -12h39"/><path d="M0 44h24l8 -8 9 15 13 -26 11 31 9 -12h39"/><path d="M0 53h24l8 -8 9 15 13 -26 11 31 9 -12h39"/><path d="M0 62h24l8 -8 9 15 13 -26 11 31 9 -12h39"/><path d="M0 71h24l8 -8 9 15 13 -26 11 31 9 -12h39"/><path d="M0 80h24l8 -8 9 15 13 -26 11 31 9 -12h39"/><path d="M0 89h24l8 -8 9 15 13 -26 11 31 9 -12h39"/></svg></div>
+<h3>The Site Reliability Workbook</h3>
+<small>Betsy Beyer et al.</small><p>The chapter on alerting explains how to use error budget burn rates to distinguish a brief spike in failures from sustained degradation that warrants paging an engineer.</p><a href="https://sre.google/workbook/table-of-contents/" aria-label="Read online: The Site Reliability Workbook">Read online ↗</a>
+</article>
+<article class="book">
+<div class="cover" aria-hidden="true" style="--cloth:#2d6456" data-topic="Teams"><svg viewBox="0 0 110 100"><circle cx="41" cy="37" r="13"/><circle cx="41" cy="37" r="19"/><circle cx="41" cy="37" r="25"/><circle cx="41" cy="37" r="31"/><circle cx="76" cy="37" r="13"/><circle cx="76" cy="37" r="19"/><circle cx="76" cy="37" r="25"/><circle cx="76" cy="37" r="31"/><circle cx="58" cy="68" r="13"/><circle cx="58" cy="68" r="19"/><circle cx="58" cy="68" r="25"/><circle cx="58" cy="68" r="31"/></svg></div>
+<h3>Team Topologies</h3>
+<small>Matthew Skelton and Manuel Pais</small><p>The concept of cognitive load is particularly useful in platform design. A self-service database should reduce the operational decisions an application team has to make without obscuring its responsibilities.</p><a href="https://teamtopologies.com/book" aria-label="Explore the book: Team Topologies">Explore the book ↗</a>
+</article>
+</div></section>
+<section id="about" class="grid">
+<div class="bio"><h2>Engineering perspective</h2>
+<p>I’m based in North Lakes, Queensland, and hold a Master of Information and Communication Technology from the University of the Sunshine Coast. My background in database administration informs how I design infrastructure.</p>
+<p>In a distributed payment system, a timeout tells us that the caller received no response within the expected interval. The transaction may still have committed.</p>
+<p>If a payment commits but the acknowledgement is lost, an unconditional retry can duplicate the transaction. The design needs a way to reconcile the outcome or make repeated requests safe.</p>
+<p>I apply the same reasoning to automation. Before an agent repeats a failed operation, it should establish what changed, what remains uncertain and whether it has enough evidence to proceed.</p>
+<div class="resources"><a href="https://github.com/anishkarki">GitHub ↗</a><a href="https://www.linkedin.com/in/anish-karki-dba/">LinkedIn ↗</a></div></div>
+<figure class="puzzle" aria-labelledby="portrait-title">
+<figcaption id="portrait-title">Portrait · Logic challenge</figcaption>
+<div class="safe"><img hidden loading="lazy" src="assets/profilephoto.jpg" alt="Anish Karki">
+<div class="door" aria-hidden="true"><div class="wheel"></div></div></div>
+<div id="riddle">
+<p id="rules"><strong>1. Solve the lock.</strong> Find three distinct digits in positions A, B and C, from left to right. Each clue is exact. Zero can come first.</p>
+<ul class="clues"></ul>
+<details><summary>Show a deduction</summary><p id="deduction"></p></details>
+<p id="sequence-rule"><strong>2. Read the signal.</strong> Play the sequence, then enter the digits in the order their letters light up. You can replay it.</p>
+<div class="signal-panel">
+<div class="lamps" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+<button type="button" id="play-order">▷ Play sequence</button>
+<p id="signal-status" role="status" aria-atomic="true">Ready</p>
+</div>
+<form novalidate><input aria-label="Combination in signal order" aria-describedby="rules sequence-rule progress" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="•••"><button class="button solid">Unlock</button></form>
+<button class="new-code" type="button">New puzzle ↻</button>
+</div>
+<p id="progress" role="status"></p>
+<button type="button" class="button" id="lock" hidden>Lock again</button>
+</figure>
+</section></div>
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p>I’m interested in exchanging notes on database architecture, cloud infrastructure, Linux performance and the use of AI agents in production engineering.</p>
+<div class="actions"><a class="button solid" href="mailto:anish.karki1.618@outlook.com">Email me ↗</a><button type="button" class="button" id="copy-address">Copy email</button></div>
+<p id="copy-status" role="status"></p>
+</div></section>
+</main>
+<footer class="wrap flex"><a href="mailto:anish.karki1.618@outlook.com">anish.karki1.618@outlook.com</a>
+<div class="resources"><a href="tel:+61451165843">+61 451 165 843</a><a href="https://github.com/anishkarki">GitHub ↗</a><a href="https://www.linkedin.com/in/anish-karki-dba/">LinkedIn ↗</a></div></footer>
+<script>
+document.querySelector('#copy-address').onclick=async()=>{
+  const address=document.querySelector('#contact a').href.slice(7);
+  const status=document.querySelector('#copy-status');
+  try{await navigator.clipboard.writeText(address);status.textContent='Copied '+address}
+  catch{status.textContent=address;getSelection().selectAllChildren(status)}
+};
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+if ('IntersectionObserver' in window && !motion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('waiting');
+      observer.unobserve(entry.target);
+    }
+  }, {rootMargin:'64px'});
+  document.querySelectorAll('section').forEach(section => {
+    if (section.getBoundingClientRect().top > innerHeight) {
+      section.classList.add('waiting');
+      observer.observe(section);
+    }
+  });
+}
+// A city made of code. World units: 960 × 640. Time is in seconds.
+const room=document.querySelector('.room'),pause=document.querySelector('#pause');
+const canvas=room.querySelector('canvas'), screen=canvas.getContext('2d',{alpha:false});
+const W=960,H=640,S=canvas.width/W;
+const {PI,sin,cos,sqrt,abs,pow}=Math,TAU=PI*2;
+const mix=(a,b,k)=>a+(b-a)*k;
+function phase(t,start,end){
+  const u=Math.min(1,Math.max(0,(t-start)/(end-start)));
+  return u*u*(3-2*u);
+}
+function layer(){
+  const buffer=document.createElement('canvas');
+  buffer.width=canvas.width;buffer.height=canvas.height;
+  const context=buffer.getContext('2d');
+  context.scale(S,S);
+  return context;
+}
+screen.scale(S,S);
+let pen=screen;
+const architecture=layer(),garden=layer(),sky=layer();
+const reflection=document.createElement('canvas');
+reflection.width=480;reflection.height=204;
+const mirror=reflection.getContext('2d');
+const hash=n=>{const k=sin(n*45.123+3.73)*41568.72;return k-Math.floor(k)};
+function rect(x,y,w,h,color){pen.fillStyle=color;pen.fillRect(x,y,w,h)}
+function dot(x,y,w,h,color){
+  pen.fillStyle=color;pen.beginPath();pen.ellipse(x,y,w,h,0,0,TAU);pen.fill();
+}
+function path(d,fill,stroke,width=1){
+  const shape=new Path2D(d);
+  if(fill){pen.fillStyle=fill;pen.fill(shape)}
+  if(stroke){pen.strokeStyle=stroke;pen.lineWidth=width;pen.stroke(shape)}
+}
+function line(x,y,u,v,color,width=1){
+  pen.strokeStyle=color;pen.lineWidth=width;
+  pen.beginPath();pen.moveTo(x,y);pen.lineTo(u,v);pen.stroke();
+}
+function gradient(x,y,u,v,...colors){
+  const g=pen.createLinearGradient(x,y,u,v);
+  colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g;
+}
+function glow(x,y,r,color){
+  const g=pen.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  rect(x-r,y-r,r*2,r*2,g);
+}
+function over(a,draw){
+  if(a<=0)return;
+  pen.save();pen.globalAlpha*=a;draw();pen.restore();
+}
+function stamp(ctx){pen.drawImage(ctx.canvas,0,0,W,H)}
+const blocks=[
+ // x, roof, width, base, lean, terrace spacing
+ [17,211,72,386,-16,5],[113,168,57,377,17,6],[236,222,55,385,-18,4],
+ [318,165,41,372,14,8],[391,246,54,370,-12,5],[677,242,42,378,-16,5],
+ [762,151,55,383,6,5],[910,197,65,374,22,5],
+ [287,106,71,397,24,6],[64,94,88,405,23,4],[176,198,81,408,20,3],
+ [721,199,83,401,19,4],[860,62,87,409,-29,7],[966,160,86,415,-22,3]
+];
+const mills=[[432,248,41],[615,232,49],[567,266,32]];
+const track=x=>373-44*cos((x-260)/210)-x*.025;
+const landmarks=[...blocks.map(([x,y,w,b,l])=>[x+l,y]),...mills,[501,178]];
+for(let k=0;k<12;k++)landmarks.push([k*88,track(k*88)]);
+// A softly rotating three-dimensional neural lattice. Its hubs become city landmarks.
+const cells=Array.from({length:138},(_,i)=>{
+  const theta=i*2.39996,r=sqrt((i+.4)/138),x=cos(theta)*r,y=sin(theta)*r;
+  const dest=landmarks[i]||[hash(i)*1000-20,340+hash(i+82)*145];
+  return {x:x*424,y:y*259*(.82+.2*abs(x)),z:(hash(i*4)-.5)*270,
+    x1:dest[0],y1:dest[1],size:i<30?3.8+hash(i)*3:1+hash(i)*2.3};
+});
+const edges=cells.flatMap((a,i)=>cells.slice(i+1).filter(b=>
+  Math.hypot(a.x-b.x,a.y-b.y,(a.z-b.z)*.35)<114).map(b=>[a,b]));
+function neural(t){
+  const align=phase(t,2.1,6.4),pulse=phase(t,.3,2.9);
+  if(t>7.4)return;
+  const angle=(t-1)*.16;
+  over(1-phase(t,4.1,7.4),()=>{
+    pen.globalCompositeOperation='lighter';
+    for(const [i,n] of cells.entries()){
+      const depth=840/(935+n.z*cos(angle)-n.x*sin(angle));
+      const u=480+(n.x*cos(angle)+n.z*sin(angle))*depth;
+      const v=305+(n.y+sin(t+i)*6)*depth;
+      const lock=phase(align,hash(i)*.23,.75+hash(i)*.25);
+      n.u=mix(u,n.x1,lock);n.v=mix(v,n.y1,lock);n.r=n.size*depth;
+      n.energy=pow(Math.max(0,cos(4.1*t-Math.hypot(n.x,n.y)*.024)),6);
+    }
+    for(const [i,[a,b]] of edges.entries()){
+      const d=Math.hypot(a.u-b.u,a.v-b.v);
+      if(d>325)continue;
+      const power=1-phase(d,120,325);
+      line(a.u,a.v,b.u,b.v,'rgba(95,211,220,'+power*(.18+.25*a.energy)+')',1.2);
+      if(i%3===0){
+        const f=(t*.66+i*.37)%1;
+        const x=mix(a.u,b.u,f),y=mix(a.v,b.v,f);
+        line(x,y,mix(a.u,b.u,Math.max(0,f-.11)),mix(a.v,b.v,Math.max(0,f-.11)),'#a6ffe68a',1.8);
+        dot(x,y,1.7,1.7,'#fff2c2');
+      }
+    }
+    cells.forEach(({u,v,r,energy},i)=>{
+      glow(u,v,6*r,i%5?'#40d6ea54':'#ffab4766');
+      dot(u,v,r*(.78+energy*.5),r*(.78+energy*.5),i%5?'#91e1de':'#ffc478');
+    });
+    const core=cells[17];
+    glow(core.u,core.v,44+70*pulse,'#ffd98282');
+    dot(core.u,core.v,4+9*pulse,4+9*pulse,'#ffe6aa');
+  });
+}
+function horizon(){
+  pen=sky;
+  rect(0,0,W,H,gradient(0,0,0,390,'#579fbb','#a8d5d5','#ffe8b5','#ffbf82'));
+  glow(501,178,270,'#ffe2a5ed');
+  for(let i=0;i<36;i++){
+    const x=hash(i)*980,y=hash(i+27)*210;
+    dot(x,y,18+hash(i+12)*88,.7+hash(i)*2.5,'#fffbe865');
+    dot(x+16,y+4,16+hash(i)*41,1,'#fffbe84a');
+  }
+  for(let k=0;k<4;k++){
+    pen.beginPath();pen.moveTo(0,432);
+    for(let x=0;x<=960;x+=3){
+      const y=250+k*28+sin(x/87+2*k)*27+sin(x/31+k*2)*10+sin(x/11)*3+hash(x)*4;
+      pen.lineTo(x,y);
+    }
+    pen.lineTo(960,432);pen.fillStyle=['#babfad','#94b8ae','#7ba8a3','#5f9695'][k];pen.fill();
+  }
+  for(let i=0;i<95;i++){
+    const x=i*10.5,h=13+hash(40+i)*48,y=363-h;
+    rect(x,y,11,75,hash(i)>.6?'#aac1ab':'#8eafaa');
+    rect(x+1,y,3,75,'#faf1ce88');
+    if(i%4===1)line(x+3,y,x+3,y-10,'#7b9992');
+  }
+  pen=screen;
+}
+horizon();
+function canopy(x,y,r,seed,near=false){
+  const shades=near?['#113f41','#186053','#328061','#69a35b','#acbf62']:['#276451','#3f805c','#6c9f59','#9cbc60','#d2d875'];
+  line(x,y,x+r*.08,y-r*1.85,'#355949',Math.max(1,r*.19));
+  for(let i=0;i<7;i++){
+    const ang=i*2.4,dx=cos(ang)*r*.64,dy=-r*(1.65+sin(ang)*.5);
+    const s=r*(.5+.28*hash(seed+i));
+    dot(x+dx,y+dy,s,s*.86,shades[i%2]);
+    dot(x+dx+s*.11,y+dy-s*.24,s*.88,s*.68,shades[2+i%2]);
+    if(i%2)dot(x+dx+s*.28,y+dy-s*.54,s*.54,s*.35,shades[4]);
+  }
+}
+function spire([x,y,w,base,lean,spacing],green){
+  const high=base-y,level=10;
+  const right=x<501?1:-1;
+  const glass=gradient(x-w*.50+lean*.65,0,x+w*.50+lean*.65,0,...(right>0?
+    ['#164956','#3b8191','#78b7bd','#f8eac6']:['#fff2c8','#94c6c2','#468394','#21576a']));
+  for(let h=0;h<high;h+=level){
+    const f=h/(base-y),i=h/level;
+    const center=x+lean*f*f+4*sin(5*f);
+    const radius=w*(.48-.15*f+.075*sin(6*f+x));
+    const a=center-radius,b=center+radius,v=base-h;
+    const terrace=i%spacing===0,lip=terrace?9:2;
+    rect(a,v-level-1,radius*2,level+2,glass);
+    for(let col=a+3;col<b;col+=6){
+      rect(col,v-level,1,level,'#ffffff55');
+      if(hash(i+col)>.83)rect(col+1,v-8,3,6,'#fff4d89a');
+    }
+    path('M'+(a-lip)+' '+v+'q'+(radius+lip)+' 6 '+2*(radius+lip)+' 0',null,terrace?'#faf4d8':'#dfede38c',terrace?4:1.3);
+    if(terrace){
+      over(green,()=>{
+        for(let k=0;k<8;k++)dot(mix(a-lip+4,b+lip-4,k/7),v-2,5,2+hash(k+x+i)*4,k%2?'#508859':'#87ae55');
+        canopy(a+6,v-2,4,x+i);
+        canopy(b-5,v-1,3.5,x-i);
+      });
+    }
+    if(h+level>=high){
+      dot(center,v-level,radius+4,5,'#fff9dd');
+      over(green,()=>{
+        rect(center-radius*.75,v-level,radius*1.5,4,"#42716c");
+        dot(center,v-level-1,radius,4,'#78a45a');
+        for(let j=-1;j<=1;j++)canopy(center+j*radius*.62,v-level,4+hash(x+j)*4,j+x);
+      });
+    }
+  }
+}
+// Bake both seasons from the same geometry, then composite each growing tower.
+const buildings=blocks.map(b=>{
+  const x=b[0]-84,y=b[1]-46,h=b[3]-y;
+  const surfaces=[0,1].map(season=>{
+    const surface=document.createElement('canvas');
+    surface.width=168*S;surface.height=Math.ceil(h*S);
+    pen=surface.getContext('2d');pen.scale(S,S);pen.translate(-x,-y);
+    spire(b,season);
+    return surface;
+  });
+  return {x,y,h,surfaces};
+});
+pen=screen;
+let built=false;
+function skyline(t){
+  if(built && t>=11){stamp(architecture);return}
+  const green=phase(t,7,10.8);
+  pen=architecture;pen.clearRect(0,0,W,H);
+  blocks.forEach((b,i)=>{
+    const rise=phase(t,4.1+hash(i)*1.5,7.4+hash(i*5)*1.3);
+    // Each floor rises out of the riverbank with the rest of its tower.
+    if(!rise)return;
+    pen.save();pen.beginPath();pen.rect(0,0,W,b[3]);pen.clip();
+    pen.translate(0,(1-rise)*(b[3]-b[1]+15));
+    const {x,y,h,surfaces}=buildings[i];
+    if(green<1)pen.drawImage(surfaces[0],x,y,168,h);
+    over(green,()=>pen.drawImage(surfaces[1],x,y,168,h));
+    pen.restore();
+  });
+  rect(0,382,960,26,'#5b9284');
+  if(green>0)for(let i=0;i<102;i++)canopy(10*i,395,green*(4+hash(i)*12)+.1,i);
+  path('M0 406Q320 374 514 387T960 379V419H0Z','#558576');
+  path('M0 407Q320 375 514 388T960 380',null,'#ffe4b4',5);
+  pen=screen;built=t>=11;
+  stamp(architecture);
+}
+function bridge(t,build){
+  pen.save();pen.beginPath();pen.rect(0,0,960*build,430);pen.clip();
+  for(let x=40;x<960;x+=132){
+    const y=track(x);
+    path('M'+(x-7)+' 409V'+(y+36)+'l-22-33h58l-22 33V409Z','#f7e6bf');
+    line(x+5,y+33,x+5,409,'#77938d',5);
+  }
+  pen.beginPath();
+  for(let x=0;x<=960;x+=3)pen.lineTo(x,track(x));
+  for(const [width,color] of [[15,'#285865'],[10,'#f9edcb'],[2,'#b4bbab']]){
+    pen.lineWidth=width;pen.strokeStyle=color;pen.stroke();
+  }
+  const head=((t-5)*69+180)%1540-105;
+  for(let i=4;i>=0;i--){
+    const x=head-i*79;
+    pen.save();pen.translate(x,track(x)-22);pen.rotate(Math.atan(44/210*sin((x-260)/210)-.025));
+    pen.beginPath();pen.roundRect(-40,-14,80,28,i===0?[4,26,4,4]:i===4?[26,4,4,4]:4);
+    pen.fillStyle=gradient(0,-14,0,14,'#fffef2','#ecebde','#9eb1aa');pen.fill();
+    pen.clip();rect(-40,-9,80,12,'#183d51');
+    for(let j=-34;j<36;j+=13){
+      rect(j,-8,9,10,'#386676');rect(j+1,-7,8,2,'#a1d1d2');
 
-<body>
-  <!-- Scroll Progress Indicator -->
-  <div class="scroll-indicator">
-    <div class="scroll-progress"></div>
-  </div>
+    }
+    rect(-40,6,80,3,'#d47945');
+    if(!i){
+      path('M14 -10Q32 -10 38 3H23Z','#173444');
+      glow(36,5,10,'#fff2a3');
+    }
+    pen.restore();
+  }
+  pen.restore();
+}
+function turbines(t){
+  for(const [x,y,r] of mills){
+    path('M'+(x-3)+' 362L'+x+' '+y+'L'+(x+3)+' 362Z','#fffbe2');
+    pen.save();pen.translate(x,y);pen.rotate(.48*t+x);
+    for(let i=0;i<3;i++){pen.rotate(TAU/3);path('M0 0Q-8 -16 0 -'+r+'L3 -13Z','#fffef0','#82a29d',.6)}
+    dot(0,0,4,4,'#497278');pen.restore();
+  }
+}
+function river(t){
+  rect(0,408,W,232,gradient(0,408,0,640,'#bbd7c5','#58abaf','#287d95'));
+  // Mirror the current skyline into narrow, independently moving bands.
+  mirror.drawImage(canvas,0,0,canvas.width,408*S,0,0,480,204);
+  over(.29,()=>{
+    for(let y=0;y<232;y+=5){
+      const dx=(sin(y*.84+t*1.7)+sin(.22*y+t*2.1))*(2+y*.04);
+      pen.drawImage(reflection,0,199-y*.76,480,4,dx-9,408+y,978,5.1);
+    }
+  });
+  for(let i=0;i<150;i++){
+    const y=hash(i)*216,x=500+(hash(i+30)-.5)*(75+.64*y)+10*sin(t+i);
+    rect(x,410+y,2+hash(i+2)*28,.8+hash(i),i%3?'#fff3ba91':'#f8fff58c');
+  }
+  const x=555+89*sin(t*.103);
+  pen.save();pen.translate(x,510+1.3*sin(t*2));pen.rotate(.026*sin(t*2));
+  dot(0,6,35,2,'#e7fffa80');path('M-23 0L2 -55V0Z','#fffbe1');path('M6 -48L20 0H6Z','#dd7846');
+  line(4,-58,4,5,'#325863',2);path('M-29 1H29L19 9H-20Z','#214959');pen.restore();
+}
+function landscape(){
+  pen=garden;
+  path('M0 413Q150 401 390 426C470 451 197 462 283 498C420 546 318 571 442 640H0Z','#8fbd69');
+  path('M960 413Q855 405 697 446C648 469 841 478 757 525Q658 564 627 640H960Z','#77ad63');
+  path('M-10 632Q130 496 318 443L375 426M965 517Q829 549 713 655',null,'#e9ce9e',40);
+  path('M-10 622Q130 486 318 438L375 421M965 508Q829 540 713 646',null,'#fff2c8',8);
+  path('M0 414Q150 405 388 427L386 437Q151 416 0 428Z','#cdbf92');
+  dot(370,431,28,11,'#efd9a7');
+  for(let i=0;i<7;i++)canopy(250+i*19,421+i*.55,4+hash(i)*4,i);
+  for(let i=0;i<240;i++){
+    const x=hash(i)*960,y=432+hash(i+5)*208;
+    if((x<247&&abs(y-(610-.86*x))>48)||(x>810&&abs(y-(1120-.64*x))>42))
+      dot(x,y,2.5,1.6,i%3?'#d8e78c':'#ffe4a5');
+  }
+  for(const [x,y,r] of [[12,529,49],[82,493,26],[149,465,19],[209,447,11],[853,477,22],[920,479,35],[795,464,16],[959,488,45]])canopy(x,y,r,x,true);
+  pen=screen;
+}
+landscape();
+function life(t){
+  {
+    const u=.46+.29*sin((t-15)*.105),x=-10+280*u+48*u*u,y=632-272*u+83*u*u;
+    const stride=sin(u*150)*6,scale=1.25-.94*u;
+    pen.save();pen.translate(x,y);pen.scale(scale,scale);
+    dot(-6,1,13,2,'#405c5144');
+    for(const side of [-1,1]){
+      line(0,-17,side*stride,0,'#254354',4);
+      line(side*3,-29,side*(4-stride*.43),-16,'#97634a',3);
+    }
+    path('M-5 -31Q0 -34 5 -31L6 -15H-6Z','#bd5036');
+    dot(0,-36,4.5,5.4,'#b47a58');dot(-1,-39,4.9,3.7,'#303d3a');pen.restore();
+  }
+  for(let i=0;i<9;i++){
+    const x=(480+t*15+i*22)%1180-110,y=97+14*sin(i*2)+9*sin(.72*t+i),flap=5*sin(4*t+i);
+    path('M'+x+' '+y+'q5 '+flap+' 10 3q5 '+(flap-3)+' 10 -3',null,'#335e64',1.9);
+  }
+  for(let i=0;i<41;i++){
+    const x=i*25,y=657-39*cos(i*.11);
+    if(x<365||x>805)dot(x,y,34,22,i%2?'#235d49':'#377955');
+  }
+}
+function paint(t){
+  const dawn=phase(t,2.4,7.7),grid=phase(t,2.6,4.8)*(1-phase(t,6,8)),green=phase(t,7.1,10.7);
+  rect(0,0,W,H,gradient(0,0,0,H,'#081f32','#164854','#0d293c'));
+  if(dawn<1){
+    glow(480,285,350,'#25737990');
+    for(let i=0;i<220;i++)dot(hash(i)*960,hash(i+24)*640,.9,.9,'#baf3ec70');
+  }
+  over(dawn,()=>stamp(sky));
+  over(grid,()=>{
+    for(let i=-14;i<=14;i++)line(500+i*7,314,500+i*89,643,'#e4fffbb0',1.2);
+    for(let i=0;i<16;i++)line(0,314+i*i*1.5,960,314+i*i*1.5,'#bcf8ea88');
+    for(const [x,y,w,b,l] of blocks){
+      const v=mix(b,y,phase(t,3.4,5.7));
+      path('M'+(x-w*.4)+' '+b+'L'+(x+l-w*.32)+' '+v+'h'+w*.64+'L'+(x+w*.4)+' '+b,null,'#fff1c3',1.6);
+    }
+  });
+  over(phase(t,3.3,6.6),()=>{
+    glow(501,178,126,'#fff8c6');dot(501,178,43,43,'#fffbd9');
+    turbines(t);
+  });
+  over(phase(t,4.4,6.4),()=>skyline(t));
+  bridge(t,phase(t,3.9,6.2));
+  over(phase(t,4.4,6.6),()=>river(t));
+  over(green,()=>stamp(garden));
+  over(phase(t,8.2,11),()=>life(t));
+  neural(t);
+}
 
-  <!-- Particle System -->
-  <div class="particle-system" id="particleSystem"></div>
-
-  <!-- Neural Network Background -->
-  <div class="neural-network" id="neuralNetwork"></div>
-
-  <!-- Enhanced Navbar -->
-  <div id="navbar-placeholder"></div>
-
-  <!-- Hero Section -->
-  <section id="home" class="hero-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-8">
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <p class="hero-greeting">$ whoami</p>
-            <h1 class="hero-title">Anish Karki</h1>
-            <h2 class="hero-subtitle">
-              <span class="typing-effect" id="typingText">Database Engineer | DevOps Engineer | Platform Engineer</span>
-            </h2>
-            <p class="hero-description">
-              Database, DevOps, and Platform Engineer at Kyndryl, architecting enterprise-grade PostgreSQL 17 and MSSQL infrastructure 
-              for mission-critical financial platforms processing 50M+ transactions daily on Azure cloud infrastructure. 
-              I build Patroni HA clusters, automate with Terraform, Ansible & Python/FastAPI, and optimize 
-              with Crunchy Data tooling. Advanced PostgreSQL training with PostgreSQL core developers. 
-              99.995% uptime across high-volume payment systems.
-            </p>
-            <div class="hero-buttons">
-              <a href="#contact" class="quantum-btn">./contact.sh</a>
-              <a href="assets/Anish_Karki_Resume.pdf" download="Anish_Karki_Resume.pdf"
-                class="quantum-btn quantum-btn-outline">wget resume.pdf</a>
-            </div>
-            <div class="social-links">
-              <a href="https://github.com/anishkarki" target="_blank" class="social-link" aria-label="GitHub">
-                <i class="fab fa-github"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/anish-karki-dba/" target="_blank" class="social-link" aria-label="LinkedIn">
-                <i class="fab fa-linkedin"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Scroll Down Indicator -->
-    <div class="scroll-down">
-      <a href="#about" class="scroll-link">
-        <i class="fas fa-chevron-down"></i>
-      </a>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section id="about" class="section">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up">cat /etc/profile.d/about.sh</h2>
-      <div class="row align-items-center">
-        <div class="col-lg-8" data-aos="fade-right">
-          <div class="quantum-card">
-            <p class="lead mb-4">
-              Database Engineer at Kyndryl with 6+ years in SQL Server and deep expertise in PostgreSQL 17. 
-              Currently leading database engineering for enterprise financial platforms processing 50M+ daily 
-              transactions on Azure cloud infrastructure. I architect Patroni HA clusters, build CI/CD pipelines, 
-              and implement full observability stacks using Grafana, OpenSearch, and Prometheus exporters.
-            </p>
-            <p class="mb-4">
-              My philosophy is simple: infrastructure should be immutable, observable, and self-documenting. 
-              Every database I manage is provisioned through Terraform, configured via Ansible, and automated 
-              with Python/FastAPI and Bash scripts. I optimize PostgreSQL performance using Crunchy Data tooling 
-              and ensure mission-critical financial systems achieve 99.995% uptime.
-            </p>
-            <p class="mb-4">
-              Completed intensive advanced PostgreSQL training directly with PostgreSQL core developers, 
-              gaining deep expertise in PostgreSQL 17 internals, performance tuning, and enterprise patterns. 
-              When you've managed 9+ petabytes across financial systems with zero unplanned downtime, 
-              you understand the value of continuous learning and operational excellence.
-            </p>
-
-            <!-- Contact Details -->
-            <div class="contact-details mb-4">
-              <h3 class="mb-3"># connection_pool</h3>
-              <ul class="list-unstyled contact-list">
-                <li class="mb-2">
-                  <i class="bi bi-envelope-fill me-2"></i>
-                  <a href="mailto:anish.karki1.618@outlook.com">anish.karki1.618@outlook.com</a>
-                </li>
-                <li class="mb-2">
-                  <i class="bi bi-telephone-fill me-2"></i>
-                  <a href="tel:+61451165843">+61 451 165 843</a>
-                </li>
-                <li class="mb-2">
-                  <i class="bi bi-geo-alt-fill me-2"></i>
-                  33 Meredith Street, Banyo, Queensland 4014
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4" data-aos="fade-left">
-          <div class="profile-image-container">
-            <img src="assets/profilephoto.jpg" alt="Anish Karki - DevOps DBA" class="profile-image">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Education Section -->
-  <section id="education" class="section bg-light">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up">git log --oneline education/</h2>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="quantum-timeline" data-aos="fade-up" data-aos-delay="100">
-            <div class="timeline-item">
-              <div class="quantum-card">
-                <div class="timeline-header">
-                  <h3>Master of Information & Communication Technology</h3>
-                  <span class="timeline-badge">2023 → Jun 2025</span>
-                </div>
-                <h4 class="timeline-institution">University of Sunshine Coast, QLD, Australia</h4>
-                <p class="timeline-description">Specializing in Data Analytics, Database Systems & Machine Learning</p>
-                <div class="timeline-details">
-                  <h5>key_projects:</h5>
-                  <ul>
-                    <li>House Price Prediction using Regression Models</li>
-                    <li>Coffee Sales Analytics with Power BI & Excel</li>
-                    <li>Greyhound UK Race Data Pipeline & Database Design</li>
-                  </ul>
-                  <h5>research:</h5>
-                  <ul>
-                    <li>"Explainable AI for Medical Diagnosis: A Systematic Analysis"</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="quantum-card">
-                <div class="timeline-header">
-                  <h3>Bachelor of Science in Computer Science</h3>
-                  <span class="timeline-badge">2016 → Sep 2018</span>
-                </div>
-                <h4 class="timeline-institution">Kathmandu University, Nepal</h4>
-                <p class="timeline-description">DBMS, Machine Learning, AI, Software Engineering, Data Structures, Networks</p>
-                <div class="timeline-details">
-                  <h5>key_projects:</h5>
-                  <ul>
-                    <li>Facial Recognition System (Python, OpenCV, TensorFlow)</li>
-                    <li>Music Management Application (Django)</li>
-                    <li>Library Management System (C++)</li>
-                    <li>Flappy Bird Neural Network + Genetic Algorithm (Python, Pygame)</li>
-                    <li>Stock Trading Prediction with Deep Neural Networks</li>
-                  </ul>
-                  <h5>internship:</h5>
-                  <p>Automation Engineering @ Cotiviti — Built automated disaster recovery system for Vertica databases</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Experience Section -->
-  <section id="experience" class="section bg-dark text-light">
-    <div class="container">
-      <h2 class="section-title text-center mb-5" data-aos="fade-up">
-        <i class="fas fa-terminal me-3"></i>systemctl status career.service
-      </h2>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="quantum-timeline" data-aos="fade-up" data-aos-delay="200">
-            
-            <!-- Database Engineer @ Kyndryl -->
-            <div class="timeline-item">
-              <div class="quantum-card">
-                <div class="timeline-header d-flex justify-content-between align-items-start mb-3">
-                  <div>
-                    <h3 class="mb-0">Database Engineer</h3>
-                    <h5 class="mb-1">Kyndryl, Melbourne (Remote)</h5>
-                  </div>
-                  <span class="timeline-badge">Oct 2024 → Present</span>
-                </div>
-                <p class="mb-2"><em>Client: Major Australian Bank</em></p>
-                <ul class="timeline-list ps-3 mb-0">
-                  <li>Deliver database and platform engineering for financial systems processing 50M+ transactions daily on Azure cloud infrastructure.</li>
-                  <li>Build a self-service database platform to standardize provisioning, reduce delivery friction, and improve operational consistency.</li>
-                  <li>Architect and operate PostgreSQL 17 Patroni HA clusters with automated failover under 30 seconds, delivering 99.995% uptime through multi-node, multi-sync, high-availability design.</li>
-                  <li>Use Terraform Enterprise, Ansible, Jenkins, Git-based CI/CD, and Python/Bash/SQL automation to deliver secure, repeatable, and compliant platform operations.</li>
-                  <li>Implement end-to-end observability using Grafana dashboards, Mimir-backed metrics, and OpenSearch log pipelines with actionable alerting.</li>
-                  <li>Administer operational PostgreSQL and MSSQL databases that support real-time payment processing workloads.</li>
-                  <li>Improve platform reliability and performance through pg_stat_statements-driven tuning, proactive optimization, and capacity planning.</li>
-                  <li>Own ServiceNow ITSM workflows across incidents, problems, requests, and production changes, ensuring audit-ready records.</li>
-                  <li>Lead release and change management with risk assessments, implementation plans, CAB-aligned approvals, and rollback procedures.</li>
-                  <li>Work in Agile delivery cycles using Rally for backlog grooming, sprint planning, execution tracking, and cross-team alignment.</li>
-                  <li>Participate in on-call support, lead major incident triage, and drive post-incident corrective actions to prevent recurrence.</li>
-                  <li>Produce operational runbooks, handover guides, and stakeholder updates for engineering, support, and management teams.</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Founder & Principal IT Consultant @ Personal Consulting Practice -->
-            <div class="timeline-item">
-              <div class="quantum-card">
-                <div class="timeline-header d-flex justify-content-between align-items-start mb-3">
-                  <div>
-                    <h3 class="mb-0">Founder / Technology Consultant</h3>
-                    <h5 class="mb-1">A&S Technology, Brisbane, QLD</h5>
-                  </div>
-                  <span class="timeline-badge">Sep 2024 → Present</span>
-                </div>
-                <ul class="timeline-list ps-3 mb-0">
-                  <li>Design and provision end-to-end data platforms and database architectures for diverse business clients.</li>
-                  <li>Configure all core IT systems for small businesses, including domain setup, corporate email routing, and secure user onboarding flows.</li>
-                  <li>Deploy timesheet systems, employee activity tracking metrics, and custom business management software to optimize operational efficiency.</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Database Administrator-II @ Cotiviti -->
-            <div class="timeline-item">
-              <div class="quantum-card">
-                <div class="timeline-header d-flex justify-content-between align-items-start mb-3">
-                  <div>
-                    <h3 class="mb-0">Senior Database Administrator</h3>
-                    <h5 class="mb-1">Cotiviti Technology</h5>
-                  </div>
-                  <span class="timeline-badge">Jun 2020 → Jun 2023</span>
-                </div>
-                <ul class="timeline-list ps-3 mb-0">
-                  <li>Managed enterprise SQL Server environment (9PB+) including AlwaysOn Availability Groups, Transaction Log shipping, and cluster HA configurations, alongside PostgreSQL analytics platforms.</li>
-                  <li>Built custom monitoring dashboards using SQL Server Extended Events, DMVs, and custom scripts feeding Prometheus/Grafana, alerting on blocking, deadlocks, and index fragmentation.</li>
-                  <li>Optimized 1000+ complex T-SQL queries and procedures using SQL Server execution plans, index tuning (Columnstore, B-Tree), and partitioning, improving analytical workload performance by 70%.</li>
-                  <li>Ensured zero security incidents across 3 years by implementing Transparent Data Encryption (TDE), strict role-based access control (RBAC), and SQL Server auditing, while securing minor PostgreSQL databases.</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Associate Database Administrator @ Cotiviti -->
-            <div class="timeline-item">
-              <div class="quantum-card">
-                <div class="timeline-header d-flex justify-content-between align-items-start mb-3">
-                  <div>
-                    <h3 class="mb-0">Database Administrator</h3>
-                    <h5 class="mb-1">Cotiviti Technology</h5>
-                  </div>
-                  <span class="timeline-badge">Jun 2018 → Jun 2020</span>
-                </div>
-                <ul class="timeline-list ps-3 mb-0">
-                  <li>Automated routine SQL Server maintenance plans (Index rebuilds, stats updates, DBCC CHECKDB) using SQL Server Agent, PowerShell, and T-SQL.</li>
-                  <li>Configured SQL Server Transactional Replication and Database Mirroring to decouple OLTP transactions from reporting databases.</li>
-                  <li>Assisted in 50+ TB SQL Server and PostgreSQL database migrations, validating data checksums, row counts, and schema mappings.</li>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <section id="skills" class="section bg-dark text-light">
-    <div class="container">
-      <h2 class="section-title text-center mb-5" data-aos="fade-up">
-        <i class="fas fa-database me-3"></i>apt list --installed | grep -E "skills|tools"
-      </h2>
-      <div class="row g-4">
-
-        <!-- COLUMN 1: Database Platforms -->
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-          <div class="quantum-card h-100">
-            <h3 class="skill-category-title d-flex align-items-center">
-              <i class="fas fa-database me-3"></i>database_platforms
-            </h3>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>PostgreSQL 17 (Advanced Training)</span>
-                <span class="fw-bold">98%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="98%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>MSSQL (6+ yrs: Operational DBs)</span>
-                <span class="fw-bold">94%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="92%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Patroni + etcd HA Clustering</span>
-                <span class="fw-bold">96%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="96%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Replication (Streaming, Logical, AG)</span>
-                <span class="fw-bold">95%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="95%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>PgBouncer / Connection Pooling</span>
-                <span class="fw-bold">94%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="94%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COLUMN 2: Infrastructure as Code -->
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-          <div class="quantum-card h-100">
-            <h3 class="skill-category-title d-flex align-items-center">
-              <i class="fas fa-code me-3"></i>infrastructure_as_code
-            </h3>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Terraform (Microsoft Azure)</span>
-                <span class="fw-bold">95%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="95%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Ansible Playbooks & Roles</span>
-                <span class="fw-bold">94%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="94%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Python / FastAPI Development</span>
-                <span class="fw-bold">93%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="93%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Bash / Shell Scripting</span>
-                <span class="fw-bold">95%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="95%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Crunchy Data Optimization</span>
-                <span class="fw-bold">92%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="90%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COLUMN 3: Observability Stack -->
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-          <div class="quantum-card h-100">
-            <h3 class="skill-category-title d-flex align-items-center">
-              <i class="fas fa-chart-line me-3"></i>observability_stack
-            </h3>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Grafana Dashboards & Alerting</span>
-                <span class="fw-bold">94%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="94%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>OpenSearch / Elasticsearch</span>
-                <span class="fw-bold">88%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="88%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>postgres_exporter / sql_exporter</span>
-                <span class="fw-bold">92%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="92%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>node_exporter / Prometheus</span>
-                <span class="fw-bold">90%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="90%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>pg_stat_statements Analysis</span>
-                <span class="fw-bold">96%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="96%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COLUMN 4: Cloud Platform (Microsoft Azure) -->
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
-          <div class="quantum-card h-100">
-            <h3 class="skill-category-title d-flex align-items-center">
-              <i class="fas fa-cloud me-3"></i>azure_cloud_platform
-            </h3>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Microsoft Azure (VMs, VNets, NSGs)</span>
-                <span class="fw-bold">95%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="95%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Azure DevOps & CI/CD Pipelines</span>
-                <span class="fw-bold">92%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="92%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Azure SQL / Managed PostgreSQL</span>
-                <span class="fw-bold">93%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="93%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>Cloud Platform Architecture</span>
-                <span class="fw-bold">92%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="92%"></div>
-              </div>
-            </div>
-            <div class="skill-quantum">
-              <div class="skill-label d-flex justify-content-between">
-                <span>PCI-DSS / Financial Compliance</span>
-                <span class="fw-bold">94%</span>
-              </div>
-              <div class="skill-bar">
-                <div class="skill-progress" data-width="92%"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="section">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up">ls -la ~/projects/</h2>
-      <div class="projects-grid">
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="100">
-          <div class="project-icon">
-            <i class="fas fa-database"></i>
-          </div>
-          <h3 class="project-title">Centralized Backup System</h3>
-          <p class="project-description">
-            Enterprise-grade solution automating database backups across 200+ databases with 85% reduced verification time.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">SQL</span>
-            <span class="project-tag">Multithreading</span>
-            <span class="project-tag">Scheduling</span>
-          </div>
-          <div class="project-links">
-            <a href="centralized-backup.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="200">
-          <div class="project-icon">
-            <i class="fas fa-brain"></i>
-          </div>
-          <h3 class="project-title">Database Size Predictor</h3>
-          <p class="project-description">
-            LSTM neural network predicting storage requirements across 330+ databases with 80% accuracy.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">LSTM</span>
-            <span class="project-tag">Neural Networks</span>
-            <span class="project-tag">Data Collection</span>
-          </div>
-          <div class="project-links">
-            <a href="databasesize.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="300">
-          <div class="project-icon">
-            <i class="fas fa-exchange-alt"></i>
-          </div>
-          <h3 class="project-title">Oracle → Vertica Pipeline</h3>
-          <p class="project-description">
-            ETL pipeline transferring 2TB+ daily from Oracle to Vertica using PySpark and Apache Kafka.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Oracle</span>
-            <span class="project-tag">Vertica</span>
-            <span class="project-tag">PySpark</span>
-            <span class="project-tag">Kafka</span>
-          </div>
-          <div class="project-links">
-            <a href="datapipeline.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="100">
-          <div class="project-icon">
-            <i class="fas fa-cloud-sun-rain"></i>
-          </div>
-          <h3 class="project-title">Weather Forecasting Pipeline</h3>
-          <p class="project-description">
-            End-to-end streaming pipeline using PySpark and Medallion Architecture with ML forecasting models.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">PySpark</span>
-            <span class="project-tag">Delta Lake</span>
-            <span class="project-tag">TensorFlow</span>
-            <span class="project-tag">MLflow</span>
-          </div>
-          <div class="project-links">
-            <a href="weatheranalytics.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="200">
-          <div class="project-icon">
-            <i class="fas fa-robot"></i>
-          </div>
-          <h3 class="project-title">Migration Validator</h3>
-          <p class="project-description">
-            Python validation framework automating migration verification for 50+ databases — 95% faster validation.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">NLTK</span>
-            <span class="project-tag">SQLAlchemy</span>
-            <span class="project-tag">Oracle</span>
-          </div>
-          <div class="project-links">
-            <a href="datamigrationvalidator.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="400">
-          <div class="project-icon">
-            <i class="fas fa-bolt"></i>
-          </div>
-          <h3 class="project-title">Energy Consumption Predictor</h3>
-          <p class="project-description">
-            XGBoost forecasting with time-series analysis and weather integration for Australian energy markets.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">XGBoost</span>
-            <span class="project-tag">Time-Series</span>
-            <span class="project-tag">Energy</span>
-          </div>
-          <div class="project-links">
-            <a href="energyconsumption.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="300">
-          <div class="project-icon">
-            <i class="fas fa-hospital"></i>
-          </div>
-          <h3 class="project-title">QLD Health Data Assessment</h3>
-          <p class="project-description">
-            DAMA-DMBOK maturity evaluation identifying gaps in storage, master data, and warehousing with AI policy recommendations.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">DAMA-DMBOK</span>
-            <span class="project-tag">Governance</span>
-            <span class="project-tag">AI Policy</span>
-            <span class="project-tag">Gap Analysis</span>
-          </div>
-          <div class="project-links">
-            <a href="DMADMBOK.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="500">
-          <div class="project-icon">
-            <i class="fas fa-coffee"></i>
-          </div>
-          <h3 class="project-title">Coffee Sales Analytics</h3>
-          <p class="project-description">
-            Data preprocessing, cleaning, and visualization dashboard built with Excel and Power BI.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">Excel</span>
-            <span class="project-tag">Python</span>
-            <span class="project-tag">DAX</span>
-            <span class="project-tag">Power BI</span>
-          </div>
-          <div class="project-links">
-            <a href="coffeesales.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="600">
-          <div class="project-icon">
-            <i class="fas fa-shield-alt"></i>
-          </div>
-          <h3 class="project-title">Healthcare Fraud Detection</h3>
-          <p class="project-description">
-            ML pipeline using ensemble learning and anomaly detection — 94% accuracy on DE-SynPUF dataset.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">XGBoost</span>
-            <span class="project-tag">SHAP</span>
-            <span class="project-tag">Ensemble</span>
-          </div>
-          <div class="project-links">
-            <a href="healthcare-fraud.html" class="project-link">./view_details.sh</a>
-          </div>
-        </div>
-
-        <div class="project-card" data-aos="flip-left" data-aos-delay="600">
-          <div class="project-icon">
-            <i class="fas fa-chart-bar"></i>
-          </div>
-          <h3 class="project-title">Greyhound Race Scraper</h3>
-          <p class="project-description">
-            Web scraper and high-performance database for greyhound race results and betting analytics.
-          </p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">Scraping</span>
-            <span class="project-tag">Database</span>
-            <span class="project-tag">Analytics</span>
-          </div>
-          <div class="project-links">
-            <span class="project-badge">UniSC Project</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Certifications Section -->
-  <section id="certifications" class="section bg-light">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up">gpg --list-keys certifications/</h2>
-      <div class="row g-4">
-
-        <!-- DP-300 -->
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
-          <div class="quantum-card text-center">
-            <div class="cert-badge">
-              <a href="https://www.credly.com/badges/YOUR-DP300-BADGE-LINK" target="_blank" aria-label="View DP-300 credential">
-                <img src="./assets/azure-ai-fundamentals.png" alt="Azure Database Administrator Associate"
-                  class="cert-image">
-              </a>
-            </div>
-            <h3 class="cert-title">
-              <a href="https://www.credly.com/badges/YOUR-DP300-BADGE-LINK" target="_blank">
-                Microsoft Azure DBA Associate (DP-300)
-              </a>
-            </h3>
-            <p class="cert-year">2025</p>
-            <div class="cert-skills">
-              <span class="cert-skill">Azure SQL</span>
-              <span class="cert-skill">Database Admin</span>
-              <span class="cert-skill">Performance</span>
-            </div>
-            <a href="https://www.credly.com/badges/YOUR-DP300-BADGE-LINK" target="_blank" class="cert-link">verify_credential</a>
-          </div>
-        </div>
-
-        <!-- AZ-104 -->
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="150">
-          <div class="quantum-card text-center">
-            <div class="cert-badge">
-              <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/" target="_blank" aria-label="Azure Administrator Associate credential">
-                <img src="./assets/az-104-associate-badge.svg" alt="Azure Administrator Associate" class="cert-image">
-              </a>
-            </div>
-            <h3 class="cert-title">
-              <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/" target="_blank">
-                Microsoft Azure Administrator Associate (AZ-104)
-              </a>
-            </h3>
-            <p class="cert-year">2026</p>
-            <div class="cert-skills">
-              <span class="cert-skill">Azure Admin</span>
-              <span class="cert-skill">Identity</span>
-              <span class="cert-skill">Networking</span>
-            </div>
-            <a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/" target="_blank" class="cert-link">verify_credential</a>
-          </div>
-        </div>
-
-        <!-- HashiCorp Terraform Associate -->
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="175">
-          <div class="quantum-card text-center">
-            <div class="cert-badge">
-              <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004" target="_blank" aria-label="HashiCorp Terraform Associate credential">
-                <img src="./assets/hashicorp-terraform-associate-badge.svg" alt="HashiCorp Terraform Associate" class="cert-image">
-              </a>
-            </div>
-            <h3 class="cert-title">
-              <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004" target="_blank">
-                HashiCorp Certified: Terraform Associate
-              </a>
-            </h3>
-            <p class="cert-year">2026</p>
-            <div class="cert-skills">
-              <span class="cert-skill">Terraform</span>
-              <span class="cert-skill">IaC</span>
-              <span class="cert-skill">Automation</span>
-            </div>
-            <a href="https://developer.hashicorp.com/terraform/tutorials/certification-004" target="_blank" class="cert-link">verify_credential</a>
-          </div>
-        </div>
-
-        <!-- DP-900 -->
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
-          <div class="quantum-card text-center">
-            <div class="cert-badge">
-              <a href="https://www.credly.com/badges/58621465-0bde-450a-9943-1f18c9a0423b" target="_blank" aria-label="View DP-900 credential">
-                <img src="./assets/azure-data-fundamentals.png" alt="Azure Data Fundamentals" class="cert-image">
-              </a>
-            </div>
-            <h3 class="cert-title">
-              <a href="https://www.credly.com/badges/58621465-0bde-450a-9943-1f18c9a0423b" target="_blank">
-                Azure Data Fundamentals (DP-900)
-              </a>
-            </h3>
-            <p class="cert-year">2024</p>
-            <div class="cert-skills">
-              <span class="cert-skill">Azure</span>
-              <span class="cert-skill">Data Mgmt</span>
-              <span class="cert-skill">Cloud</span>
-            </div>
-            <a href="https://www.credly.com/badges/58621465-0bde-450a-9943-1f18c9a0423b" target="_blank" class="cert-link">verify_credential</a>
-          </div>
-        </div>
-
-        <!-- SC-900 -->
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
-          <div class="quantum-card text-center">
-            <div class="cert-badge">
-              <a href="https://www.credly.com/badges/d3acabf5-3778-464f-8836-1fca7f9ec23e" target="_blank" aria-label="View SC-900 credential">
-                <img src="./assets/security-compliance-security.png" alt="Security Compliance Identity Fundamentals" class="cert-image">
-              </a>
-            </div>
-            <h3 class="cert-title">
-              <a href="https://www.credly.com/badges/d3acabf5-3778-464f-8836-1fca7f9ec23e" target="_blank">
-                Security & Compliance Fundamentals (SC-900)
-              </a>
-            </h3>
-            <p class="cert-year">2023</p>
-            <div class="cert-skills">
-              <span class="cert-skill">Azure AD</span>
-              <span class="cert-skill">Security</span>
-              <span class="cert-skill">Identity</span>
-            </div>
-            <a href="https://www.credly.com/badges/d3acabf5-3778-464f-8836-1fca7f9ec23e" target="_blank" class="cert-link">verify_credential</a>
-          </div>
-        </div>
-
-        <!-- PL-900 -->
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
-          <div class="quantum-card text-center">
-            <div class="cert-badge">
-              <a href="https://www.credly.com/badges/baa07914-10bf-4d39-9ffd-b1c9bb1bdac2" target="_blank" aria-label="View PL-900 credential">
-                <img src="./assets/powerplatform.png" alt="Power Platform Fundamentals" class="cert-image">
-              </a>
-            </div>
-            <h3 class="cert-title">
-              <a href="https://www.credly.com/badges/baa07914-10bf-4d39-9ffd-b1c9bb1bdac2" target="_blank">
-                Power Platform Fundamentals (PL-900)
-              </a>
-            </h3>
-            <p class="cert-year">2024</p>
-            <div class="cert-skills">
-              <span class="cert-skill">Power Apps</span>
-              <span class="cert-skill">Automate</span>
-              <span class="cert-skill">Power BI</span>
-            </div>
-            <a href="https://www.credly.com/badges/baa07914-10bf-4d39-9ffd-b1c9bb1bdac2" target="_blank" class="cert-link">verify_credential</a>
-          </div>
-        </div>
-
-        <!-- Python -->
-        <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="500">
-          <div class="quantum-card text-center">
-            <div class="cert-badge">
-              <a href="https://www.credly.com/badges/f4847346-10b4-46fa-b97e-47433f7d2220" target="_blank" aria-label="View Python credential">
-                <img src="./assets/it-python.png" alt="Python Certification" class="cert-image">
-              </a>
-            </div>
-            <h3 class="cert-title">
-              <a href="https://www.credly.com/badges/f4847346-10b4-46fa-b97e-47433f7d2220" target="_blank">
-                Python Fundamentals (PearsonVue)
-              </a>
-            </h3>
-            <p class="cert-year">2024</p>
-            <div class="cert-skills">
-              <span class="cert-skill">Python</span>
-              <span class="cert-skill">Data</span>
-              <span class="cert-skill">Automation</span>
-            </div>
-            <a href="https://www.credly.com/badges/f4847346-10b4-46fa-b97e-47433f7d2220" target="_blank" class="cert-link">verify_credential</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Contact Section -->
-  <section id="contact" class="section">
-    <div class="container">
-      <h2 class="section-title" data-aos="fade-up">nc -l 8080 # init contact</h2>
-      <div class="row justify-content-center">
-        <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
-          <div class="quantum-card text-center">
-            <p class="contact-intro">
-              Open to opportunities in database administration, cloud infrastructure, and data engineering.
-              Let's connect — I respond to all queries.
-            </p>
-
-            <div class="contact-grid">
-              <a href="mailto:anish.karki1.618@outlook.com" class="contact-item">
-                <div class="contact-icon">
-                  <i class="fas fa-envelope"></i>
-                </div>
-                <div class="contact-info">
-                  <strong>email</strong><br>
-                  anish.karki1.618@outlook.com
-                </div>
-              </a>
-
-              <a href="tel:+61451165843" class="contact-item">
-                <div class="contact-icon">
-                  <i class="fas fa-phone"></i>
-                </div>
-                <div class="contact-info">
-                  <strong>phone</strong><br>
-                  +61 451 165 843
-                </div>
-              </a>
-
-              <a href="https://www.linkedin.com/in/anish-karki-dba/" target="_blank" class="contact-item">
-                <div class="contact-icon">
-                  <i class="fab fa-linkedin"></i>
-                </div>
-                <div class="contact-info">
-                  <strong>linkedin</strong><br>
-                  anish-karki-dba
-                </div>
-              </a>
-
-              <div class="contact-item location-item">
-                <div class="contact-icon">
-                  <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="contact-info">
-                  <strong>location</strong><br>
-                  33 Meredith Street, Banyo, Queensland 4014
-                </div>
-              </div>
-            </div>
-
-            <div class="contact-cta">
-              <a href="mailto:anish.karki1.618@outlook.com" class="quantum-btn">
-                <i class="fas fa-terminal me-2"></i>send_message
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <div id="footer-placeholder"></div>
-
-  <!-- Bootstrap JS Bundle with Popper -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- AOS Animation Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  <!-- Typed.js Library -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-
-  <!-- Custom JavaScript -->
-  <script src="js/script.js"></script>
+let frame,last=0,elapsed=0,paused=false,visible=true;
+document.querySelector('#replay').onclick=()=>{
+  elapsed=0;paused=false;
+  pause.textContent='Ⅱ';
+  pause.setAttribute('aria-label','Pause animation');
+  updateScene();
+};
+function tick(now){
+  if(last && now-last<32){frame=requestAnimationFrame(tick);return}
+  if(last)elapsed+=Math.min(160,now-last)/1000;
+  last=now;
+  paint(elapsed);
+  frame=requestAnimationFrame(tick);
+}
+function updateScene(){
+  cancelAnimationFrame(frame);last=0;
+  if(motion.matches){elapsed=12;paint(elapsed)}
+  else if(visible&&!paused&&!motion.matches&&!document.hidden)frame=requestAnimationFrame(tick);
+}
+pause.onclick=()=>{
+  paused=!paused;
+  pause.textContent=paused?'▶':'Ⅱ';
+  pause.setAttribute('aria-label',paused?'Resume animation':'Pause animation');
+  updateScene();
+};
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;updateScene();
+}).observe(room);
+motion.addEventListener('change',updateScene);
+document.addEventListener('visibilitychange',updateScene);
+updateScene();
+function openDestination(){
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('details')) target.open = true;
+  if (target?.id === 'stack') document.getElementById('skills').open = true;
+}
+addEventListener('hashchange',openDestination);
+openDestination();
+const safe=document.querySelector('.safe');
+const portrait=safe.querySelector('img');
+const riddle=document.querySelector('#riddle');
+const code=riddle.querySelector('input');
+const lock=document.querySelector('#lock');
+const feedback=document.querySelector('#progress');
+// Each template has one solution (012) and needs all five clues.
+// Relabelling digits and permuting columns preserve both properties.
+const patterns=[
+  '648 506 247 034 123','985 173 403 792 104','537 931 470 813 204',
+  '983 827 460 517 261','584 627 294 048 203','379 293 680 913 240',
+  '469 340 851 416 251','938 503 507 614 240','986 297 670 413 621',
+  '583 267 961 432 124','563 243 198 872 126','456 860 390 315 921'
+];
+function shuffled(values){
+  const result=Array.from(values);
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+const playOrder=document.querySelector('#play-order');
+const lamps=[...document.querySelectorAll('.lamps span')];
+const signal=document.querySelector('#signal-status');
+let order,combination,timer,played;
+function stopSignal(){
+  clearTimeout(timer);
+  lamps.forEach(lamp=>lamp.classList.remove('active'));
+}
+function newPuzzle(){
+  stopSignal();
+  const digits=shuffled('0123456789'),columns=shuffled([0,1,2]);
+  const map=row=>columns.map(i=>digits[row[i]]).join('');
+  const rows=shuffled(patterns)[0].split(' ').map(map);
+  const descriptions=['No digit is in the code.','One correct digit, misplaced.','One correct digit, misplaced.',
+    'One correct digit, in position.','Two correct digits, both misplaced.'];
+  const list=riddle.querySelector('.clues');
+  list.replaceChildren();
+  for(const i of shuffled([0,1,2,3,4])){
+    const item=document.createElement('li'),label=document.createElement('b');
+    label.textContent=rows[i];item.append(label,descriptions[i]);list.append(item);
+  }
+  const possible=[...rows[3]].filter(d=>!rows[0].includes(d));
+  document.querySelector('#deduction').textContent='Eliminate '+[...rows[0]].join(', ')+'. In '+rows[3]+', '+
+    (possible.length===1?possible[0]+' must be in position '+ 'ABC'[rows[3].indexOf(possible[0])]+'.':'only one of '+possible.join(', ')+' belongs in the code, and it must occupy the position shown.');
+  order=shuffled(['ACB','BAC','BCA','CAB','CBA'])[0];
+  const initial=map('012');
+  combination=[...order].map(letter=>initial['ABC'.indexOf(letter)]).join('');
+  played=false;code.value='';feedback.textContent='';
+  signal.textContent='Ready';playOrder.textContent='▷ Play sequence';
+  riddle.querySelector('details').open=false;
+}
+playOrder.onclick=()=>{
+  stopSignal();
+  played=false;
+  playOrder.textContent='↻ Replay sequence';
+  let step=0;
+  function advance(){
+    stopSignal();
+    if(step===3 || motion.matches){
+      signal.textContent='Order: '+[...order].join(' → ');
+      played=true;
+      return;
+    }
+    const letter=order[step++];
+    lamps['ABC'.indexOf(letter)].classList.add('active');
+    signal.textContent='Step '+step+' of 3: '+letter;
+    timer=setTimeout(advance,950);
+  }
+  advance();
+};
+riddle.querySelector('.new-code').onclick=()=>{
+  newPuzzle();
+  feedback.textContent='New puzzle ready.';
+  document.querySelector('#rules').scrollIntoView({block:'center'});
+};
+newPuzzle();
+riddle.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  const guess=code.value;
+  if(!played){
+    feedback.textContent='Play the full sequence before entering the combination.';
+    playOrder.focus();return;
+  }
+  const valid=/^[0-9]{3}$/.test(guess)&&new Set(guess).size===3;
+  if(!valid||guess!==combination){
+    feedback.textContent=valid?'Still locked. Check the clues and the signal order.':'Enter three distinct digits.';
+    code.select();return;
+  }
+  portrait.loading="eager";
+  portrait.hidden=false;
+  portrait.getBoundingClientRect();
+  safe.classList.add('open');
+  feedback.textContent='Combination verified. Portrait unlocked.';
+  riddle.hidden=true;
+  lock.hidden=false;
+  lock.focus({preventScroll:true});
+  if(safe.getBoundingClientRect().top<0) safe.scrollIntoView({block:'center',behavior:motion.matches?'instant':'smooth'});
+};
+lock.onclick=()=>{
+  safe.classList.remove('open');
+  portrait.hidden=true;
+  riddle.hidden=false;lock.hidden=true;
+  newPuzzle();
+  playOrder.focus({preventScroll:true});
+};
+</script>
 </body>
-
 </html>

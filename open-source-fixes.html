@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<link rel="icon" href="assets/ak.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug fixes for pandas and Patroni | Anish Karki</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+
+<link rel="stylesheet" href="css/inside.css">
+<meta name="description" content="How do I turn unexpected behaviour into a small patch that a maintainer can verify?">
+<link rel="stylesheet" href="css/paper.css?v=5">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html#home">Anish Karki</a>
+<nav aria-label="Main"><a href="index.html#projects">Work</a><a href="now.html" aria-current="page">Now</a><a href="index.html#experience">Experience</a><a href="library.html">Library</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap inside project-note">
+<a class="back" href="now.html">← What I’m working on</a>
+<small>Open source · Preparing fixes</small><h1>Bug fixes for pandas and Patroni</h1><p class="dek">How do I turn unexpected behaviour into a small patch that a maintainer can verify?</p>
+<a class="project-notes" href="lesson-viewer.html?course=project_lab&amp;file=open-source-fixes.md">Start the lesson →</a>
+<div class="prose"><h2>Two different kinds of correctness</h2><p>In pandas, I’m interested in what happens to values, indexes and data types at the edges of an operation. In Patroni, I’m interested in how cluster state changes over time.</p><h2>Before changing the code</h2><p>I’ll check existing issues and the project’s contribution guide, then narrow the behaviour down to a small example. The detail that matters is the difference between the documented result and what actually happened.</p><h2>What belongs in the pull request</h2><p>I want each fix to include a regression test, the smallest relevant change and instructions for reproducing the failure. These are planned contributions, not merged patches.</p></div>
+<a class="lesson-link" href="lesson-viewer.html?course=project_lab&amp;file=open-source-fixes.md"><small>Hands-on lesson</small>Turn a bug report into a regression test →</a></main>
+<footer class="wrap links"><a href="index.html">Anish Karki ↑</a><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></footer>
+</body></html>

@@ -1,247 +1,111 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Australian Energy Consumption Predictor | Anish Karki</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- AOS Animation Library -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-  
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/projectcss.css">
+<link rel="icon" href="assets/ak.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australian energy demand | Anish Karki</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+
+<link rel="stylesheet" href="css/inside.css">
+
+<link rel="stylesheet" href="css/paper.css?v=5">
 </head>
-
 <body>
-  <!-- Scroll Progress Indicator -->
-  <div class="scroll-indicator">
-    <div class="scroll-progress"></div>
-  </div>
-
-  <!-- Particle System -->
-  <div class="particle-system" id="particleSystem"></div>
-
-  <!-- Neural Network Background -->
-  <div class="neural-network" id="neuralNetwork"></div>
-
-  <!-- Navbar -->
-  <div id="project-navbar-placeholder"></div>
-
-  <!-- Project Hero Section -->
-  <section class="project-hero-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-8">
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <!-- Breadcrumbs -->
-            <nav aria-label="breadcrumb" class="mb-4">
-              <ol class="breadcrumb">
-                <li class="breadcrumb-item">
-                  <a href="index.html" class="breadcrumb-link">
-                    <i class="fas fa-home me-1"></i>Home
-                  </a>
-                </li>
-                <li class="breadcrumb-item">
-                  <a href="index.html#projects" class="breadcrumb-link">Projects</a>
-                </li>
-                <li class="breadcrumb-item active">Australian Energy Consumption Predictor</li>
-              </ol>
-            </nav>
-            
-            <div class="project-header">
-              <div class="project-icon-large">
-                <i class="fas fa-bolt"></i>
-              </div>
-              <div class="project-info">
-                <h1 class="project-title">Australian Energy Consumption Predictor</h1>
-                <p class="project-subtitle">
-                  Advanced machine learning solution using XGBoost for predicting Australian energy consumption patterns with time-series analysis, feature engineering, and real-time forecasting capabilities for grid optimization and demand planning.
-                </p>
-                <div class="project-badges">
-                  <span class="project-badge success">
-                    <i class="fas fa-check-circle me-1"></i>Completed
-                  </span>
-                  <span class="project-badge date">
-                    <i class="fas fa-calendar me-1"></i>2024
-                  </span>
-                  <span class="project-badge company">
-                    <i class="fas fa-graduation-cap me-1"></i>Machine Learning Course
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4" data-aos="fade-left" data-aos-delay="200">
-          <div class="project-stats">
-            <div class="stat-item">
-              <div class="stat-number">94%</div>
-              <div class="stat-label">Model Accuracy</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">HD</div>
-              <div class="stat-label">Grade Achieved</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-number">5</div>
-              <div class="stat-label">States Analyzed</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project Details Section -->
-  <section class="project-details-section">
-    <div class="container">
-      <div class="row">
-        <!-- Main Content -->
-        <div class="col-lg-8">
-          <!-- Project Image -->
-          <div class="project-image-container" data-aos="fade-up">
-            <img src="assets/energy-consumption.webp" alt="Australian Energy Consumption XGBoost Model" class="project-image">
-            <div class="image-overlay">
-              <div class="overlay-content">
-                <i class="fas fa-expand-alt"></i>
-                <span>View Full Image</span>
-              </div>
-            </div>
-          </div>
-          <p class="text-muted text-center mt-2 mb-4">Energy grid visualization and consumption patterns</p>
-
-          <!-- Project Description -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-info-circle me-2"></i>Project Overview
-            </h2>
-            <div class="section-content">
-              <p class="lead">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html#home">Anish Karki</a>
+<nav aria-label="Main"><a href="index.html#projects">Work</a><a href="now.html">Now</a><a href="index.html#experience">Experience</a><a href="library.html">Library</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap inside">
+<a class="back" href="index.html#projects">← Selected work</a>
+<h1>Australian energy demand</h1>
+<p class="dek">I combined weather and time-series features in an XGBoost model to forecast energy consumption.</p>
+<div class="numbers"><div><b>94%</b>Model Accuracy</div><div><b>HD</b>Grade Achieved</div><div><b>5</b>States Analyzed</div></div><div class="reading"><aside class="outline"><small>In this project</small><a href="#part0">Project Overview</a>
+<a href="#part1">Technical Architecture</a>
+<a href="#part2">Key Features</a>
+<a href="#part3">Implementation Details</a>
+<a href="#part4">Project Results &amp; Impact</a>
+</aside><div class="prose"><section id="part0"><h2>Project Overview</h2>
+<div class="section-content">
+<p class="lead">
                 Developed a comprehensive machine learning solution for predicting Australian energy consumption using XGBoost algorithm, incorporating advanced time-series analysis, weather data integration, and seasonal pattern recognition to forecast energy demand across multiple Australian states.
               </p>
-              <p>
+<p>
                 This project addresses critical energy grid optimization challenges by providing accurate short-term and long-term energy consumption forecasts, enabling utilities to optimize resource allocation, reduce costs, and improve grid stability through data-driven demand planning and predictive maintenance strategies.
               </p>
-            </div>
-          </div>
+</div></section>
+<section id="part1"><h2>Technical Architecture</h2>
+<div class="section-content">
+<div class="architecture-diagram">
+<div class="arch-component">
 
-          <!-- Technical Architecture -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-cogs me-2"></i>Technical Architecture
-            </h2>
-            <div class="section-content">
-              <div class="architecture-diagram">
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="100">
-                  <div class="component-icon">
-                    <i class="fas fa-database"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>Data Integration</h4>
-                    <p>Energy consumption & weather data aggregation</p>
-                  </div>
-                </div>
-                <div class="arch-arrow">
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="200">
-                  <div class="component-icon">
-                    <i class="fas fa-clock"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>Time-Series Processing</h4>
-                    <p>Feature engineering & seasonal decomposition</p>
-                  </div>
-                </div>
-                <div class="arch-arrow">
-                  <i class="fas fa-arrow-right"></i>
-                </div>
-                <div class="arch-component" data-aos="zoom-in" data-aos-delay="300">
-                  <div class="component-icon">
-                    <i class="fas fa-tree"></i>
-                  </div>
-                  <div class="component-info">
-                    <h4>XGBoost Model</h4>
-                    <p>Gradient boosting prediction engine</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+<div class="component-info">
+<h3>Data Integration</h3>
+<p>Energy consumption &amp; weather data aggregation</p>
+</div>
+</div>
 
-          <!-- Key Features -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-star me-2"></i>Key Features
-            </h2>
-            <div class="section-content">
-              <div class="features-grid">
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
-                  <div class="feature-icon">
-                    <i class="fas fa-tree"></i>
-                  </div>
-                  <h4>XGBoost Optimization</h4>
-                  <p>Advanced gradient boosting with hyperparameter tuning, early stopping, and cross-validation for optimal performance on time-series energy data.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
-                  <div class="feature-icon">
-                    <i class="fas fa-chart-line"></i>
-                  </div>
-                  <h4>Time-Series Analysis</h4>
-                  <p>Comprehensive temporal feature extraction including lag features, rolling statistics, seasonal decomposition, and trend analysis.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
-                  <div class="feature-icon">
-                    <i class="fas fa-cloud-sun"></i>
-                  </div>
-                  <h4>Weather Integration</h4>
-                  <p>Multi-source weather data integration including temperature, humidity, solar radiation, and wind patterns for enhanced prediction accuracy.</p>
-                </div>
-                <div class="feature-card" data-aos="flip-left" data-aos-delay="400">
-                  <div class="feature-icon">
-                    <i class="fas fa-map-marked-alt"></i>
-                  </div>
-                  <h4>Multi-State Analysis</h4>
-                  <p>Comprehensive analysis across Australian states with region-specific modeling and cross-regional pattern recognition.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+<div class="arch-component">
 
-          <!-- Implementation Details -->
-          <div class="project-section" data-aos="fade-up">
-            <h2 class="section-title">
-              <i class="fas fa-code me-2"></i>Implementation Details
-            </h2>
-            <div class="section-content">
-              <div class="implementation-tabs">
-                <nav class="nav nav-tabs implementation-nav" id="implementationTabs">
-                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#dataProcessing">Data Processing</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#featureEngineering">Feature Engineering</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#xgboostModel">XGBoost Model</button>
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#evaluation">Model Evaluation</button>
-                </nav>
-                <div class="tab-content implementation-content">
-                  <div class="tab-pane active" id="dataProcessing">
-                    <h4>Energy Data Pipeline</h4>
-                    <p>Comprehensive data processing pipeline for Australian energy consumption data:</p>
-                    <ul>
-                      <li>Integration of AEMO (Australian Energy Market Operator) historical consumption data across 5 states</li>
-                      <li>Weather data aggregation from Bureau of Meteorology including temperature, humidity, and solar irradiance</li>
-                      <li>Data quality assessment with outlier detection, missing value imputation, and consistency validation</li>
-                      <li>Temporal alignment and resampling for consistent time-series intervals (30-minute, hourly, daily)</li>
-                      <li>Holiday and event calendar integration for capturing consumption anomalies and special periods</li>
-                    </ul>
-                    <div class="code-preview">
-                      <pre><code class="language-python"># Energy data processing pipeline
+<div class="component-info">
+<h3>Time-Series Processing</h3>
+<p>Feature engineering &amp; seasonal decomposition</p>
+</div>
+</div>
+
+<div class="arch-component">
+
+<div class="component-info">
+<h3>XGBoost Model</h3>
+<p>Gradient boosting prediction engine</p>
+</div>
+</div>
+</div>
+</div></section>
+<section id="part2"><h2>Key Features</h2>
+<div class="section-content">
+<div class="features-grid">
+<div class="feature-card">
+
+<h3>XGBoost Optimization</h3>
+<p>Advanced gradient boosting with hyperparameter tuning, early stopping, and cross-validation for optimal performance on time-series energy data.</p>
+</div>
+<div class="feature-card">
+
+<h3>Time-Series Analysis</h3>
+<p>Comprehensive temporal feature extraction including lag features, rolling statistics, seasonal decomposition, and trend analysis.</p>
+</div>
+<div class="feature-card">
+
+<h3>Weather Integration</h3>
+<p>Multi-source weather data integration including temperature, humidity, solar radiation, and wind patterns for enhanced prediction accuracy.</p>
+</div>
+<div class="feature-card">
+
+<h3>Multi-State Analysis</h3>
+<p>Comprehensive analysis across Australian states with region-specific modeling and cross-regional pattern recognition.</p>
+</div>
+</div>
+</div></section>
+<section id="part3"><h2>Implementation Details</h2>
+<div class="section-content">
+<div class="implementation-tabs">
+
+<div class="tab-content implementation-content">
+<details class="tab-pane active" id="dataProcessing"><summary>Data Processing</summary>
+<h3>Energy Data Pipeline</h3>
+<p>Comprehensive data processing pipeline for Australian energy consumption data:</p>
+<ul>
+<li>Integration of AEMO (Australian Energy Market Operator) historical consumption data across 5 states</li>
+<li>Weather data aggregation from Bureau of Meteorology including temperature, humidity, and solar irradiance</li>
+<li>Data quality assessment with outlier detection, missing value imputation, and consistency validation</li>
+<li>Temporal alignment and resampling for consistent time-series intervals (30-minute, hourly, daily)</li>
+<li>Holiday and event calendar integration for capturing consumption anomalies and special periods</li>
+</ul>
+<div class="code-preview">
+<pre><code class="language-python"># Energy data processing pipeline
 import pandas as pd
 import numpy as np
 from sklearn.preprocessing import StandardScaler
@@ -250,33 +114,33 @@ from sklearn.preprocessing import StandardScaler
 energy_data = pd.read_csv('aemo_consumption_data.csv')
 weather_data = load_weather_data()
 processed_data = merge_and_clean_data(energy_data, weather_data)</code></pre>
-                    </div>
-                  </div>
-                  <div class="tab-pane" id="featureEngineering">
-                    <h4>Advanced Time-Series Features</h4>
-                    <p>Sophisticated feature engineering for energy consumption prediction:</p>
-                    <ul>
-                      <li>Temporal features: hour of day, day of week, month, season, public holidays, and daylight saving transitions</li>
-                      <li>Lag features: consumption values from previous hours, days, and weeks to capture autoregressive patterns</li>
-                      <li>Rolling statistics: moving averages, standard deviations, and percentiles across multiple time windows</li>
-                      <li>Weather-derived features: temperature bins, cooling/heating degree days, weather severity indices</li>
-                      <li>Fourier transform features for capturing cyclical patterns and seasonal harmonics</li>
-                      <li>Economic indicators: electricity prices, industrial activity indices, and population density metrics</li>
-                    </ul>
-                  </div>
-                  <div class="tab-pane" id="xgboostModel">
-                    <h4>XGBoost Implementation</h4>
-                    <p>Optimized XGBoost model architecture for energy consumption forecasting:</p>
-                    <ul>
-                      <li>Hyperparameter optimization using Bayesian optimization with 5-fold cross-validation</li>
-                      <li>Custom objective functions for minimizing MAPE (Mean Absolute Percentage Error) in energy forecasting</li>
-                      <li>Feature importance analysis using SHAP values to identify key consumption drivers</li>
-                      <li>Early stopping mechanisms to prevent overfitting with validation-based monitoring</li>
-                      <li>Multi-output modeling for simultaneous prediction across different time horizons (1-hour, 24-hour, 7-day)</li>
-                      <li>Model ensemble techniques combining multiple XGBoost models with different feature sets</li>
-                    </ul>
-                    <div class="code-preview">
-                      <pre><code class="language-python"># XGBoost model configuration
+</div>
+</details>
+<details class="tab-pane" id="featureEngineering"><summary>Feature Engineering</summary>
+<h3>Advanced Time-Series Features</h3>
+<p>Sophisticated feature engineering for energy consumption prediction:</p>
+<ul>
+<li>Temporal features: hour of day, day of week, month, season, public holidays, and daylight saving transitions</li>
+<li>Lag features: consumption values from previous hours, days, and weeks to capture autoregressive patterns</li>
+<li>Rolling statistics: moving averages, standard deviations, and percentiles across multiple time windows</li>
+<li>Weather-derived features: temperature bins, cooling/heating degree days, weather severity indices</li>
+<li>Fourier transform features for capturing cyclical patterns and seasonal harmonics</li>
+<li>Economic indicators: electricity prices, industrial activity indices, and population density metrics</li>
+</ul>
+</details>
+<details class="tab-pane" id="xgboostModel"><summary>XGBoost Model</summary>
+<h3>XGBoost Implementation</h3>
+<p>Optimized XGBoost model architecture for energy consumption forecasting:</p>
+<ul>
+<li>Hyperparameter optimization using Bayesian optimization with 5-fold cross-validation</li>
+<li>Custom objective functions for minimizing MAPE (Mean Absolute Percentage Error) in energy forecasting</li>
+<li>Feature importance analysis using SHAP values to identify key consumption drivers</li>
+<li>Early stopping mechanisms to prevent overfitting with validation-based monitoring</li>
+<li>Multi-output modeling for simultaneous prediction across different time horizons (1-hour, 24-hour, 7-day)</li>
+<li>Model ensemble techniques combining multiple XGBoost models with different feature sets</li>
+</ul>
+<div class="code-preview">
+<pre><code class="language-python"># XGBoost model configuration
 import xgboost as xgb
 from sklearn.model_selection import TimeSeriesSplit
 
@@ -288,271 +152,59 @@ xgb_model = xgb.XGBRegressor(
     colsample_bytree=0.8,
     early_stopping_rounds=50
 )</code></pre>
-                    </div>
-                  </div>
-                  <div class="tab-pane" id="evaluation">
-                    <h4>Model Evaluation & Validation</h4>
-                    <p>Comprehensive evaluation framework for energy consumption predictions:</p>
-                    <ul>
-                      <li>Time-series cross-validation with walk-forward validation to simulate real-world deployment</li>
-                      <li>Multiple evaluation metrics: RMSE, MAE, MAPE, and directional accuracy for trend prediction</li>
-                      <li>Seasonal performance analysis comparing model accuracy across different weather conditions</li>
-                      <li>Peak demand prediction evaluation with special focus on extreme consumption events</li>
-                      <li>Residual analysis and autocorrelation testing to validate model assumptions</li>
-                      <li>Comparison benchmarks against naive forecasts, ARIMA, and other baseline models</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+</div>
+</details>
+<details class="tab-pane" id="evaluation"><summary>Model Evaluation</summary>
+<h3>Model Evaluation &amp; Validation</h3>
+<p>Comprehensive evaluation framework for energy consumption predictions:</p>
+<ul>
+<li>Time-series cross-validation with walk-forward validation to simulate real-world deployment</li>
+<li>Multiple evaluation metrics: RMSE, MAE, MAPE, and directional accuracy for trend prediction</li>
+<li>Seasonal performance analysis comparing model accuracy across different weather conditions</li>
+<li>Peak demand prediction evaluation with special focus on extreme consumption events</li>
+<li>Residual analysis and autocorrelation testing to validate model assumptions</li>
+<li>Comparison benchmarks against naive forecasts, ARIMA, and other baseline models</li>
+</ul>
+</details>
+</div>
+</div>
+</div></section>
+<section id="part4"><h2>Project Results &amp; Impact</h2>
+<div class="results-grid">
+<div class="result-card">
 
-        <!-- Sidebar -->
-        <div class="col-lg-4">
-          <div class="project-sidebar">
-            <!-- Project Info -->
-            <div class="sidebar-card" data-aos="fade-left">
-              <h3 class="sidebar-title">
-                <i class="fas fa-info-circle me-2"></i>Project Information
-              </h3>
-              <div class="info-list">
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-code"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Technologies</strong>
-                    <span>Python, XGBoost, Pandas, NumPy, Scikit-learn, Matplotlib</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-graduation-cap"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Course</strong>
-                    <span>Machine Learning</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-calendar"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Duration</strong>
-                    <span>1 Semester</span>
-                  </div>
-                </div>
-                <div class="info-item">
-                  <div class="info-icon">
-                    <i class="fas fa-user"></i>
-                  </div>
-                  <div class="info-content">
-                    <strong>Role</strong>
-                    <span>Data Scientist & ML Engineer</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Download Links -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="100">
-              <h3 class="sidebar-title">
-                <i class="fas fa-download me-2"></i>Project Resources
-              </h3>
-              <div class="challenge-list">
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fas fa-file-pdf"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Technical Report</strong>
-                    <p><a href="assets/energy_consumption_report.pdf" download="Energy_Consumption_ML_Report.pdf" class="text-decoration-none">Download comprehensive analysis report</a></p>
-                  </div>
-                </div>
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fab fa-github"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Source Code</strong>
-                    <p><a href="https://github.com/anishkarki" target="_blank" class="text-decoration-none">View complete project on GitHub</a></p>
-                  </div>
-                </div>
-                <div class="challenge-item">
-                  <div class="challenge-icon">
-                    <i class="fas fa-chart-line"></i>
-                  </div>
-                  <div class="challenge-text">
-                    <strong>Jupyter Notebooks</strong>
-                    <p>Interactive analysis with XGBoost implementation and visualization</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Technologies Used -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="200">
-              <h3 class="sidebar-title">
-                <i class="fas fa-tools me-2"></i>Technologies Used
-              </h3>
-              <div class="tech-stack">
-                <div class="tech-item">
-                  <i class="fab fa-python"></i>
-                  <span>Python</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-tree"></i>
-                  <span>XGBoost</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-table"></i>
-                  <span>Pandas</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-calculator"></i>
-                  <span>NumPy</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-chart-line"></i>
-                  <span>Scikit-learn</span>
-                </div>
-                <div class="tech-item">
-                  <i class="fas fa-chart-bar"></i>
-                  <span>Matplotlib</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Related Projects -->
-            <div class="sidebar-card" data-aos="fade-left" data-aos-delay="300">
-              <h3 class="sidebar-title">
-                <i class="fas fa-project-diagram me-2"></i>Related Projects
-              </h3>
-              <div class="related-projects">
-                <a href="databasesize.html" class="related-project">
-                  <div class="related-icon">
-                    <i class="fas fa-brain"></i>
-                  </div>
-                  <div class="related-content">
-                    <h5>Database Size Estimator</h5>
-                    <p>LSTM neural networks for predictive analytics</p>
-                  </div>
-                </a>
-                <a href="coffeesales.html" class="related-project">
-                  <div class="related-icon">
-                    <i class="fas fa-coffee"></i>
-                  </div>
-                  <div class="related-content">
-                    <h5>Coffee Sales Analytics</h5>
-                    <p>Advanced data visualization and business intelligence</p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Results Section -->
-      <div class="row mt-5">
-        <div class="col-12" data-aos="fade-up">
-          <div class="results-section">
-            <h2 class="section-title text-center mb-5">
-              <i class="fas fa-trophy me-2"></i>Project Results & Impact
-            </h2>
-            <div class="results-grid">
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="100">
-                <div class="result-icon">
-                  <i class="fas fa-bullseye"></i>
-                </div>
-                <div class="result-number">94%</div>
-                <div class="result-label">Model Accuracy</div>
-                <div class="result-description">
+<div class="result-number">94%</div>
+<div class="result-label">Model Accuracy</div>
+<div class="result-description">
                   Achieved exceptional prediction accuracy using XGBoost with advanced time-series feature engineering
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="200">
-                <div class="result-icon">
-                  <i class="fas fa-medal"></i>
-                </div>
-                <div class="result-number">HD</div>
-                <div class="result-label">Academic Achievement</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">HD</div>
+<div class="result-label">Academic Achievement</div>
+<div class="result-description">
                   Received High Distinction for comprehensive energy consumption forecasting solution
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="300">
-                <div class="result-icon">
-                  <i class="fas fa-map-marked-alt"></i>
-                </div>
-                <div class="result-number">5</div>
-                <div class="result-label">Australian States</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">5</div>
+<div class="result-label">Australian States</div>
+<div class="result-description">
                   Comprehensive analysis across multiple Australian states with region-specific insights
                 </div>
-              </div>
-              <div class="result-card" data-aos="zoom-in" data-aos-delay="400">
-                <div class="result-icon">
-                  <i class="fas fa-percentage"></i>
-                </div>
-                <div class="result-number">3.2%</div>
-                <div class="result-label">MAPE Score</div>
-                <div class="result-description">
+</div>
+<div class="result-card">
+
+<div class="result-number">3.2%</div>
+<div class="result-label">MAPE Score</div>
+<div class="result-description">
                   Industry-leading Mean Absolute Percentage Error for energy consumption forecasting
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Call to Action -->
-  <section class="project-cta-section">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-8 text-center" data-aos="fade-up">
-          <div class="cta-card">
-            <div class="cta-icon">
-              <i class="fas fa-bolt"></i>
-            </div>
-            <h3 class="cta-title">Need energy forecasting solutions?</h3>
-            <p class="cta-description">
-              Let's discuss how I can help build advanced time-series prediction models, implement XGBoost solutions, and create scalable forecasting systems for energy, utilities, and demand planning applications.
-            </p>
-            <div class="cta-buttons">
-              <a href="index.html#contact" class="quantum-btn">
-                <i class="fas fa-envelope me-2"></i>Get In Touch
-              </a>
-              <a href="index.html#projects" class="quantum-btn quantum-btn-outline">
-                <i class="fas fa-project-diagram me-2"></i>View More Projects
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <div id="footer-placeholder"></div>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  
-  <!-- Footer -->
-  <div id="footer-placeholder"></div>
-
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-
-  <script src="js/script.js"></script>
-
-  </script>
-</body>
-</html>
+</div>
+</div></section>
+<p>Tools · Python · XGBoost · Pandas · NumPy · Scikit-learn · Matplotlib</p><a class="next" href="DMADMBOK.html">Next project · Queensland Health data assessment →</a></div></div>
+</main>
+<footer class="wrap links"><a href="index.html">Anish Karki ↑</a><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></footer>
+</body></html>

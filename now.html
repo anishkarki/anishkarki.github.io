@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<link rel="icon" href="assets/ak.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Now | Anish Karki</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap">
+
+<link rel="stylesheet" href="css/inside.css">
+<meta name="description" content="What Anish Karki is working on now: a home LLM coding server, open-source bug fixes and a game about AI hallucinations.">
+<link rel="stylesheet" href="css/paper.css?v=5">
+<style>
+.now{max-width:900px;padding-block:72px 96px}
+.now .journal-intro{margin:0 0 40px;max-width:58ch}.now h1{margin:16px 0;text-wrap:balance}
+.now article{display:grid;grid-template-columns:64px 1fr;gap:24px;padding:32px;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 12px #1b213005;margin-bottom:16px}
+.now svg{width:56px;height:56px;padding:12px;background:#e9f2ec;color:var(--jade);border-radius:12px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.now h2{font-size:clamp(26px,3vw,34px);margin:8px 0 12px}
+.now p{margin:0;color:var(--muted);max-width:60ch}
+.now .repos{display:flex;gap:24px;margin-top:8px}
+.repos a{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+@media(max-width:650px){.now article{padding:20px;grid-template-columns:1fr;gap:16px}.now h1{margin-bottom:32px}.now p{font-size:17px}.now svg{width:48px;height:48px;padding:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="logo" href="index.html#home">Anish Karki</a>
+<nav aria-label="Main"><a href="index.html#projects">Work</a><a href="now.html" aria-current="page">Now</a><a href="index.html#experience">Experience</a><a href="library.html">Library</a><a href="index.html#contact">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap inside now">
+<small>Now · North Lakes, Australia</small>
+<h1>What I’m working on</h1>
+<p class="journal-intro">Three things on my desk outside work. Each project has a short note about the problem and a lesson you can try yourself.</p>
+<article>
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1m-1 11h1m8-11h3m-3 11h3"/></svg>
+<div><small>Home lab · Setting up</small><h2>A home LLM server for coding</h2>
+<p>I’m setting up a server at home so I can run a language model locally while I write and debug code.</p><div class="journal-links"><a href="home-llm.html">Project notes →</a><a href="lesson-viewer.html?course=project_lab&amp;file=home-llm.md">Test a local model →</a></div></div>
+</article>
+<article>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 8v8m12 0v-6q0-5-5-5h-1m3-3-3 3 3 3"/></svg>
+<div><small>Open source · Preparing fixes</small><h2>Bug fixes for pandas and Patroni</h2>
+<p>I’m working on fixes to submit to both projects: pandas for data analysis and Patroni for PostgreSQL high availability.</p>
+<div class="repos"><a href="https://github.com/pandas-dev/pandas">pandas ↗</a><a href="https://github.com/patroni/patroni">Patroni ↗</a></div><div class="journal-links"><a href="open-source-fixes.html">Project notes →</a><a href="lesson-viewer.html?course=project_lab&amp;file=open-source-fixes.md">Write a regression test →</a></div></div>
+</article>
+<article>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8q4 0 5 6l1 6c.5 4-3 4-5 1l-2-2H9l-2 2c-2 3-5.5 3-5-1l1-6q1-6 5-6Z M6 11h4m-2-2v4m7-1h.3m2-2h.3"/></svg>
+<div><small>Game · In development</small><h2>Make the LLM Hallucinate</h2>
+<p>I’m building a game around a question: can you get a language model to confidently tell you something that isn’t true?</p><div class="journal-links"><a href="hallucination-game.html">Project notes →</a><a href="hallucination-game.html#round">Try a sample round →</a></div></div>
+</article>
+</main>
+<footer class="wrap links"><a href="index.html">Anish Karki ↑</a><a href="blog.html">Writing</a><a href="lessons.html">Lessons</a><a href="cheatsheets.html">Cheatsheets</a></footer>
+</body></html>
